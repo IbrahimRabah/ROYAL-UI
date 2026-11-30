@@ -16,24 +16,35 @@
     <div class="sa__grid">
       <label class="sa__field">
         <span class="sa__label">{{ 'seo.faq.scope' | translate }}</span>
-        <select class="sa__select" [disabled]="f.id !== null" (change)="setFormScope($any($event.target).value)">
-          <option *ngFor="let s of scopes" [value]="s" [selected]="f.scope === s">{{ 'seo.faq.scopes.' + s | translate }}</option>
-        </select>
+        <p-select [ngModel]="f.scope" (ngModelChange)="setFormScope($event)" [options]="scopes" [disabled]="f.id !== null" appendTo="self" styleClass="sa__pselect">
+          <ng-template let-option pTemplate="item">{{ 'seo.faq.scopes.' + option | translate }}</ng-template>
+          <ng-template let-option pTemplate="selectedItem">{{ 'seo.faq.scopes.' + option | translate }}</ng-template>
+        </p-select>
       </label>
 
       <label class="sa__field" *ngIf="f.scope === 'GENERAL'">
         <span class="sa__label">{{ 'seo.faq.topic' | translate }}</span>
-        <select class="sa__select" (change)="patch('topic', $any($event.target).value)">
-          <option *ngFor="let t of topics" [value]="t" [selected]="f.topic === t">{{ 'seo.faq.topics.' + t | translate }}</option>
-        </select>
+        <p-select [ngModel]="f.topic" (ngModelChange)="patch('topic', $event)" [options]="topics" appendTo="self" styleClass="sa__pselect">
+          <ng-template let-option pTemplate="item">{{ 'seo.faq.topics.' + option | translate }}</ng-template>
+          <ng-template let-option pTemplate="selectedItem">{{ 'seo.faq.topics.' + option | translate }}</ng-template>
+        </p-select>
       </label>
 
       <label class="sa__field" *ngIf="f.scope === 'CATEGORY'">
         <span class="sa__label">{{ 'seo.faq.category' | translate }}</span>
-        <select class="sa__select" [disabled]="f.id !== null" (change)="pickCategory($any($event.target).value)">
-          <option value="">{{ 'seo.faq.pickCategory' | translate }}</option>
-          <option *ngFor="let c of categories()" [value]="c.id" [selected]="f.targetId === c.id">{{ c.name }}</option>
-        </select>
+        <p-select
+          [ngModel]="f.targetId"
+          (ngModelChange)="pickCategory($event)"
+          [options]="categories()"
+          optionLabel="name"
+          optionValue="id"
+          [disabled]="f.id !== null"
+          [filter]="true"
+          filterBy="name"
+          appendTo="self"
+          [placeholder]="'seo.faq.pickCategory' | translate"
+          styleClass="sa__pselect"
+        ></p-select>
       </label>
 
       <div class="sa__field" *ngIf="f.scope === 'PRODUCT'">
@@ -86,19 +97,21 @@
   <div class="sa__filters">
     <input type="search" class="sa__input" dir="auto" [placeholder]="'seo.faq.search' | translate"
            [attr.aria-label]="'seo.faq.search' | translate" (input)="onSearch($any($event.target).value)" />
-    <select class="sa__select" [attr.aria-label]="'seo.faq.scope' | translate" (change)="setScope($any($event.target).value)">
-      <option value="">{{ 'seo.faq.allScopes' | translate }}</option>
-      <option *ngFor="let s of scopes" [value]="s" [selected]="scope() === s">{{ 'seo.faq.scopes.' + s | translate }}</option>
-    </select>
-    <select class="sa__select" [attr.aria-label]="'seo.faq.topic' | translate" (change)="setTopic($any($event.target).value)">
-      <option value="">{{ 'seo.faq.allTopics' | translate }}</option>
-      <option *ngFor="let t of topics" [value]="t" [selected]="topic() === t">{{ 'seo.faq.topics.' + t | translate }}</option>
-    </select>
-    <select class="sa__select" [attr.aria-label]="'seo.faq.status' | translate" (change)="setStatus($any($event.target).value)">
-      <option value="">{{ 'seo.faq.allStatuses' | translate }}</option>
-      <option value="PUBLISHED" [selected]="status() === 'PUBLISHED'">{{ 'seo.faq.statuses.PUBLISHED' | translate }}</option>
-      <option value="DRAFT" [selected]="status() === 'DRAFT'">{{ 'seo.faq.statuses.DRAFT' | translate }}</option>
-    </select>
+    <p-select [ngModel]="scope()" (ngModelChange)="setScope($event ?? '')" [options]="scopes" [showClear]="true" appendTo="self"
+              [placeholder]="'seo.faq.allScopes' | translate" [ariaLabel]="'seo.faq.scope' | translate" styleClass="sa__pselect">
+      <ng-template let-option pTemplate="item">{{ 'seo.faq.scopes.' + option | translate }}</ng-template>
+      <ng-template let-option pTemplate="selectedItem">{{ 'seo.faq.scopes.' + option | translate }}</ng-template>
+    </p-select>
+    <p-select [ngModel]="topic()" (ngModelChange)="setTopic($event ?? '')" [options]="topics" [showClear]="true" appendTo="self"
+              [placeholder]="'seo.faq.allTopics' | translate" [ariaLabel]="'seo.faq.topic' | translate" styleClass="sa__pselect">
+      <ng-template let-option pTemplate="item">{{ 'seo.faq.topics.' + option | translate }}</ng-template>
+      <ng-template let-option pTemplate="selectedItem">{{ 'seo.faq.topics.' + option | translate }}</ng-template>
+    </p-select>
+    <p-select [ngModel]="status()" (ngModelChange)="setStatus($event ?? '')" [options]="statuses" [showClear]="true" appendTo="self"
+              [placeholder]="'seo.faq.allStatuses' | translate" [ariaLabel]="'seo.faq.status' | translate" styleClass="sa__pselect">
+      <ng-template let-option pTemplate="item">{{ 'seo.faq.statuses.' + option | translate }}</ng-template>
+      <ng-template let-option pTemplate="selectedItem">{{ 'seo.faq.statuses.' + option | translate }}</ng-template>
+    </p-select>
   </div>
 
   <div *ngIf="selected().size > 0" class="sa__card">

@@ -47,28 +47,65 @@
     </button>
 
     <div class="rl__filters" [class.rl__filters--open]="filtersOpen()">
-      <label class="rl__field">
+      <div class="rl__field">
         <span class="rl__label">{{ 'admin.customRequests.filters.type' | translate }}</span>
-        <select class="rl__select" [value]="typeFilter() ?? ''" (change)="setFilter('type', $any($event.target).value)">
-          <option value="">{{ 'admin.customRequests.filters.allTypes' | translate }}</option>
-          <option *ngFor="let t of types" [value]="t">{{ 'admin.customRequests.type.' + t | translate }}</option>
-        </select>
-      </label>
-      <label class="rl__field">
+        <p-select
+          [ngModel]="typeFilter()"
+          (ngModelChange)="setFilter('type', $event ?? '')"
+          [options]="types"
+          [showClear]="true"
+          appendTo="self"
+          [placeholder]="'admin.customRequests.filters.allTypes' | translate"
+          styleClass="rl__control"
+        >
+          <ng-template let-option pTemplate="item">{{ 'admin.customRequests.type.' + option | translate }}</ng-template>
+          <ng-template let-option pTemplate="selectedItem">{{ 'admin.customRequests.type.' + option | translate }}</ng-template>
+        </p-select>
+      </div>
+      <div class="rl__field">
         <span class="rl__label">{{ 'admin.customRequests.filters.governorate' | translate }}</span>
-        <select class="rl__select" [value]="governorateFilter() ?? ''" (change)="setFilter('governorateId', $any($event.target).value)">
-          <option value="">{{ 'admin.customRequests.filters.allGovernorates' | translate }}</option>
-          <option *ngFor="let g of governorates()" [value]="g.id">{{ govLabel(g) }}</option>
-        </select>
-      </label>
-      <label class="rl__field">
+        <p-select
+          [ngModel]="governorateFilter()"
+          (ngModelChange)="setGovernorate($event)"
+          [options]="governorateOptions()"
+          optionLabel="label"
+          optionValue="id"
+          [showClear]="true"
+          [filter]="true"
+          filterBy="label"
+          appendTo="self"
+          [placeholder]="'admin.customRequests.filters.allGovernorates' | translate"
+          styleClass="rl__control"
+        ></p-select>
+      </div>
+      <div class="rl__field">
         <span class="rl__label">{{ 'admin.customRequests.filters.from' | translate }}</span>
-        <input type="date" class="rl__select rl__select--ltr" [value]="fromDate()" (change)="setFilter('from', $any($event.target).value)" />
-      </label>
-      <label class="rl__field">
+        <p-datepicker
+          [ngModel]="fromDateValue()"
+          (ngModelChange)="setDateFilter('from', $event)"
+          dateFormat="yy-mm-dd"
+          [showIcon]="true"
+          [iconDisplay]="'input'"
+          [showClear]="true"
+          appendTo="body"
+          [placeholder]="'admin.customRequests.filters.from' | translate"
+          styleClass="rl__control"
+        ></p-datepicker>
+      </div>
+      <div class="rl__field">
         <span class="rl__label">{{ 'admin.customRequests.filters.to' | translate }}</span>
-        <input type="date" class="rl__select rl__select--ltr" [value]="toDate()" (change)="setFilter('to', $any($event.target).value)" />
-      </label>
+        <p-datepicker
+          [ngModel]="toDateValue()"
+          (ngModelChange)="setDateFilter('to', $event)"
+          dateFormat="yy-mm-dd"
+          [showIcon]="true"
+          [iconDisplay]="'input'"
+          [showClear]="true"
+          appendTo="body"
+          [placeholder]="'admin.customRequests.filters.to' | translate"
+          styleClass="rl__control"
+        ></p-datepicker>
+      </div>
       <button type="button" class="rl__clear" *ngIf="hasFilters()" (click)="clearFilters()">
         <i class="pi pi-times" aria-hidden="true"></i>
         {{ 'common.clear' | translate }}

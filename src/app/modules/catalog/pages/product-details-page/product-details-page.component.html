@@ -140,7 +140,6 @@
           height="48"
         />
         <div class="pdp-bar__info">
-          <span class="pdp-bar__name">{{ p.name }}</span>
           <app-vl-price *ngIf="readyMade(); else barOnRequest" class="pdp-bar__price" [minPrice]="linePrice()"></app-vl-price>
           <ng-template #barOnRequest>
             <span class="pdp-bar__price">{{ 'product.priceOnRequest' | translate }}</span>

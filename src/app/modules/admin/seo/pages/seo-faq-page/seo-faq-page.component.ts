@@ -48,6 +48,7 @@ export class SeoFaqPageComponent {
 
   readonly topics = TOPICS;
   readonly scopes = SCOPES;
+  readonly statuses: FaqStatus[] = ['PUBLISHED', 'DRAFT'];
 
   readonly scope = signal<FaqScope | null>(null);
   readonly status = signal<FaqStatus | null>(null);
@@ -248,9 +249,9 @@ export class SeoFaqPageComponent {
     }
   }
 
-  pickCategory(value: string): void {
+  pickCategory(value: string | number | null): void {
     const f = this.form();
-    const row = this.categories().find((c) => String(c.id) === value);
+    const row = value == null ? undefined : this.categories().find((c) => String(c.id) === String(value));
     if (f) {
       this.form.set({ ...f, targetId: row?.id ?? null, targetName: row?.name ?? '' });
     }

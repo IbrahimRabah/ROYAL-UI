@@ -39,6 +39,17 @@ export const REQUEST_TYPE_TONE: Record<CustomRequestType, StatusTone> = {
   CUSTOM_WORK: 'info',
 };
 
+/** Local calendar date as yyyy-mm-dd (not toISOString, which shifts to UTC and can land on the previous day). */
+function toIsoDate(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function parseIsoDate(value: string): Date | null {
+  const m = /^(d{4})-(d{2})-(d{2})$/.exec(value);
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+}
+
 /** Still in play — worked oldest first. The rest are history, newest first. */
 const OPEN_STATUSES: CustomRequestStatus[] = ['NEW', 'CONTACTED', 'QUOTED'];
 
@@ -75,6 +86,9 @@ export class RequestListPageComponent {
   readonly searchText = computed(() => this.queryParamMap().get('q') ?? '');
   readonly fromDate = computed(() => this.queryParamMap().get('from') ?? '');
   readonly toDate = computed(() => this.queryParamMap().get('to') ?? '');
+  /** The datepickers work in Date objects; the URL keeps plain yyyy-mm-dd. */
+  readonly fromDateValue = computed(() => parseIsoDate(this.fromDate()));
+  readonly toDateValue = computed(() => parseIsoDate(this.toDate()));
   readonly page = computed(() => Number(this.queryParamMap().get('page') ?? '0') || 0);
 
   readonly searchDraft = signal(this.route.snapshot.queryParamMap.get('q') ?? '');
@@ -84,6 +98,7 @@ export class RequestListPageComponent {
   readonly loading = signal(true);
   readonly error = signal(false);
   readonly governorates = signal<AdminGovernorateResponse[]>([]);
+  readonly governorateOptions = computed(() => this.governorates().map((g) => ({ id: g.id, label: this.govLabel(g) })));
   /** The list rows carry only a governorate NAME, so closed ones are found by name (both languages). */
   private readonly closedNames = computed(() => {
     const closed = new Set<string>();
@@ -187,6 +202,14 @@ export class RequestListPageComponent {
   setFilter(key: 'type' | 'governorateId' | 'from' | 'to', value: string): void {
     this.setParams({ [key]: value || null, page: null });
     this.fetch({ [key]: value || undefined } as Partial<Record<string, string | undefined>>);
+  }
+
+  setDateFilter(key: 'from' | 'to', value: Date | null): void {
+    this.setFilter(key, value ? toIsoDate(value) : '');
+  }
+
+  setGovernorate(id: number | null): void {
+    this.setFilter('governorateId', id != null ? String(id) : '');
   }
 
   clearFilters(): void {

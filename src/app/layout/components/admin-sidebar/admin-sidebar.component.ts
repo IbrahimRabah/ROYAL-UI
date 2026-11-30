@@ -32,6 +32,8 @@ interface AdminNavItem {
   icon: string;
   route: string;
   badge?: 'orders' | 'requests' | 'reviews';
+  /** Highlight only on this exact URL (a parent route whose sub-pages have their own links). */
+  exact?: boolean;
   children?: AdminNavChild[];
 }
 
@@ -83,7 +85,7 @@ const NAV_GROUPS: AdminNavGroup[] = [
     labelKey: 'admin.nav.groups.seo',
     seoEditorVisible: true,
     items: [
-      { labelKey: 'admin.nav.seoOverview', icon: 'pi-chart-line', route: '/admin/seo' },
+      { labelKey: 'admin.nav.seoOverview', icon: 'pi-chart-line', route: '/admin/seo', exact: true },
       { labelKey: 'admin.nav.seoMeta', icon: 'pi-pencil', route: '/admin/seo/meta' },
       { labelKey: 'admin.nav.seoPages', icon: 'pi-file', route: '/admin/seo/pages' },
       { labelKey: 'admin.nav.faqs', icon: 'pi-question-circle', route: '/admin/seo/faqs' },

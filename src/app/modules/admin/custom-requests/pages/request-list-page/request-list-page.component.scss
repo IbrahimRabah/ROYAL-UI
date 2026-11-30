@@ -526,3 +526,10 @@
     transition: none;
   }
 }
+
+// PrimeNG select / datepicker — the same controls the other admin filter bars use.
+:host ::ng-deep .rl__field .p-select,
+:host ::ng-deep .rl__field .p-datepicker {
+  inline-size: 100%;
+  min-block-size: 44px;
+}

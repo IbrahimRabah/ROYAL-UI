@@ -53,3 +53,17 @@
   [categories]="categories()"
   [workCategories]="workCategories()"
 ></app-mobile-nav-drawer>
+
+<!-- Phones only: the two main departments as picture tiles under the header (the desktop nav is hidden there). -->
+<nav class="site-depts" [attr.aria-label]="'common.menu' | translate">
+  <div class="container-vl site-depts__inner">
+    <a routerLink="/furniture" class="site-depts__tile">
+      <img class="site-depts__img" src="assets/images/departments/furniture-banner.jpg" alt="" loading="lazy" decoding="async" />
+      <span class="site-depts__label">{{ 'header.nav.furniture' | translate }}</span>
+    </a>
+    <a routerLink="/portfolio" class="site-depts__tile">
+      <img class="site-depts__img" src="assets/images/departments/crital-banner.jpg" alt="" loading="lazy" decoding="async" />
+      <span class="site-depts__label">{{ 'header.nav.architecturalWork' | translate }}</span>
+    </a>
+  </div>
+</nav>

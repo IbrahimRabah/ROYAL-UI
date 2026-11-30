@@ -180,6 +180,18 @@
     resize: vertical;
   }
 
+  // PrimeNG select — the same dropdown the rest of the admin uses.
+  :host ::ng-deep .sa__pselect.p-select {
+    inline-size: 100%;
+    min-block-size: 44px;
+  }
+
+  :host .sa__filters ::ng-deep .sa__pselect.p-select {
+    inline-size: auto;
+    flex: 1 1 200px;
+    min-inline-size: 0;
+  }
+
   .sa__field {
     display: flex;
     flex-direction: column;

@@ -250,16 +250,10 @@
   gap: 2px;
 }
 
-.pdp-bar__name {
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  line-height: 1.3;
-  @include mixins.truncate(2);
-}
-
 .pdp-bar__price {
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
+  color: var(--text);
+  font-size: var(--fs-lg);
+  font-weight: 700;
 }
 
 .pdp-bar__action {

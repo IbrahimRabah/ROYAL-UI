@@ -7,6 +7,7 @@
         *ngIf="!item.children"
         [routerLink]="item.route"
         routerLinkActive="admin-sidebar__link--active"
+        [routerLinkActiveOptions]="{ exact: !!item.exact }"
         class="admin-sidebar__link"
         [attr.data-tooltip]="item.labelKey | translate"
         (click)="closeMobile()"

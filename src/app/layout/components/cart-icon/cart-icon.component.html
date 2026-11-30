@@ -4,6 +4,6 @@
   (click)="onClick($event)"
   [attr.aria-label]="'header.cartItemsAria' | translate: { count: itemCount() }"
 >
-  <i class="pi pi-shopping-bag cart-icon__glyph" aria-hidden="true"></i>
+  <i class="pi pi-shopping-cart cart-icon__glyph" aria-hidden="true"></i>
   <span class="cart-icon__badge" *ngIf="itemCount() > 0">{{ itemCount() }}</span>
 </a>

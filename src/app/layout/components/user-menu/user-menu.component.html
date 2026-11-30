@@ -38,12 +38,18 @@
         <i class="pi pi-map-marker" aria-hidden="true"></i>
         {{ 'userMenu.addresses' | translate }}
       </a>
-      <ng-container *ngIf="isAdmin()">
+      <ng-container *ngIf="isStaff()">
         <hr class="user-menu__divider" />
-        <a routerLink="/admin/dashboard" class="user-menu__link">
+        <a *ngIf="isAdmin(); else seoLink" routerLink="/admin/dashboard" class="user-menu__link">
           <i class="pi pi-shield" aria-hidden="true"></i>
           {{ 'userMenu.admin' | translate }}
         </a>
+        <ng-template #seoLink>
+          <a routerLink="/admin/seo" class="user-menu__link">
+            <i class="pi pi-chart-line" aria-hidden="true"></i>
+            {{ 'userMenu.seo' | translate }}
+          </a>
+        </ng-template>
       </ng-container>
       <hr class="user-menu__divider" />
       <button

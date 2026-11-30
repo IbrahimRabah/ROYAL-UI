@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RouterModule, Routes } from '@angular/router';
+import { SelectModule } from 'primeng/select';
 import { SharedModule } from '../../../shared/shared.module';
 import { SeoOverviewPageComponent } from './pages/seo-overview-page/seo-overview-page.component';
 import { SeoMetaPageComponent } from './pages/seo-meta-page/seo-meta-page.component';
@@ -17,6 +19,6 @@ const routes: Routes = [
 
 @NgModule({
   declarations: [SeoOverviewPageComponent, SeoMetaPageComponent, SeoPagesPageComponent, SeoFaqPageComponent],
-  imports: [CommonModule, SharedModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, FormsModule, SharedModule, SelectModule, RouterModule.forChild(routes)],
 })
 export class SeoModule {}

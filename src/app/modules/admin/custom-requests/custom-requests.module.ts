@@ -2,6 +2,8 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule, Routes } from '@angular/router';
+import { SelectModule } from 'primeng/select';
+import { DatePickerModule } from 'primeng/datepicker';
 
 import { SharedModule } from '../../../shared/shared.module';
 import { AdminSharedModule } from '../shared/admin-shared.module';
@@ -16,6 +18,6 @@ const routes: Routes = [
 
 @NgModule({
   declarations: [RequestListPageComponent, RequestDetailPageComponent, RequestActionDialogComponent],
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule.forChild(routes), SharedModule, AdminSharedModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule.forChild(routes), SharedModule, AdminSharedModule, SelectModule, DatePickerModule],
 })
 export class CustomRequestsModule {}

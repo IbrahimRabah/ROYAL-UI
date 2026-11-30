@@ -39,6 +39,8 @@ export class UserMenuComponent implements OnDestroy {
 
   readonly isLoggedIn = this.authStore.isLoggedIn;
   readonly isAdmin = this.authStore.isAdmin;
+  /** Admins and SEO editors both get the admin link; an SEO editor lands on their own SEO screens. */
+  readonly isStaff = this.authStore.isStaff;
   readonly user = this.authStore.user;
   readonly loggingOut = signal(false);
 

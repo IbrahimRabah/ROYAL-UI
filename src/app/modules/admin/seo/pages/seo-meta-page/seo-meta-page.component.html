@@ -19,9 +19,11 @@
     <input type="search" class="sa__input" dir="auto" [value]="query()"
            [placeholder]="'seo.meta.search' | translate" [attr.aria-label]="'seo.meta.search' | translate"
            (input)="onSearch($any($event.target).value)" />
-    <select class="sa__select" [attr.aria-label]="'seo.meta.filterLabel' | translate" (change)="setFilter($any($event.target).value)">
-      <option *ngFor="let f of filters" [value]="f" [selected]="filter() === f">{{ 'seo.filters.' + f | translate }}</option>
-    </select>
+    <p-select [ngModel]="filter()" (ngModelChange)="setFilter($event)" [options]="filters" appendTo="self"
+              [ariaLabel]="'seo.meta.filterLabel' | translate" styleClass="sa__pselect">
+      <ng-template let-option pTemplate="item">{{ 'seo.filters.' + option | translate }}</ng-template>
+      <ng-template let-option pTemplate="selectedItem">{{ 'seo.filters.' + option | translate }}</ng-template>
+    </p-select>
   </div>
 
   <p *ngIf="failed()" class="sa__error" role="alert">
