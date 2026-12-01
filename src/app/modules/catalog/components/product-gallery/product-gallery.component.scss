@@ -100,7 +100,7 @@
   overflow: hidden;
 
   &::backdrop {
-    background: rgba(20, 17, 15, 0.92);
+    background: rgba(31, 42, 74, 0.92);
   }
 
   &[open] {
@@ -209,7 +209,7 @@
 .product-gallery__nav:hover,
 .product-gallery__nav:focus-visible {
   background: var(--brand);
-  color: var(--ink);
+  color: var(--on-brand);
 }
 
 .product-gallery__nav i {

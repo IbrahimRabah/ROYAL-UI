@@ -1,14 +1,17 @@
 <section class="hero-banner">
-  <!-- LCP image (about 215KB, 3:1): loaded eagerly at high priority, the opposite of every other image on the page. -->
-  <img
-    class="hero-banner__image"
-    src="assets/images/home/new-banner.jpg"
-    width="2172"
-    height="724"
-    [alt]="'home.hero.imageAlt' | translate"
-    fetchpriority="high"
-    loading="eager"
-  />
+  <!-- LCP image (an SVG illustration, 3:1): loaded eagerly at high priority, the opposite of every other image on the page. -->
+  <picture class="art-picture">
+    <source media="(max-width: 767.98px)" srcset="assets/images/brand/home-hero-mobile.svg" />
+    <img
+      class="hero-banner__image"
+      src="assets/images/brand/home-hero.svg"
+      width="2400"
+      height="800"
+      [alt]="'home.hero.imageAlt' | translate"
+      fetchpriority="high"
+      loading="eager"
+    />
+  </picture>
 
   <!-- The page's one H1 (there is no text heading in the picture). Visually hidden; screen readers and search
        engines read it. -->

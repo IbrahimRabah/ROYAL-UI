@@ -290,7 +290,7 @@
   padding: 1px var(--sp-3);
   border-radius: var(--r-full);
   background: var(--gold);
-  color: #1b1b1b;
+  color: var(--on-brand);
   font-weight: 800;
 }
 
@@ -300,7 +300,7 @@
 
 .pdp__sale-ends {
   margin-inline-start: auto;
-  color: var(--text-muted, #6b6b6b);
+  color: var(--text-muted, #64748b);
 }
 
 .pdp__breadcrumb {

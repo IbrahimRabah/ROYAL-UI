@@ -84,7 +84,7 @@
 
 .vl-product-card__badge--new {
   background: var(--brand);
-  color: var(--ink);
+  color: var(--on-brand);
 }
 
 .vl-product-card__badge--sale {
@@ -109,7 +109,8 @@
   display: flex;
   justify-content: center;
   padding: var(--sp-2) var(--sp-3);
-  background: var(--overlay);
+  // Near-solid navy: the band sits over product photos of any brightness, so a 55% scrim was not enough.
+  background: color-mix(in srgb, var(--ink) 92%, transparent);
   color: var(--cream);
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -184,6 +185,6 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sp-1);
-  color: var(--text-muted, #6b6b6b);
+  color: var(--text-muted, #64748b);
   font-size: var(--fs-xs);
 }

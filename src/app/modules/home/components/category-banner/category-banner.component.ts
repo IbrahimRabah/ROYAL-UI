@@ -21,6 +21,8 @@ export class CategoryBannerComponent {
   @Input() subtitle = '';
   @Input() cta = '';
   @Input({ required: true }) bannerUrl = '';
+  /** Optional 4:3 composition for phones, where the banner is a card rather than a wide strip. */
+  @Input() mobileBannerUrl = '';
   @Input({ required: true }) link = '/';
   @Input() tiles: DepartmentTile[] = [];
   /** The page's own H1 is the banner title when true (a department page); false on the home page (an H2). */

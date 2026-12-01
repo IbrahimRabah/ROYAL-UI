@@ -195,7 +195,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-  color: var(--text-muted, #6b6b6b);
+  color: var(--text-muted, #64748b);
   font-size: var(--fs-sm);
 }
 
@@ -203,7 +203,7 @@
   padding: 0 var(--sp-2);
   border-radius: var(--r-full);
   background: var(--gold);
-  color: #1b1b1b;
+  color: var(--on-brand);
   font-size: var(--fs-xs);
   font-weight: 800;
 }

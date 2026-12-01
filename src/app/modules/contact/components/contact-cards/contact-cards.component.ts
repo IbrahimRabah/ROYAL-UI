@@ -15,7 +15,7 @@ interface ContactCard {
 }
 
 const CARDS: ContactCard[] = [
-  { key: 'whatsapp', icon: 'pi-whatsapp', value: APP_CONFIG.contact.phone, link: { kind: 'href', url: APP_CONFIG.contact.whatsappUrl, external: true } },
+  { key: 'whatsapp', icon: 'pi-whatsapp', value: APP_CONFIG.contact.whatsapp, link: { kind: 'href', url: APP_CONFIG.contact.whatsappUrl, external: true } },
   { key: 'phone', icon: 'pi-phone', value: APP_CONFIG.contact.phone, link: { kind: 'href', url: `tel:${APP_CONFIG.contact.phone}`, external: false } },
   { key: 'email', icon: 'pi-envelope', value: APP_CONFIG.contact.email, link: { kind: 'href', url: `mailto:${APP_CONFIG.contact.email}`, external: false } },
   { key: 'trackOrder', icon: 'pi-box', value: null, link: { kind: 'route', url: '/me/orders' } },

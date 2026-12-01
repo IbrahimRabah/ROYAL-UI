@@ -22,7 +22,7 @@
 .contact-hero__scrim {
   position: absolute;
   inset: 0;
-  background: rgba(13, 13, 13, 0.55);
+  background: rgba(20, 28, 51, 0.74);
 
   @include breakpoints.md {
     background: none;
@@ -101,9 +101,16 @@
   display: inline-flex !important;
   align-items: center;
   gap: var(--sp-2);
-  background: var(--ink) !important;
-  border-color: var(--ink) !important;
-  color: var(--paper) !important;
+  // Phones: white on the navy scrim. From md up the scrim is gone and the button sits on the light picture.
+  background: var(--paper) !important;
+  border-color: var(--paper) !important;
+  color: var(--ink) !important;
+
+  @include breakpoints.md {
+    background: var(--ink) !important;
+    border-color: var(--ink) !important;
+    color: var(--paper) !important;
+  }
   padding-block: var(--sp-4) !important;
   padding-inline: var(--sp-6) !important;
   text-transform: uppercase;

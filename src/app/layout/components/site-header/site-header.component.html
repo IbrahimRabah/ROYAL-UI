@@ -15,7 +15,7 @@
         <span class="site-topbar__call-number" dir="ltr">{{ contact.phone }}</span>
       </a>
       <a routerLink="/me/orders" class="site-topbar__link">{{ 'topBar.myOrders' | translate }}</a>
-      <app-vl-language-switcher></app-vl-language-switcher>
+      <app-vl-language-switcher class="site-topbar__lang"></app-vl-language-switcher>
     </div>
   </div>
 </div>
@@ -58,11 +58,11 @@
 <nav class="site-depts" [attr.aria-label]="'common.menu' | translate">
   <div class="container-vl site-depts__inner">
     <a routerLink="/furniture" class="site-depts__tile">
-      <img class="site-depts__img" src="assets/images/departments/furniture-banner.jpg" alt="" loading="lazy" decoding="async" />
+      <img class="site-depts__img" src="assets/images/brand/dept-furniture-tile.svg" alt="" loading="lazy" decoding="async" />
       <span class="site-depts__label">{{ 'header.nav.furniture' | translate }}</span>
     </a>
     <a routerLink="/portfolio" class="site-depts__tile">
-      <img class="site-depts__img" src="assets/images/departments/crital-banner.jpg" alt="" loading="lazy" decoding="async" />
+      <img class="site-depts__img" src="assets/images/brand/dept-ironwork-tile.svg" alt="" loading="lazy" decoding="async" />
       <span class="site-depts__label">{{ 'header.nav.architecturalWork' | translate }}</span>
     </a>
   </div>

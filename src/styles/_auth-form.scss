@@ -134,7 +134,7 @@ button.auth-submit {
   min-block-size: 56px;
   border-radius: 0;
   background: var(--gold);
-  color: var(--ink);
+  color: var(--on-brand);
   font-family: var(--body);
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -144,7 +144,7 @@ button.auth-submit {
   transition: background 200ms ease, opacity 200ms ease;
 
   &:hover:not(:disabled) {
-    background: var(--gold-lt);
+    background: var(--gold-dp);
   }
 
   &:disabled {
@@ -156,8 +156,8 @@ button.auth-submit {
 .auth-submit__spinner {
   inline-size: 16px;
   block-size: 16px;
-  border: 2px solid rgba(20, 17, 15, 0.3);
-  border-block-start-color: var(--ink);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-block-start-color: var(--on-brand);
   border-radius: 50%;
   animation: auth-spin 700ms linear infinite;
 }

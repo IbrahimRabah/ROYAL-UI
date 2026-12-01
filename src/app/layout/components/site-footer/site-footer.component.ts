@@ -23,7 +23,7 @@ interface FooterNavLink {
   path: string;
 }
 
-const { phone, quotes, email, whatsappUrl } = APP_CONFIG.contact;
+const { phone, whatsapp, quotes, email, whatsappUrl } = APP_CONFIG.contact;
 
 @Component({
   selector: 'app-site-footer',
@@ -36,7 +36,7 @@ export class SiteFooterComponent {
 
   readonly contactItems: FooterContactItem[] = [
     { labelKey: 'footer.contact.phone', value: phone, href: `tel:+2${phone}`, external: false },
-    { labelKey: 'footer.contact.whatsapp', value: phone, href: whatsappUrl, external: true },
+    { labelKey: 'footer.contact.whatsapp', value: whatsapp, href: whatsappUrl, external: true },
     { labelKey: 'footer.contact.quotes', value: quotes, href: `tel:+2${quotes}`, external: false },
     { labelKey: 'footer.contact.email', value: email, href: `mailto:${email}`, external: false }
   ];

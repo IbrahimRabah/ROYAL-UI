@@ -28,7 +28,7 @@
 .reviews-page__hint,
 .reviews-page__meta {
   margin: 0;
-  color: var(--text-muted, #6b6b6b);
+  color: var(--text-muted, #64748b);
   font-size: var(--fs-sm);
 }
 
@@ -63,7 +63,7 @@
   align-items: center;
   gap: var(--sp-3);
   padding: var(--sp-4);
-  border: 1px solid var(--border, #e3dfd8);
+  border: 1px solid var(--border, #d9dee5);
   border-radius: var(--r-lg);
   background: var(--surface, #fff);
 }
@@ -146,7 +146,7 @@
   gap: var(--sp-2);
   min-block-size: 44px;
   padding: var(--sp-2) var(--sp-4);
-  border: 1px solid var(--border, #d9d4cc);
+  border: 1px solid var(--border, #d9dee5);
   border-radius: var(--r-md);
   background: transparent;
   color: inherit;
@@ -155,8 +155,8 @@
 }
 
 .reviews-page__btn--primary {
-  border-color: var(--gold, #b8863b);
-  background: var(--gold, #b8863b);
+  border-color: var(--gold, #1f2a4a);
+  background: var(--gold, #1f2a4a);
   color: #fff;
 }
 

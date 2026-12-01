@@ -2,7 +2,7 @@
   display: block;
 }
 
-/* Four themes with checked contrast: dark text on gold and light, white on the three dark colours. */
+/* Four themes with checked contrast: white on navy, navy on light, white on the three dark colours. */
 .ann {
   position: relative;
   display: flex;
@@ -15,12 +15,12 @@
 }
 
 .ann--gold {
-  background: var(--gold, #b8863b);
-  color: #1b1b1b;
+  background: var(--gold, #1f2a4a);
+  color: var(--on-brand);
 }
 
 .ann--dark {
-  background: #1b1b1b;
+  background: #141c33;
   color: #fff;
 }
 
@@ -35,9 +35,9 @@
 }
 
 .ann--light {
-  background: #f4efe6;
-  color: #1b1b1b;
-  border-block-end: 1px solid #e3dccf;
+  background: #f1f3f5;
+  color: #141c33;
+  border-block-end: 1px solid #d9dee5;
 }
 
 /* The close button needs room, so the message keeps clear of it. */

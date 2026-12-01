@@ -36,6 +36,17 @@
 
 .vl-lang-switcher__option--active {
   opacity: 1;
-  color: var(--brand-text);
+  color: inherit;
   font-weight: 500;
+}
+
+// In the header top bar on narrow phones (< 400px) only the language you can switch TO is shown: the active one is
+// already the page's language, and both together push the bar past a 320px screen.
+:host(.site-topbar__lang) {
+  @media (max-width: 399.98px) {
+    .vl-lang-switcher__option--active,
+    .vl-lang-switcher__divider {
+      display: none;
+    }
+  }
 }

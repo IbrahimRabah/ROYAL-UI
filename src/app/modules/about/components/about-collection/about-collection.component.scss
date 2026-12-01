@@ -60,6 +60,12 @@
   .about-collection__cta {
     color: var(--text) !important;
     border-color: var(--text) !important;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--ink) !important;
+      color: var(--paper) !important;
+    }
   }
 }
 
@@ -84,7 +90,7 @@
 .about-collection__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, var(--ink) 0%, rgba(13, 13, 13, 0.15) 65%);
+  background: linear-gradient(to top, var(--ink) 0%, rgba(20, 28, 51, 0.15) 65%);
 }
 
 .about-collection__body {
@@ -105,14 +111,14 @@
   margin: 0;
   font-size: var(--fs-sm);
   letter-spacing: 0.04em;
-  color: var(--gold);
+  color: var(--gold-lt);
 }
 
 .about-collection__description {
   margin: 0 0 var(--sp-2);
   font-size: var(--fs-sm);
   line-height: 1.7;
-  color: rgba(242, 235, 225, 0.75);
+  color: rgba(241, 243, 245, 0.75);
 }
 
 .about-collection__cta {
@@ -123,6 +129,12 @@
   letter-spacing: 0.1em;
   font-size: var(--fs-sm);
   border-radius: var(--r-sm) !important;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

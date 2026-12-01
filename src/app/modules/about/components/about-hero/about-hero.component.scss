@@ -22,10 +22,10 @@
 .about-hero__scrim {
   position: absolute;
   inset: 0;
-  background: rgba(13, 13, 13, 0.55);
+  background: rgba(20, 28, 51, 0.74);
 
   @include breakpoints.md {
-    background: linear-gradient(to left, rgba(13, 13, 13, 0.1) 0%, rgba(13, 13, 13, 0.65) 55%);
+    background: linear-gradient(to left, rgba(20, 28, 51, 0.25) 0%, rgba(20, 28, 51, 0.85) 55%);
   }
 }
 
@@ -70,7 +70,7 @@
 }
 
 .about-hero__title-line--gold {
-  color: var(--gold-dp);
+  color: var(--gold-lt);
 }
 
 .about-hero__divider {
@@ -83,13 +83,13 @@
 .about-hero__divider-line {
   flex: 1;
   block-size: 1px;
-  background: var(--gold);
+  background: var(--gold-lt);
 }
 
 .about-hero__divider-diamond {
   inline-size: 6px;
   block-size: 6px;
-  background: var(--gold);
+  background: var(--gold-lt);
   transform: rotate(45deg);
   flex-shrink: 0;
 }
@@ -104,13 +104,20 @@
 
 .about-hero__cta {
   margin-block-start: var(--sp-2);
-  background: var(--ink) !important;
-  border-color: var(--ink) !important;
-  color: var(--paper) !important;
+  // White on the navy scrim: a navy button had no visible edge there.
+  background: var(--paper) !important;
+  border-color: var(--paper) !important;
+  color: var(--ink) !important;
   padding-inline: var(--sp-6) !important;
   padding-block: var(--sp-3) !important;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: var(--fs-sm);
   border-radius: var(--r-sm) !important;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--cream) !important;
+    border-color: var(--cream) !important;
+  }
 }

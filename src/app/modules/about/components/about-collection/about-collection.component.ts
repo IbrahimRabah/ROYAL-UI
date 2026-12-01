@@ -11,9 +11,9 @@ interface CollectionCard {
 const CARD_KEYS: CollectionCard['key'][] = ['furniture', 'woodAndIron', 'ironwork'];
 
 const CARD_IMAGES: Record<CollectionCard['key'], string> = {
-  furniture: 'assets/images/about/furniture.png',
-  woodAndIron: 'assets/images/about/wood-and-iron.png',
-  ironwork: 'assets/images/about/iron.png',
+  furniture: 'assets/images/brand/about-furniture.svg',
+  woodAndIron: 'assets/images/brand/about-wood-iron.svg',
+  ironwork: 'assets/images/brand/about-iron.svg',
 };
 
 // Backend category slugs differ from the card keys (kebab-case).

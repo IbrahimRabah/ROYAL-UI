@@ -34,12 +34,17 @@
 .pf-hero__scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse 70% 100% at 50% 50%,
-    rgba(13, 13, 13, 0.64) 0%,
-    rgba(13, 13, 13, 0.6) 45%,
-    rgba(13, 13, 13, 0.42) 100%
-  );
+  // Phones: the headline fills the whole hero, so the drawing behind it is dimmed evenly.
+  background: rgba(20, 28, 51, 0.8);
+
+  @media (min-width: 768px) {
+    background: radial-gradient(
+      ellipse 70% 100% at 50% 50%,
+      rgba(20, 28, 51, 0.64) 0%,
+      rgba(20, 28, 51, 0.6) 45%,
+      rgba(20, 28, 51, 0.42) 100%
+    );
+  }
 }
 
 .pf-hero__inner {
@@ -52,7 +57,7 @@
   max-inline-size: 56ch;
   margin-inline: auto;
   text-align: center;
-  text-shadow: 0 1px 12px rgba(13, 13, 13, 0.5);
+  text-shadow: 0 1px 12px rgba(20, 28, 51, 0.5);
 }
 
 .pf-hero__eyebrow {
@@ -81,7 +86,7 @@
 .pf-hero__rule {
   inline-size: 72px;
   block-size: 1px;
-  background: var(--gold);
+  background: var(--gold-lt);
 }
 
 .pf-hero__subtitle {
@@ -124,7 +129,7 @@
     transform: translateY(-6px);
 
     .pf-card__media {
-      box-shadow: 0 18px 36px rgba(20, 17, 15, 0.18);
+      box-shadow: 0 18px 36px rgba(31, 42, 74, 0.18);
     }
   }
 
@@ -259,13 +264,13 @@
   margin: 0;
   max-inline-size: 48ch;
   line-height: 1.8;
-  color: rgba(242, 235, 225, 0.75);
+  color: rgba(241, 243, 245, 0.75);
 }
 
 .pf-cta__btn {
   margin-block-start: var(--sp-3);
-  background: var(--gold) !important;
-  border-color: var(--gold) !important;
+  background: var(--paper) !important;
+  border-color: var(--paper) !important;
   color: var(--ink) !important;
   padding-inline: var(--sp-6) !important;
   padding-block: var(--sp-3) !important;

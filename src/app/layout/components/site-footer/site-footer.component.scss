@@ -47,7 +47,7 @@
 }
 
 .site-footer__bottom {
-  border-block-start: 1px solid rgba(242, 235, 225, 0.12);
+  border-block-start: 1px solid rgba(241, 243, 245, 0.12);
 }
 
 .site-footer__grid {
@@ -110,7 +110,7 @@
     align-items: center;
     gap: var(--sp-2);
     padding: var(--sp-1) var(--sp-3);
-    border: 1px solid rgba(242, 235, 225, 0.25);
+    border: 1px solid rgba(241, 243, 245, 0.25);
     border-radius: var(--r-full);
     font-size: var(--fs-sm);
   }
@@ -151,8 +151,8 @@
 
   dt {
     font-size: var(--fs-xs);
-    // --text-muted is tuned for light surfaces; --taupe is its legible counterpart on the dark footer
-    color: var(--taupe);
+    // --text-muted is tuned for light surfaces; --text-muted-on-dark is its legible counterpart on the navy footer
+    color: var(--text-muted-on-dark);
   }
 
   dd {
@@ -181,7 +181,7 @@
   justify-content: center;
   inline-size: 2.75rem;
   block-size: 2.75rem;
-  border: 1px solid rgba(242, 235, 225, 0.25);
+  border: 1px solid rgba(241, 243, 245, 0.25);
   border-radius: var(--r-full);
   color: var(--cream);
   opacity: 0.85;

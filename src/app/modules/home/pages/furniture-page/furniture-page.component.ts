@@ -18,6 +18,7 @@ export class FurniturePageComponent {
   private readonly languageStore = inject(LanguageStoreService);
 
   readonly bannerUrl = APP_CONFIG.departments.furniture.banner;
+  readonly mobileBannerUrl = APP_CONFIG.departments.furniture.bannerMobile;
   readonly categories = signal<CategoryNode[]>([]);
   readonly products = signal<ProductSummaryResponse[]>([]);
   readonly productsLoading = signal(true);

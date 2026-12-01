@@ -27,7 +27,7 @@
 .category-banner__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.05) 65%);
+  background: linear-gradient(to top, rgba(20, 28, 51, 0.92) 0%, rgba(20, 28, 51, 0.72) 50%, rgba(20, 28, 51, 0.12) 90%);
 }
 
 .category-banner__content {
@@ -125,7 +125,7 @@
     content: '';
     position: absolute;
     inset: var(--sp-3);
-    border: 1px solid rgba(212, 168, 98, 0.7);
+    border: 1px solid rgba(201, 211, 230, 0.7);
     border-radius: calc(var(--r-md) - 2px);
     opacity: 0;
     transform: scale(1.04);
@@ -142,7 +142,7 @@
     .category-banner__cta {
       background: var(--gold);
       border-color: var(--gold);
-      color: var(--ink);
+      color: var(--on-brand);
     }
 
     &::after {

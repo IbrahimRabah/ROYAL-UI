@@ -52,11 +52,11 @@
 }
 
 .about-gender__panel--him .about-gender__image {
-  opacity: 0.55;
+  opacity: 0.3;
 }
 
 .about-gender__panel--her .about-gender__image {
-  opacity: 0.7;
+  opacity: 0.2;
 }
 
 .about-gender__content {
@@ -115,9 +115,21 @@
 .about-gender__cta--him {
   color: var(--paper) !important;
   border-color: var(--paper) !important;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+  }
 }
 
 .about-gender__cta--her {
   color: var(--ink) !important;
   border-color: var(--ink) !important;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+  }
 }

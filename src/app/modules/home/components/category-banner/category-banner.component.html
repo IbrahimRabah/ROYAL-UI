@@ -1,13 +1,10 @@
 <section class="category-banner section">
   <div class="container-vl">
     <a class="category-banner__hero" [routerLink]="link">
-      <img
-        class="category-banner__image"
-        [src]="bannerUrl"
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
+      <picture class="art-picture">
+        <source *ngIf="mobileBannerUrl" media="(max-width: 767.98px)" [attr.srcset]="mobileBannerUrl" />
+        <img class="category-banner__image" [src]="bannerUrl" alt="" loading="lazy" decoding="async" />
+      </picture>
       <span class="category-banner__scrim" aria-hidden="true"></span>
       <span class="category-banner__content">
         <h1 *ngIf="heading === 'h1'; else h2" class="category-banner__title">{{ title }}</h1>

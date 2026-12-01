@@ -36,7 +36,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(to top, rgba(13, 13, 13, 0.75), rgba(13, 13, 13, 0.2) 60%);
+  background: linear-gradient(to top, rgba(20, 28, 51, 0.75), rgba(20, 28, 51, 0.2) 60%);
 }
 
 .plp__hero-image,
@@ -125,7 +125,7 @@
   padding-inline: var(--sp-1);
   border-radius: var(--r-full);
   background: var(--brand);
-  color: var(--ink);
+  color: var(--on-brand);
   font-size: 0.7rem;
   font-weight: 700;
 }

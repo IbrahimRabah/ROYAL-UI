@@ -8,6 +8,6 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PromoBannerComponent {
-  @Input() imageUrl: string | null = 'assets/images/home/custom.jpg';
+  @Input() imageUrl: string | null = 'assets/images/brand/custom-blueprint.svg';
   @Input() link: string | unknown[] = '/custom-request';
 }

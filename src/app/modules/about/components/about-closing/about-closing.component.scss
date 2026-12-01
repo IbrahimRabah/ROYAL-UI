@@ -36,7 +36,7 @@
 }
 
 .about-closing__heading-line--gold {
-  color: var(--gold-dp);
+  color: var(--gold-lt);
 }
 
 .about-closing__paragraph {
@@ -44,7 +44,7 @@
   margin: 0 0 var(--sp-6);
   font-size: var(--fs-base);
   line-height: 1.8;
-  color: rgba(242, 235, 225, 0.75);
+  color: rgba(241, 243, 245, 0.75);
 }
 
 .about-closing__actions {
@@ -58,11 +58,18 @@
   align-items: center;
   gap: var(--sp-2);
   color: var(--paper) !important;
-  border-color: rgba(242, 235, 225, 0.4) !important;
+  border-color: rgba(241, 243, 245, 0.4) !important;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: var(--fs-sm);
   border-radius: var(--r-sm) !important;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--paper) !important;
+    border-color: var(--paper) !important;
+    color: var(--ink) !important;
+  }
 }
 
 .about-closing__image-wrap {
@@ -84,7 +91,7 @@
   font-size: clamp(3rem, 10vw, 7rem);
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: rgba(184, 134, 63, 0.12);
+  color: rgba(100, 116, 139, 0.12);
   text-align: center;
   overflow-wrap: anywhere;
   pointer-events: none;

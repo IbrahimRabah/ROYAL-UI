@@ -1,17 +1,17 @@
 :root {
-  --ink: #14110f;
-  --ink-2: #2c2825;
-  --walnut: #6b4a2f;
-  --oak: #c89b6a;
-  --iron: #2a2522;
-  --gold: #b8863f;
-  --gold-lt: #d4a862;
-  --gold-dp: #8f6329;
-  --cream: #f2ebe1;
-  --paper: #faf6f1;
-  --taupe: #a89684;
-  --line: #ede5da;
-  --line-soft: rgba(20, 17, 15, 0.08);
+  --ink: #1f2a4a;
+  --ink-2: #2e3a5e;
+  --walnut: #3b4a6b;
+  --oak: #94a3b8;
+  --iron: #18203a;
+  --gold: #1f2a4a;
+  --gold-lt: #c9d3e6;
+  --gold-dp: #141c33;
+  --cream: #f1f3f5;
+  --paper: #ffffff;
+  --taupe: #64748b;
+  --line: #e6e9ee;
+  --line-soft: rgba(31, 42, 74, 0.08);
   --warn: #c8833a;
   --warn-bg: #fbf3e4;
   --stop: #a94436;
@@ -44,19 +44,26 @@
   --r-md: 8px;
   --r-lg: 16px;
   --r-full: 999px;
-  --shadow-sm: 0 1px 3px rgba(20, 17, 15, 0.06);
-  --shadow-md: 0 4px 16px rgba(20, 17, 15, 0.08);
+  --shadow-sm: 0 1px 3px rgba(31, 42, 74, 0.06);
+  --shadow-md: 0 4px 16px rgba(31, 42, 74, 0.1);
 
   --surface: var(--paper);
   --surface-alt: var(--cream);
   --text: var(--ink);
-  --text-muted: #6b5d4f;
+  // #64748B (client slate) is 4.28:1 on #F1F3F5, under the 4.5:1 AA minimum; this one shade darker passes on both surfaces.
+  --text-muted: #5b6b82;
+  // Secondary text on navy surfaces (footer labels, captions): 5.9:1 on --ink.
+  --text-muted-on-dark: #9aa8c2;
   --brand: var(--gold);
   --brand-hover: var(--gold-dp);
-  // Brand colour for TEXT on light surfaces. The bright gold (--brand) is only ~3:1 on paper/cream, below the 4.5:1
-  // WCAG AA minimum for body-size text; the deeper gold passes. Keep --brand for fills, borders and icons.
-  --brand-text: var(--gold-dp);
-  --border: #e0d5c7;
+  // Palette (client brief, Dec 2026): Navy Blue & White — #FFFFFF, #F1F3F5, #64748B, #1F2A4A.
+  // The legacy token names (--gold, --cream, --paper…) are kept so every component follows the
+  // new palette without a rename; --gold is now the navy brand colour and --gold-lt is a light
+  // navy tint reserved for accents on dark (navy) surfaces.
+  --brand-text: var(--ink);
+  // Text/icon colour on a brand (navy) fill.
+  --on-brand: #ffffff;
+  --border: #d9dee5;
 
   --fs-xs: clamp(0.6875rem, 0.66rem + 0.15vw, 0.75rem);
   --fs-sm: clamp(0.8125rem, 0.775rem + 0.2vw, 0.875rem);
@@ -69,7 +76,7 @@
   --fs-h2: clamp(2rem, 1.6rem + 2vw, 2.75rem);
   --fs-h1: clamp(2.5rem, 1.9rem + 3vw, 3.5rem);
 
-  --overlay: rgba(20, 17, 15, 0.5);
+  --overlay: rgba(20, 28, 51, 0.55);
   --admin-bg: #F6F5F3;
   --admin-surface: #FFFFFF;
   --admin-surface-alt: #FAFAFB;

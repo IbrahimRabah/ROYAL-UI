@@ -15,8 +15,14 @@
 @use 'styles/admin-card';
 @use 'styles/admin-toolbar';
 @use 'styles/admin-scroll';
+// Art-directed banners: <picture> only swaps the source, so it must not add a box of its own and the <img>
+// keeps the layout it had before (absolute fill, block, etc.).
+picture.art-picture {
+  display: contents;
+}
+
 img.img-loading {
   opacity: 0.4;
-  background: #1c1c1c;
+  background: var(--cream);
   transition: opacity 0.2s ease;
 }

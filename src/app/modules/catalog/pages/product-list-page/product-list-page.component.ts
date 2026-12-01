@@ -169,7 +169,7 @@ export class ProductListPageComponent {
 
   readonly bannerUrl = computed(() => this.categoryDetail()?.bannerUrl ?? null);
   // Promotional tile: one fixed committed asset, never derived from a category slug.
-  readonly promoUrl = 'assets/images/products/all-products/new-arrivals.png';
+  readonly promoUrl = 'assets/images/brand/new-arrivals.svg';
 
   readonly heroTitle = computed(() => this.categoryDetail()?.name ?? null);
   readonly heroDescription = computed(() => this.categoryDetail()?.description ?? null);

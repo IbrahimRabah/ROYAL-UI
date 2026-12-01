@@ -1,5 +1,8 @@
 <section class="pf-hero">
-  <img class="pf-hero__image" src="assets/images/portfolio/banner.png" alt="" fetchpriority="high" loading="eager" />
+  <picture class="art-picture">
+    <source media="(max-width: 767.98px)" srcset="assets/images/brand/portfolio-hero-mobile.svg" />
+    <img class="pf-hero__image" src="assets/images/brand/portfolio-hero.svg" alt="" fetchpriority="high" loading="eager" />
+  </picture>
   <span class="pf-hero__scrim" aria-hidden="true"></span>
   <div class="container-vl pf-hero__inner">
     <span class="pf-hero__eyebrow">{{ 'portfolio.hero.eyebrow' | translate }}</span>

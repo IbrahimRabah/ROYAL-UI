@@ -372,7 +372,7 @@
 .rd__btn--primary {
   border-color: var(--gold);
   background: var(--gold);
-  color: var(--ink);
+  color: var(--on-brand);
 
   &:hover:not(:disabled),
   &:focus-visible {
@@ -531,7 +531,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--sp-5);
-  background: rgba(20, 17, 15, 0.9);
+  background: rgba(31, 42, 74, 0.9);
   animation: rd-fade 150ms ease both;
 }
 
@@ -551,14 +551,14 @@
   block-size: 48px;
   border: none;
   border-radius: var(--r-full);
-  background: rgba(242, 235, 225, 0.15);
+  background: rgba(241, 243, 245, 0.15);
   color: #fff;
   font-size: 1.25rem;
   cursor: pointer;
 
   &:hover,
   &:focus-visible {
-    background: rgba(242, 235, 225, 0.3);
+    background: rgba(241, 243, 245, 0.3);
   }
 }
 

@@ -42,7 +42,7 @@
 
 .review-dialog__product {
   margin: var(--sp-1) 0 0;
-  color: var(--text-muted, #6b6b6b);
+  color: var(--text-muted, #64748b);
   font-size: var(--fs-sm);
 }
 
@@ -81,26 +81,26 @@
   block-size: 48px;
   border: none;
   background: transparent;
-  color: var(--border, #d9d4cc);
+  color: var(--border, #d9dee5);
   font-size: 2rem;
   line-height: 1;
   cursor: pointer;
 
   &:focus-visible {
-    outline: 2px solid var(--gold, #b8863b);
+    outline: 2px solid var(--gold, #1f2a4a);
     border-radius: var(--r-md);
   }
 }
 
 .review-dialog__star--on {
-  color: var(--gold, #b8863b);
+  color: var(--gold, #1f2a4a);
 }
 
 .review-dialog__textarea {
   inline-size: 100%;
   min-block-size: 110px;
   padding: var(--sp-3);
-  border: 1px solid var(--border, #d9d4cc);
+  border: 1px solid var(--border, #d9dee5);
   border-radius: var(--r-md);
   background: transparent;
   color: inherit;
@@ -108,14 +108,14 @@
   resize: vertical;
 
   &:focus-visible {
-    outline: 2px solid var(--gold, #b8863b);
+    outline: 2px solid var(--gold, #1f2a4a);
     outline-offset: 1px;
   }
 }
 
 .review-dialog__counter {
   align-self: flex-end;
-  color: var(--text-muted, #6b6b6b);
+  color: var(--text-muted, #64748b);
   font-size: var(--fs-xs);
 }
 
@@ -123,7 +123,7 @@
   display: flex;
   gap: var(--sp-2);
   margin: 0;
-  color: var(--text-muted, #6b6b6b);
+  color: var(--text-muted, #64748b);
   font-size: var(--fs-sm);
 }
 
@@ -138,7 +138,7 @@
 .review-dialog__btn {
   min-block-size: 44px;
   padding: var(--sp-2) var(--sp-5);
-  border: 1px solid var(--border, #d9d4cc);
+  border: 1px solid var(--border, #d9dee5);
   border-radius: var(--r-md);
   background: transparent;
   color: inherit;
@@ -152,7 +152,7 @@
 }
 
 .review-dialog__btn--primary {
-  border-color: var(--gold, #b8863b);
-  background: var(--gold, #b8863b);
+  border-color: var(--gold, #1f2a4a);
+  background: var(--gold, #1f2a4a);
   color: #fff;
 }

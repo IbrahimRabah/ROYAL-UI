@@ -36,8 +36,15 @@
 .vl-pagination__page--active {
   background: var(--brand);
   border-color: var(--brand);
-  color: var(--ink);
+  color: var(--on-brand);
   font-weight: 700;
+
+  &:hover:not(:disabled),
+  &:focus-visible:not(:disabled) {
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
+    color: var(--on-brand);
+  }
 }
 
 .vl-pagination__ellipsis {

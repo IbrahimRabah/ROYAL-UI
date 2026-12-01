@@ -28,7 +28,7 @@
       inset-block: 0;
       inset-inline-end: 0;
       inline-size: 1px;
-      background: color-mix(in srgb, var(--gold) 15%, transparent);
+      background: color-mix(in srgb, var(--gold-lt) 15%, transparent);
     }
   }
 }
@@ -71,7 +71,7 @@
   font-size: var(--fs-lg);
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--gold);
+  color: var(--gold-lt);
   white-space: nowrap;
   overflow: hidden;
 }
@@ -102,7 +102,7 @@
   &:hover,
   &:focus-visible {
     background: var(--admin-sidebar-hover);
-    color: var(--gold);
+    color: var(--gold-lt);
   }
 }
 
@@ -175,18 +175,18 @@
     background: var(--admin-sidebar-hover);
 
     .admin-sidebar__icon {
-      color: var(--gold);
+      color: var(--gold-lt);
     }
   }
 }
 
 .admin-sidebar__link--active {
-  background: color-mix(in srgb, var(--gold) 10%, transparent);
-  border-inline-start-color: var(--gold);
-  color: var(--gold);
+  background: color-mix(in srgb, var(--gold-lt) 10%, transparent);
+  border-inline-start-color: var(--gold-lt);
+  color: var(--gold-lt);
 
   .admin-sidebar__icon {
-    color: var(--gold);
+    color: var(--gold-lt);
   }
 }
 

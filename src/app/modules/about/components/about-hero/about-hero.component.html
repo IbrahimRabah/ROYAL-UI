@@ -1,11 +1,14 @@
 <section class="about-hero">
-  <img
-    class="about-hero__image"
-    src="assets/images/about/banner.png"
-    [alt]="'about.hero.imageAlt' | translate"
-    fetchpriority="high"
-    loading="eager"
-  />
+  <picture class="art-picture">
+    <source media="(max-width: 767.98px)" srcset="assets/images/brand/about-hero-mobile.svg" />
+    <img
+      class="about-hero__image"
+      src="assets/images/brand/about-hero.svg"
+      [alt]="'about.hero.imageAlt' | translate"
+      fetchpriority="high"
+      loading="eager"
+    />
+  </picture>
   <span class="about-hero__scrim" aria-hidden="true"></span>
 
   <div class="about-hero__content">

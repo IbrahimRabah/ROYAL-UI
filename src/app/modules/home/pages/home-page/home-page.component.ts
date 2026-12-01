@@ -21,6 +21,8 @@ export class HomePageComponent {
   readonly categories = signal<CategoryNode[]>([]);
   readonly furnitureBanner = APP_CONFIG.departments.furniture.banner;
   readonly architecturalBanner = APP_CONFIG.departments.architectural.banner;
+  readonly furnitureBannerMobile = APP_CONFIG.departments.furniture.bannerMobile;
+  readonly architecturalBannerMobile = APP_CONFIG.departments.architectural.bannerMobile;
   readonly workCategories = signal<PortfolioCategory[]>([]);
 
   /** Every product category is a tile under the furniture banner. */

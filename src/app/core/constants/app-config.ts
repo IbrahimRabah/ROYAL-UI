@@ -1,8 +1,8 @@
 export const APP_CONFIG = {
   /** The storefront's two departments. Banners live in assets until the admin gets a banner screen. */
   departments: {
-    furniture: { banner: 'assets/images/departments/furniture-banner.jpg' },
-    architectural: { banner: 'assets/images/departments/crital-banner.jpg' },
+    furniture: { banner: 'assets/images/brand/dept-furniture.svg', bannerMobile: 'assets/images/brand/dept-furniture-mobile.svg' },
+    architectural: { banner: 'assets/images/brand/dept-ironwork.svg', bannerMobile: 'assets/images/brand/dept-ironwork-mobile.svg' },
   },
   pagination: {
     products: { size: 24, maxSize: 60 },
@@ -71,9 +71,13 @@ export const APP_CONFIG = {
   },
 
   contact: {
-    whatsappUrl: 'https://wa.me/201033033636',
-    phone: '01033033636',
+    /** Calls (header, footer, contact page "Call us"). */
+    phone: '01150500787',
+    /** Every WhatsApp chat on the site opens with this number; the WhatsApp labels show it too. */
+    whatsapp: '01150500787',
+    whatsappUrl: 'https://wa.me/201150500787',
     quotes: '01150500787',
-    email: 'theroyaliron@gmail.com',
+    /** The store mailbox (Hostinger). Order-confirmation emails are sent from it too (backend MAIL_USERNAME). */
+    email: 'info@royal-iron.com',
   },
 } as const;

@@ -1,11 +1,14 @@
 <section class="contact-hero">
-  <img
-    class="contact-hero__image"
-    src="assets/images/contact/banner.png"
-    [alt]="'contact.hero.imageAlt' | translate"
-    fetchpriority="high"
-    loading="eager"
-  />
+  <picture class="art-picture">
+    <source media="(max-width: 767.98px)" srcset="assets/images/brand/contact-hero-mobile.svg" />
+    <img
+      class="contact-hero__image"
+      src="assets/images/brand/contact-hero.svg"
+      [alt]="'contact.hero.imageAlt' | translate"
+      fetchpriority="high"
+      loading="eager"
+    />
+  </picture>
   <span class="contact-hero__scrim" aria-hidden="true"></span>
 
   <div class="contact-hero__content">

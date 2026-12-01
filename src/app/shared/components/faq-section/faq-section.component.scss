@@ -16,14 +16,14 @@
 .faq__list {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--border, #e3dfd8);
+  border: 1px solid var(--border, #d9dee5);
   border-radius: var(--r-lg);
   background: var(--surface, #fff);
   overflow: hidden;
 }
 
 .faq__item {
-  border-block-end: 1px solid var(--border, #e3dfd8);
+  border-block-end: 1px solid var(--border, #d9dee5);
 
   &:last-child {
     border-block-end: none;
@@ -52,11 +52,11 @@
     flex-shrink: 0;
     font-size: 1.5rem;
     line-height: 1;
-    color: var(--gold, #b8863b);
+    color: var(--gold, #1f2a4a);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--gold, #b8863b);
+    outline: 2px solid var(--gold, #1f2a4a);
     outline-offset: -2px;
   }
 }

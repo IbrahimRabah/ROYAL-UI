@@ -207,7 +207,7 @@
 .address-dialog__save {
   border: none;
   background: var(--gold);
-  color: var(--ink);
+  color: var(--on-brand);
 
   &:hover:not(:disabled) {
     transform: translateY(-1px);

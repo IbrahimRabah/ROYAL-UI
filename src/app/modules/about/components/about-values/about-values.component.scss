@@ -9,12 +9,12 @@
   font-family: var(--display);
   font-size: var(--fs-h3);
   text-align: center;
-  color: var(--gold);
+  color: var(--gold-lt);
 }
 
 .about-values__grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr)); // minmax: long uppercase English titles must not widen the columns past a 320px screen
   gap: var(--sp-6) var(--sp-4);
 
   @include breakpoints.md {
@@ -39,14 +39,14 @@
       inset-block: var(--sp-2);
       inset-inline-start: 0;
       inline-size: 1px;
-      background: rgba(176, 133, 66, 0.2);
+      background: rgba(100, 116, 139, 0.2);
     }
   }
 }
 
 .about-values__icon {
   font-size: 2.25rem;
-  color: var(--gold);
+  color: var(--gold-lt);
 }
 
 .about-values__title {
@@ -55,11 +55,12 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--paper);
+  overflow-wrap: anywhere;
 }
 
 .about-values__description {
   margin: 0;
   font-size: var(--fs-sm);
   line-height: 1.6;
-  color: rgba(242, 235, 225, 0.7);
+  color: rgba(241, 243, 245, 0.7);
 }

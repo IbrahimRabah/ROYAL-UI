@@ -6,7 +6,7 @@
   border: none;
   border-radius: var(--r-sm);
   background: var(--gold);
-  color: var(--ink);
+  color: var(--on-brand);
   font-family: var(--body);
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -28,7 +28,7 @@
 .invoice-download-button__spinner {
   inline-size: 14px;
   block-size: 14px;
-  border: 2px solid rgba(13, 13, 13, 0.3);
+  border: 2px solid rgba(20, 28, 51, 0.3);
   border-block-start-color: var(--ink);
   border-radius: 50%;
   animation: invoice-download-spin 700ms linear infinite;
