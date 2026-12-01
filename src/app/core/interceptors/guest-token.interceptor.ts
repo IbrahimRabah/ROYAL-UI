@@ -7,7 +7,7 @@ import {
   HttpInterceptor,
   HttpRequest,
 } from '@angular/common/http';
-import { Observable, catchError, switchMap, throwError } from 'rxjs';
+import { Observable, catchError, map, of, switchMap, throwError } from 'rxjs';
 
 import { ErrorCode } from '../enums/error-code';
 import { isApiError } from '../models';
@@ -25,7 +25,10 @@ export class GuestTokenInterceptor implements HttpInterceptor {
       return next.handle(req);
     }
 
-    return next.handle(this.withGuestToken(req)).pipe(
+    // No token yet (a guest's token is cleared after they place an order, and the startup fetch fails if the API
+    // was down when the page loaded): fetch one first instead of sending a request the API will reject.
+    return this.withGuestToken(req).pipe(
+      switchMap((withToken) => next.handle(withToken)),
       catchError((err: unknown) => {
         if (!(err instanceof HttpErrorResponse) || err.status !== 401) {
           return throwError(() => err);
@@ -50,8 +53,9 @@ export class GuestTokenInterceptor implements HttpInterceptor {
     );
   }
 
-  private withGuestToken(req: HttpRequest<unknown>): HttpRequest<unknown> {
-    const token = this.guestTokenService.getToken();
-    return token ? req.clone({ setHeaders: { 'X-Guest-Token': token } }) : req;
+  private withGuestToken(req: HttpRequest<unknown>): Observable<HttpRequest<unknown>> {
+    const existing = this.guestTokenService.getToken();
+    const token$ = existing ? of(existing) : this.guestTokenService.ensureToken();
+    return token$.pipe(map((token) => (token ? req.clone({ setHeaders: { 'X-Guest-Token': token } }) : req)));
   }
 }
