@@ -186,6 +186,17 @@
     min-block-size: 44px;
   }
 
+  // PrimeNG date picker — the same one the rest of the admin uses. Never wider than its column.
+  :host ::ng-deep p-datepicker {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  :host ::ng-deep .sa__pdate.p-datepicker {
+    inline-size: 100%;
+    min-block-size: 44px;
+  }
+
   :host .sa__filters ::ng-deep .sa__pselect.p-select {
     inline-size: auto;
     flex: 1 1 200px;

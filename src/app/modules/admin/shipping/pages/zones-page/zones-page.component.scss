@@ -304,9 +304,14 @@
   }
 }
 
-.zp__select {
-  direction: inherit;
+// PrimeNG select: the same dropdown the rest of the admin uses.
+:host ::ng-deep .zp__pselect.p-select {
+  flex: 1 1 10rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
 }
+
 
 .zp__save,
 .zp__close {
@@ -543,13 +548,15 @@
 
 .zp__gov-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--sp-2);
+  min-inline-size: 0;
 
-  .zp__select {
-    flex: 1 1 10rem;
-
+  // The select takes the row on phones (its button wraps underneath); fixed width from tablet up.
+  ::ng-deep .zp__pselect.p-select {
     @include breakpoints.md {
       flex: 0 0 14rem;
+      inline-size: 14rem;
     }
   }
 }

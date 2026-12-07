@@ -24,24 +24,21 @@ interface Form {
   linkLabelEn: string;
   animation: AnnouncementAnimation;
   theme: AnnouncementTheme;
-  startsAt: string;
-  endsAt: string;
+  startsAt: Date | null;
+  endsAt: Date | null;
   active: boolean;
   dismissible: boolean;
   showCountdown: boolean;
   promotionId: number | null;
 }
 
-function toLocalInput(iso: string | null | undefined): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+function toDate(iso: string | null | undefined): Date | null {
+  return iso ? new Date(iso) : null;
 }
 
 const emptyForm = (): Form => ({
   id: null, textAr: '', textEn: '', linkUrl: '', linkLabelAr: '', linkLabelEn: '', animation: 'MARQUEE', theme: 'GOLD',
-  startsAt: '', endsAt: '', active: true, dismissible: true, showCountdown: false, promotionId: null,
+  startsAt: null, endsAt: null, active: true, dismissible: true, showCountdown: false, promotionId: null,
 });
 
 /**
@@ -90,7 +87,7 @@ export class AnnouncementsPageComponent {
     if (!f || !f.showCountdown) return null;
     const p = this.linked();
     if (p) return p.endsAt;
-    return f.endsAt ? new Date(f.endsAt).toISOString() : null;
+    return f.endsAt ? f.endsAt.toISOString() : null;
   });
   readonly canSave = computed(() => {
     const f = this.form();
@@ -127,8 +124,8 @@ export class AnnouncementsPageComponent {
   edit(a: AdminAnnouncement): void {
     this.form.set({
       id: a.id, textAr: a.textAr ?? '', textEn: a.textEn ?? '', linkUrl: a.linkUrl ?? '', linkLabelAr: a.linkLabelAr ?? '',
-      linkLabelEn: a.linkLabelEn ?? '', animation: a.animation, theme: a.theme, startsAt: toLocalInput(a.startsAt),
-      endsAt: toLocalInput(a.endsAt), active: a.active, dismissible: a.dismissible, showCountdown: a.showCountdown,
+      linkLabelEn: a.linkLabelEn ?? '', animation: a.animation, theme: a.theme, startsAt: toDate(a.startsAt),
+      endsAt: toDate(a.endsAt), active: a.active, dismissible: a.dismissible, showCountdown: a.showCountdown,
       promotionId: a.promotionId ?? null,
     });
   }
@@ -137,15 +134,15 @@ export class AnnouncementsPageComponent {
     this.form.set(null);
   }
 
-  patch(field: keyof Form, value: string | boolean | number | null): void {
+  patch(field: keyof Form, value: string | boolean | number | Date | null): void {
     const f = this.form();
     if (f) {
       this.form.set({ ...f, [field]: value });
     }
   }
 
-  pickPromotion(value: string): void {
-    this.patch('promotionId', value ? Number(value) : null);
+  pickPromotion(value: number | null): void {
+    this.patch('promotionId', value ?? null);
   }
 
   save(): void {
@@ -159,8 +156,8 @@ export class AnnouncementsPageComponent {
       linkLabelEn: f.linkLabelEn.trim() || null,
       animation: f.animation,
       theme: f.theme,
-      startsAt: f.startsAt ? new Date(f.startsAt).toISOString() : null,
-      endsAt: f.endsAt ? new Date(f.endsAt).toISOString() : null,
+      startsAt: f.startsAt ? f.startsAt.toISOString() : null,
+      endsAt: f.endsAt ? f.endsAt.toISOString() : null,
       active: f.active,
       dismissible: f.dismissible,
       showCountdown: f.showCountdown,

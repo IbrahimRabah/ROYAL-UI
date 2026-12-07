@@ -30,8 +30,8 @@ interface Form {
   targetId: number | null;
   targetName: string;
   percent: string;
-  startsAt: string;
-  endsAt: string;
+  startsAt: Date | null;
+  endsAt: Date | null;
   headlineAr: string;
   headlineEn: string;
   confirmHigh: boolean;
@@ -39,15 +39,11 @@ interface Form {
   bannerMobileUrl: string | null;
 }
 
-/** `2026-11-10T14:30` in the browser's own time zone: what a datetime-local box wants. */
-function toLocalInput(iso: string): string {
-  const d = new Date(iso);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
-
-function inHours(hours: number): string {
-  return toLocalInput(new Date(Date.now() + hours * 3_600_000).toISOString());
+/** A moment `hours` from now, with the seconds dropped: the date picker only shows hours and minutes. */
+function inHours(hours: number): Date {
+  const d = new Date(Date.now() + hours * 3_600_000);
+  d.setSeconds(0, 0);
+  return d;
 }
 
 const emptyForm = (): Form => ({
@@ -98,7 +94,7 @@ export class DiscountsPageComponent {
     const pct = this.percentNumber();
     const targetOk = f.scope === 'ALL' || f.targetId !== null;
     return f.nameAr.trim().length > 0 && pct > 0 && pct <= 95 && targetOk && !!f.startsAt && !!f.endsAt
-      && new Date(f.endsAt).getTime() > new Date(f.startsAt).getTime() && (!this.needsConfirm() || f.confirmHigh);
+      && f.endsAt.getTime() > f.startsAt.getTime() && (!this.needsConfirm() || f.confirmHigh);
   });
 
   private readonly pick$ = new Subject<string>();
@@ -132,8 +128,8 @@ export class DiscountsPageComponent {
     });
   }
 
-  setState(value: string): void {
-    this.stateFilter.set((value || null) as PromotionState | null);
+  setState(value: PromotionState | null): void {
+    this.stateFilter.set(value || null);
     this.load();
   }
 
@@ -160,7 +156,7 @@ export class DiscountsPageComponent {
     this.impact.set(null);
   }
 
-  patch(field: keyof Form, value: string | number | boolean | null): void {
+  patch(field: keyof Form, value: string | number | boolean | Date | null): void {
     const f = this.form();
     if (f) {
       this.form.set({ ...f, [field]: value });
@@ -187,9 +183,9 @@ export class DiscountsPageComponent {
     }
   }
 
-  pickCategory(value: string): void {
+  pickCategory(value: number | null): void {
     const f = this.form();
-    const row = this.categories().find((c) => String(c.id) === value);
+    const row = this.categories().find((c) => c.id === value);
     if (f) {
       this.form.set({ ...f, targetId: row?.id ?? null, targetName: row?.name ?? '' });
     }
@@ -204,8 +200,8 @@ export class DiscountsPageComponent {
       scope: f.scope,
       targetId: f.scope === 'ALL' ? null : f.targetId,
       percent: Number(f.percent),
-      startsAt: new Date(f.startsAt).toISOString(),
-      endsAt: new Date(f.endsAt).toISOString(),
+      startsAt: f.startsAt!.toISOString(),
+      endsAt: f.endsAt!.toISOString(),
       headlineAr: f.headlineAr.trim() || null,
       headlineEn: f.headlineEn.trim() || null,
       confirmHighDiscount: f.confirmHigh,
@@ -330,8 +326,8 @@ export class DiscountsPageComponent {
   private formOf(p: AdminPromotion): Form {
     return {
       id: p.id, nameAr: p.nameAr, nameEn: p.nameEn ?? '', scope: p.scope, targetId: p.targetId ?? null,
-      targetName: p.targetName ?? '', percent: String(p.percent), startsAt: toLocalInput(p.startsAt),
-      endsAt: toLocalInput(p.endsAt), headlineAr: p.headlineAr ?? '', headlineEn: p.headlineEn ?? '',
+      targetName: p.targetName ?? '', percent: String(p.percent), startsAt: new Date(p.startsAt),
+      endsAt: new Date(p.endsAt), headlineAr: p.headlineAr ?? '', headlineEn: p.headlineEn ?? '',
       confirmHigh: p.percent > HIGH_DISCOUNT, bannerUrl: p.bannerUrl ?? null, bannerMobileUrl: p.bannerMobileUrl ?? null,
     };
   }

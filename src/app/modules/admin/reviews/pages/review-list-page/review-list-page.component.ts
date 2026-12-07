@@ -80,7 +80,7 @@ export class ReviewListPageComponent {
     this.search$.next(value);
   }
 
-  onRating(value: string): void {
+  onRating(value: number | null): void {
     this.rating.set(value ? Number(value) : null);
     this.page.set(0);
     this.load();

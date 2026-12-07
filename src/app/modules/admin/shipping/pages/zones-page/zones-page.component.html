@@ -184,10 +184,20 @@
         <div class="zp__calc-form">
           <label class="zp__term zp__term--wide">
             <span class="zp__term-label">{{ 'admin.shipping.calc.governorate' | translate }}</span>
-            <select class="zp__input zp__select" [value]="calcGovernorateId() ?? ''" (change)="onCalcGovernorate($any($event.target).value)">
-              <option value="">{{ 'admin.shipping.calc.placeholder' | translate }}</option>
-              <option *ngFor="let gov of servedGovernorates()" [value]="gov.id">{{ govName(gov) }}</option>
-            </select>
+            <p-select
+              [ngModel]="calcGovernorateId()"
+              (ngModelChange)="onCalcGovernorate($event)"
+              [options]="servedGovernorates()"
+              optionValue="id"
+              [filter]="true"
+              [showClear]="true"
+              [placeholder]="'admin.shipping.calc.placeholder' | translate"
+              appendTo="self"
+              styleClass="zp__pselect"
+            >
+              <ng-template let-gov pTemplate="item">{{ govName(gov) }}</ng-template>
+              <ng-template let-gov pTemplate="selectedItem">{{ govName(gov) }}</ng-template>
+            </p-select>
           </label>
 
           <label class="zp__term" *ngFor="let size of sizes">
@@ -272,17 +282,18 @@
             </div>
             <div class="zp__gov-actions">
               <label class="visually-hidden" [for]="'move-' + gov.id">{{ 'admin.shipping.governorates.move' | translate }}</label>
-              <select
-                [id]="'move-' + gov.id"
-                class="zp__input zp__select"
-                [value]="gov.zoneId ?? ''"
+              <p-select
+                [inputId]="'move-' + gov.id"
+                [ngModel]="gov.zoneId ?? null"
+                (ngModelChange)="onMoveChange(gov, $event)"
+                [options]="zoneOptions()"
+                optionLabel="label"
+                optionValue="value"
+                optionDisabled="disabled"
                 [disabled]="busyKey() !== null"
-                (change)="onMoveChange(gov, $any($event.target).value)"
-              >
-                <option *ngFor="let zone of zones()" [value]="zone.zoneId" [disabled]="!isComplete(zone)">
-                  {{ zoneName(zone) }}
-                </option>
-              </select>
+                appendTo="self"
+                styleClass="zp__pselect"
+              ></p-select>
               <button type="button" class="zp__close" [disabled]="busyKey() !== null" (click)="closeGov(gov)">
                 <i class="pi pi-ban" aria-hidden="true"></i>
                 {{ 'admin.shipping.governorates.close' | translate }}
@@ -308,18 +319,20 @@
             </div>
             <div class="zp__gov-actions">
               <label class="visually-hidden" [for]="'assign-' + gov.id">{{ 'admin.shipping.governorates.assignPlaceholder' | translate }}</label>
-              <select
-                [id]="'assign-' + gov.id"
-                class="zp__input zp__select"
+              <p-select
+                [inputId]="'assign-' + gov.id"
+                [ngModel]="assignChoice(gov)"
+                (ngModelChange)="onAssignChoice(gov, $event)"
+                [options]="zoneOptions()"
+                optionLabel="labelWithNote"
+                optionValue="value"
+                optionDisabled="disabled"
+                [showClear]="true"
                 [disabled]="busyKey() !== null"
-                [value]="assignChoice(gov) ?? ''"
-                (change)="onAssignChoice(gov, $any($event.target).value)"
-              >
-                <option value="">{{ 'admin.shipping.governorates.assignPlaceholder' | translate }}</option>
-                <option *ngFor="let zone of zones()" [value]="zone.zoneId" [disabled]="!isComplete(zone)">
-                  {{ zoneName(zone) }}<ng-container *ngIf="!isComplete(zone)"> — {{ 'admin.shipping.governorates.zoneIncomplete' | translate }}</ng-container>
-                </option>
-              </select>
+                [placeholder]="'admin.shipping.governorates.assignPlaceholder' | translate"
+                appendTo="self"
+                styleClass="zp__pselect"
+              ></p-select>
               <button
                 type="button"
                 class="zp__save"

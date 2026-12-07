@@ -59,9 +59,10 @@
 
       <label class="sa__field">
         <span class="sa__label">{{ 'marketing.announcements.animation' | translate }}</span>
-        <select class="sa__select" (change)="patch('animation', $any($event.target).value)">
-          <option *ngFor="let a of animations" [value]="a" [selected]="f.animation === a">{{ 'marketing.announcements.animations.' + a | translate }}</option>
-        </select>
+        <p-select [ngModel]="f.animation" (ngModelChange)="patch('animation', $event)" [options]="animations" appendTo="self" styleClass="sa__pselect">
+          <ng-template let-option pTemplate="item">{{ 'marketing.announcements.animations.' + option | translate }}</ng-template>
+          <ng-template let-option pTemplate="selectedItem">{{ 'marketing.announcements.animations.' + option | translate }}</ng-template>
+        </p-select>
       </label>
 
       <div class="sa__field" role="radiogroup" [attr.aria-label]="'marketing.announcements.theme' | translate">
@@ -75,19 +76,50 @@
 
       <label class="sa__field">
         <span class="sa__label">{{ 'marketing.announcements.startsAt' | translate }}</span>
-        <input type="datetime-local" class="sa__input" dir="ltr" [value]="f.startsAt" (input)="patch('startsAt', $any($event.target).value)" />
+        <p-datepicker
+          [ngModel]="f.startsAt"
+          (ngModelChange)="patch('startsAt', $event)"
+          dateFormat="yy-mm-dd"
+          [showTime]="true"
+          hourFormat="24"
+          [showIcon]="true"
+          [iconDisplay]="'input'"
+          [showClear]="true"
+          appendTo="body"
+          styleClass="sa__pdate"
+        ></p-datepicker>
       </label>
       <label class="sa__field">
         <span class="sa__label">{{ 'marketing.announcements.endsAt' | translate }}</span>
-        <input type="datetime-local" class="sa__input" dir="ltr" [value]="f.endsAt" (input)="patch('endsAt', $any($event.target).value)" />
+        <p-datepicker
+          [ngModel]="f.endsAt"
+          (ngModelChange)="patch('endsAt', $event)"
+          dateFormat="yy-mm-dd"
+          [showTime]="true"
+          hourFormat="24"
+          [showIcon]="true"
+          [iconDisplay]="'input'"
+          [showClear]="true"
+          appendTo="body"
+          styleClass="sa__pdate"
+        ></p-datepicker>
       </label>
 
       <label class="sa__field">
         <span class="sa__label">{{ 'marketing.announcements.promotion' | translate }}</span>
-        <select class="sa__select" (change)="pickPromotion($any($event.target).value)">
-          <option value="">{{ 'marketing.announcements.noPromotion' | translate }}</option>
-          <option *ngFor="let p of promotions()" [value]="p.id" [selected]="f.promotionId === p.id">{{ p.nameAr }} ({{ p.percent }}%)</option>
-        </select>
+        <p-select
+          [ngModel]="f.promotionId"
+          (ngModelChange)="pickPromotion($event)"
+          [options]="promotions()"
+          optionValue="id"
+          [showClear]="true"
+          [placeholder]="'marketing.announcements.noPromotion' | translate"
+          appendTo="self"
+          styleClass="sa__pselect"
+        >
+          <ng-template let-option pTemplate="item">{{ option.nameAr }} ({{ option.percent }}%)</ng-template>
+          <ng-template let-option pTemplate="selectedItem">{{ option.nameAr }} ({{ option.percent }}%)</ng-template>
+        </p-select>
         <span class="sa__muted">{{ 'marketing.announcements.promotionHint' | translate }}</span>
       </label>
     </div>

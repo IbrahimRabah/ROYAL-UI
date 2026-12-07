@@ -81,6 +81,17 @@ export class ZonesPageComponent {
   readonly servedGovernorates = computed(() => this.governorates().filter((g) => g.served));
   readonly closedGovernorates = computed(() => this.governorates().filter((g) => !g.served));
 
+  /** Zones as dropdown options; a zone that cannot take governorates yet is shown but not selectable. */
+  readonly zoneOptions = computed(() => {
+    this.languageStore.lang();
+    const incomplete = this.translate.instant('admin.shipping.governorates.zoneIncomplete');
+    return this.zones().map((zone) => {
+      const complete = this.isComplete(zone);
+      const label = this.zoneName(zone);
+      return { value: zone.zoneId, label, labelWithNote: complete ? label : `${label} — ${incomplete}`, disabled: !complete };
+    });
+  });
+
   readonly calcResult = computed<CalcResult | null>(() => {
     const govId = this.calcGovernorateId();
     const gov = this.governorates().find((g) => g.id === govId);
@@ -306,12 +317,12 @@ export class ZonesPageComponent {
     return choice === undefined ? (gov.zoneId ?? null) : choice;
   }
 
-  onAssignChoice(gov: AdminGovernorateResponse, value: string): void {
+  onAssignChoice(gov: AdminGovernorateResponse, value: number | null): void {
     this.assignChoices.update((c) => ({ ...c, [gov.id]: value ? Number(value) : null }));
   }
 
   /** Served rows move on selection; closed rows pick, then press the button. */
-  onMoveChange(gov: AdminGovernorateResponse, value: string): void {
+  onMoveChange(gov: AdminGovernorateResponse, value: number | null): void {
     const zoneId = Number(value);
     if (!zoneId || zoneId === gov.zoneId) return;
     this.assign(gov, zoneId, 'toast.shipping.governorateMoved');
@@ -360,7 +371,7 @@ export class ZonesPageComponent {
 
   // ---------------------------------------------------------------- calculator
 
-  onCalcGovernorate(value: string): void {
+  onCalcGovernorate(value: number | null): void {
     this.calcGovernorateId.set(value ? Number(value) : null);
   }
 

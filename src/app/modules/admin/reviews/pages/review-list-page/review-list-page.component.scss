@@ -82,8 +82,14 @@
   gap: var(--sp-3);
 }
 
+// PrimeNG select: the same dropdown the rest of the admin uses.
+:host ::ng-deep .review-list__pselect.p-select {
+  flex: 1 1 180px;
+  min-inline-size: 0;
+  min-block-size: 44px;
+}
+
 .review-list__input,
-.review-list__select,
 .review-list__textarea {
   min-block-size: 44px;
   padding: var(--sp-2) var(--sp-3);

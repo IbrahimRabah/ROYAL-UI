@@ -25,17 +25,26 @@
 
       <label class="sa__field">
         <span class="sa__label">{{ 'marketing.discounts.scope' | translate }}</span>
-        <select class="sa__select" (change)="setScope($any($event.target).value)">
-          <option *ngFor="let s of scopes" [value]="s" [selected]="f.scope === s">{{ 'marketing.discounts.scopes.' + s | translate }}</option>
-        </select>
+        <p-select [ngModel]="f.scope" (ngModelChange)="setScope($event)" [options]="scopes" appendTo="self" styleClass="sa__pselect">
+          <ng-template let-option pTemplate="item">{{ 'marketing.discounts.scopes.' + option | translate }}</ng-template>
+          <ng-template let-option pTemplate="selectedItem">{{ 'marketing.discounts.scopes.' + option | translate }}</ng-template>
+        </p-select>
       </label>
 
       <label class="sa__field" *ngIf="f.scope === 'CATEGORY'">
         <span class="sa__label">{{ 'marketing.discounts.category' | translate }}</span>
-        <select class="sa__select" (change)="pickCategory($any($event.target).value)">
-          <option value="">{{ 'marketing.discounts.pickCategory' | translate }}</option>
-          <option *ngFor="let c of categories()" [value]="c.id" [selected]="f.targetId === c.id">{{ c.name }}</option>
-        </select>
+        <p-select
+          [ngModel]="f.targetId"
+          (ngModelChange)="pickCategory($event)"
+          [options]="categories()"
+          optionLabel="name"
+          optionValue="id"
+          [filter]="true"
+          filterBy="name"
+          [placeholder]="'marketing.discounts.pickCategory' | translate"
+          appendTo="self"
+          styleClass="sa__pselect"
+        ></p-select>
         <span class="sa__muted">{{ 'marketing.discounts.categoryHint' | translate }}</span>
       </label>
 
@@ -59,11 +68,31 @@
 
       <label class="sa__field">
         <span class="sa__label">{{ 'marketing.discounts.startsAt' | translate }}</span>
-        <input type="datetime-local" class="sa__input" dir="ltr" [value]="f.startsAt" (input)="patch('startsAt', $any($event.target).value)" />
+        <p-datepicker
+          [ngModel]="f.startsAt"
+          (ngModelChange)="patch('startsAt', $event)"
+          dateFormat="yy-mm-dd"
+          [showTime]="true"
+          hourFormat="24"
+          [showIcon]="true"
+          [iconDisplay]="'input'"
+          appendTo="body"
+          styleClass="sa__pdate"
+        ></p-datepicker>
       </label>
       <label class="sa__field">
         <span class="sa__label">{{ 'marketing.discounts.endsAt' | translate }}</span>
-        <input type="datetime-local" class="sa__input" dir="ltr" [value]="f.endsAt" (input)="patch('endsAt', $any($event.target).value)" />
+        <p-datepicker
+          [ngModel]="f.endsAt"
+          (ngModelChange)="patch('endsAt', $event)"
+          dateFormat="yy-mm-dd"
+          [showTime]="true"
+          hourFormat="24"
+          [showIcon]="true"
+          [iconDisplay]="'input'"
+          appendTo="body"
+          styleClass="sa__pdate"
+        ></p-datepicker>
       </label>
 
       <label class="sa__field">
@@ -179,10 +208,19 @@
 
   <!-- The list -->
   <div class="sa__filters">
-    <select class="sa__select" [attr.aria-label]="'marketing.discounts.stateFilter' | translate" (change)="setState($any($event.target).value)">
-      <option value="">{{ 'marketing.discounts.allStates' | translate }}</option>
-      <option *ngFor="let s of states" [value]="s" [selected]="stateFilter() === s">{{ 'marketing.discounts.states.' + s | translate }}</option>
-    </select>
+    <p-select
+      [ngModel]="stateFilter()"
+      (ngModelChange)="setState($event)"
+      [options]="states"
+      [showClear]="true"
+      [placeholder]="'marketing.discounts.allStates' | translate"
+      [ariaLabel]="'marketing.discounts.stateFilter' | translate"
+      appendTo="self"
+      styleClass="sa__pselect"
+    >
+      <ng-template let-option pTemplate="item">{{ 'marketing.discounts.states.' + option | translate }}</ng-template>
+      <ng-template let-option pTemplate="selectedItem">{{ 'marketing.discounts.states.' + option | translate }}</ng-template>
+    </p-select>
   </div>
 
   <p *ngIf="failed()" class="sa__error" role="alert">

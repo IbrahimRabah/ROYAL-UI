@@ -29,10 +29,19 @@
       [attr.aria-label]="'reviews.admin.search' | translate"
       (input)="onSearch($any($event.target).value)"
     />
-    <select class="review-list__select" [attr.aria-label]="'reviews.admin.allStars' | translate" (change)="onRating($any($event.target).value)">
-      <option value="">{{ 'reviews.admin.allStars' | translate }}</option>
-      <option *ngFor="let s of starOptions" [value]="s" [selected]="rating() === s">{{ s }} ★</option>
-    </select>
+    <p-select
+      [ngModel]="rating()"
+      (ngModelChange)="onRating($event)"
+      [options]="starOptions"
+      [showClear]="true"
+      [placeholder]="'reviews.admin.allStars' | translate"
+      [ariaLabel]="'reviews.admin.allStars' | translate"
+      appendTo="self"
+      styleClass="review-list__pselect"
+    >
+      <ng-template let-option pTemplate="item">{{ option }} ★</ng-template>
+      <ng-template let-option pTemplate="selectedItem">{{ option }} ★</ng-template>
+    </p-select>
   </div>
 
   <div *ngIf="selectedCount() > 0" class="review-list__bulk" role="region">
