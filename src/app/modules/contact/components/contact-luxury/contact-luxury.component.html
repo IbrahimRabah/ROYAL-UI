@@ -14,13 +14,27 @@
         </div>
 
         <div class="contact-luxury__image-wrap">
-          <img
-            class="contact-luxury__image"
-            src="assets/images/brand/contact-feature.svg"
-            [alt]="'contact.luxury.imageAlt' | translate"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture class="art-picture">
+            <source
+              type="image/avif"
+              srcset="assets/images/photos/contact-feature-480.avif 480w, assets/images/photos/contact-feature-800.avif 800w"
+              sizes="(min-width: 768px) 45vw, 100vw"
+            />
+            <source
+              type="image/webp"
+              srcset="assets/images/photos/contact-feature-480.webp 480w, assets/images/photos/contact-feature-800.webp 800w"
+              sizes="(min-width: 768px) 45vw, 100vw"
+            />
+            <img
+              class="contact-luxury__image"
+              src="assets/images/photos/contact-feature-800.jpg"
+              srcset="assets/images/photos/contact-feature-480.jpg 480w, assets/images/photos/contact-feature-800.jpg 800w"
+              sizes="(min-width: 768px) 45vw, 100vw"
+              [alt]="'contact.luxury.imageAlt' | translate"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </div>
       </div>
 

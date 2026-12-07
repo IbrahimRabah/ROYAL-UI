@@ -27,4 +27,9 @@ export class CategoryBannerComponent {
   @Input() tiles: DepartmentTile[] = [];
   /** The page's own H1 is the banner title when true (a department page); false on the home page (an H2). */
   @Input() heading: 'h1' | 'h2' = 'h2';
+
+  /** A `.jpg` banner in assets has `.avif` and `.webp` siblings; any other URL (an SVG, an upload) has none. */
+  variant(url: string, ext: 'avif' | 'webp'): string | null {
+    return /^assets\/.+\.jpg$/.test(url) ? url.replace(/\.jpg$/, `.${ext}`) : null;
+  }
 }

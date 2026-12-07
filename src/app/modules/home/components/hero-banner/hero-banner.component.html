@@ -1,12 +1,41 @@
 <section class="hero-banner">
-  <!-- LCP image (an SVG illustration, 3:1): loaded eagerly at high priority, the opposite of every other image on the page. -->
+  <!-- LCP image (a photo: 3:1 from md up, a 4:3 crop on phones): loaded eagerly at high priority, the opposite of
+       every other image on the page. AVIF, then WebP, then JPG for browsers that take neither. -->
   <picture class="art-picture">
-    <source media="(max-width: 767.98px)" srcset="assets/images/brand/home-hero-mobile.svg" />
+    <source
+      media="(max-width: 767.98px)"
+      type="image/avif"
+      srcset="assets/images/photos/home-hero-mobile-480.avif 480w, assets/images/photos/home-hero-mobile-768.avif 768w"
+      sizes="100vw"
+    />
+    <source
+      media="(max-width: 767.98px)"
+      type="image/webp"
+      srcset="assets/images/photos/home-hero-mobile-480.webp 480w, assets/images/photos/home-hero-mobile-768.webp 768w"
+      sizes="100vw"
+    />
+    <source
+      media="(max-width: 767.98px)"
+      srcset="assets/images/photos/home-hero-mobile-480.jpg 480w, assets/images/photos/home-hero-mobile-768.jpg 768w"
+      sizes="100vw"
+    />
+    <source
+      type="image/avif"
+      srcset="assets/images/photos/home-hero-1024.avif 1024w, assets/images/photos/home-hero-1600.avif 1600w"
+      sizes="100vw"
+    />
+    <source
+      type="image/webp"
+      srcset="assets/images/photos/home-hero-1024.webp 1024w, assets/images/photos/home-hero-1600.webp 1600w"
+      sizes="100vw"
+    />
     <img
       class="hero-banner__image"
-      src="assets/images/brand/home-hero.svg"
-      width="2400"
-      height="800"
+      src="assets/images/photos/home-hero-1600.jpg"
+      srcset="assets/images/photos/home-hero-1024.jpg 1024w, assets/images/photos/home-hero-1600.jpg 1600w"
+      sizes="100vw"
+      width="1600"
+      height="533"
       [alt]="'home.hero.imageAlt' | translate"
       fetchpriority="high"
       loading="eager"

@@ -10,6 +10,15 @@
   border-radius: var(--r-md);
   min-block-size: 9.5rem;
   background: var(--ink) center 55% / cover no-repeat;
+  // The workshop photo under a navy tint. JPG first for browsers without image-set() types, then AVIF/WebP.
+  background-image: linear-gradient(rgba(20, 28, 51, 0.35), rgba(20, 28, 51, 0.35)),
+    url('/assets/images/photos/promo-custom-768.jpg');
+  background-image: linear-gradient(rgba(20, 28, 51, 0.35), rgba(20, 28, 51, 0.35)),
+    image-set(
+      url('/assets/images/photos/promo-custom-768.avif') type('image/avif'),
+      url('/assets/images/photos/promo-custom-768.webp') type('image/webp'),
+      url('/assets/images/photos/promo-custom-768.jpg') type('image/jpeg')
+    );
   color: var(--cream);
   text-decoration: none;
 }
@@ -18,6 +27,14 @@
   .promo-banner__link {
     min-block-size: 11.5rem;
     padding-inline: var(--sp-8);
+    background-image: linear-gradient(rgba(20, 28, 51, 0.35), rgba(20, 28, 51, 0.35)),
+      url('/assets/images/photos/promo-custom-1600.jpg');
+    background-image: linear-gradient(rgba(20, 28, 51, 0.35), rgba(20, 28, 51, 0.35)),
+      image-set(
+        url('/assets/images/photos/promo-custom-1600.avif') type('image/avif'),
+        url('/assets/images/photos/promo-custom-1600.webp') type('image/webp'),
+        url('/assets/images/photos/promo-custom-1600.jpg') type('image/jpeg')
+      );
   }
 }
 

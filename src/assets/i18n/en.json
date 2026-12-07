@@ -355,7 +355,7 @@
   },
   "about": {
     "hero": {
-      "imageAlt": "ROYAL IRON banner",
+      "imageAlt": "A hand-forged wrought-iron staircase railing with a walnut handrail by ROYAL IRON",
       "titleLine1": "Crafted to Last.",
       "titleLine2": "Made in Egypt.",
       "subtitle": "Handcrafted furniture in wood and forged iron, made in Egypt since 2008.",
@@ -365,7 +365,7 @@
       "eyebrow": "OUR STORY",
       "headingLine1": "Wood and Iron.",
       "headingLine2": "Made by Hand.",
-      "imageAlt": "ROYAL IRON craftsmanship",
+      "imageAlt": "A walnut tabletop and a hand-forged iron base on a workshop bench beside the forge",
       "paragraph1": "ROYAL IRON is an Egyptian furniture workshop, founded in 2008 with a simple idea: furniture should be solid enough to outlast the home it is made for.",
       "paragraph2": "Bedrooms, dining sets, tables, consoles, shelving, desks, mirrors and kitchen units — oak and walnut surfaces on black forged frames, sometimes with marble, glass or cane. We also build gates, railings and window grilles to order.",
       "paragraph3": "After around 15 years at the bench and the forge, we still believe the best furniture is the kind you never need to replace."
@@ -376,17 +376,17 @@
       "furniture": {
         "title": "Furniture for Every Room.",
         "description": "Bedrooms, dining sets, tables, consoles, shelving and desks.",
-        "imageAlt": "ROYAL IRON furniture"
+        "imageAlt": "A solid wood bookshelf and sideboard in a blue study"
       },
       "woodAndIron": {
         "title": "Wood Meets Forged Iron.",
         "description": "Oak and walnut surfaces on black forged frames.",
-        "imageAlt": "ROYAL IRON wood and iron"
+        "imageAlt": "A walnut coffee table on a forged-iron base"
       },
       "ironwork": {
         "title": "Ironwork to Order.",
         "description": "Gates, railings and window grilles made to your measurements.",
-        "imageAlt": "ROYAL IRON ironwork"
+        "imageAlt": "A wrought-iron garden fence and gate"
       }
     },
     "values": {
@@ -444,12 +444,12 @@
       "furniture": {
         "title": "Home Furniture",
         "tagline": "Solid. Warm. Built to last.",
-        "imageAlt": "ROYAL IRON home furniture"
+        "imageAlt": "A walnut TV unit on forged-iron legs against a navy wall"
       },
       "ironwork": {
         "title": "Custom Ironwork",
         "tagline": "Gates. Railings. Grilles.",
-        "imageAlt": "ROYAL IRON custom ironwork"
+        "imageAlt": "A hand-forged wrought-iron balcony railing at dusk"
       }
     }
   },
@@ -558,7 +558,7 @@
   },
   "contact": {
     "hero": {
-      "imageAlt": "ROYAL IRON contact banner",
+      "imageAlt": "A hand-forged wrought-iron villa gate at dusk by ROYAL IRON",
       "eyebrow": "WE'D LOVE TO HEAR FROM YOU",
       "heading": "Contact Us",
       "body": "Our team is here to help with any questions, requests, or feedback.",
@@ -590,7 +590,7 @@
       }
     },
     "luxury": {
-      "imageAlt": "ROYAL IRON delivery",
+      "imageAlt": "A walnut desk on a forged-iron frame in a navy home office",
       "headingLine1": "Crafted,",
       "headingLine2": "delivered",
       "headingLine3": "to you.",
@@ -635,7 +635,7 @@
   "home": {
     "hero": {
       "title": "Royal Iron: iron furniture and architectural metalwork, made to order in Egypt",
-      "imageAlt": "ROYAL IRON furniture",
+      "imageAlt": "Wood and forged-iron furniture by ROYAL IRON in a navy-blue room",
       "tagline": "Handcrafted furniture in wood and forged iron, made in Egypt since 2008.",
       "cta": "Shop Now"
     },

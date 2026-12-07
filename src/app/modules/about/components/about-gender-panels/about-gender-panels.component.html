@@ -1,12 +1,26 @@
 <section class="about-gender">
   <div class="about-gender__panel about-gender__panel--him">
-    <img
-      class="about-gender__image"
-      src="assets/images/brand/about-warm.svg"
-      [alt]="'about.craftPanels.furniture.imageAlt' | translate"
-      loading="lazy"
-      decoding="async"
-    />
+    <picture class="art-picture">
+      <source
+        type="image/avif"
+        srcset="assets/images/photos/craft-furniture-600.avif 600w, assets/images/photos/craft-furniture-960.avif 960w"
+        sizes="(min-width: 768px) 50vw, 100vw"
+      />
+      <source
+        type="image/webp"
+        srcset="assets/images/photos/craft-furniture-600.webp 600w, assets/images/photos/craft-furniture-960.webp 960w"
+        sizes="(min-width: 768px) 50vw, 100vw"
+      />
+      <img
+        class="about-gender__image"
+        src="assets/images/photos/craft-furniture-960.jpg"
+        srcset="assets/images/photos/craft-furniture-600.jpg 600w, assets/images/photos/craft-furniture-960.jpg 960w"
+        sizes="(min-width: 768px) 50vw, 100vw"
+        [alt]="'about.craftPanels.furniture.imageAlt' | translate"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
     <div class="about-gender__content">
       <h3 class="about-gender__title">{{ 'about.craftPanels.furniture.title' | translate }}</h3>
       <p class="about-gender__tagline">{{ 'about.craftPanels.furniture.tagline' | translate }}</p>
@@ -21,13 +35,27 @@
   </div>
 
   <div class="about-gender__panel about-gender__panel--her">
-    <img
-      class="about-gender__image"
-      src="assets/images/brand/about-ironwork.svg"
-      [alt]="'about.craftPanels.ironwork.imageAlt' | translate"
-      loading="lazy"
-      decoding="async"
-    />
+    <picture class="art-picture">
+      <source
+        type="image/avif"
+        srcset="assets/images/photos/craft-ironwork-600.avif 600w, assets/images/photos/craft-ironwork-960.avif 960w"
+        sizes="(min-width: 768px) 50vw, 100vw"
+      />
+      <source
+        type="image/webp"
+        srcset="assets/images/photos/craft-ironwork-600.webp 600w, assets/images/photos/craft-ironwork-960.webp 960w"
+        sizes="(min-width: 768px) 50vw, 100vw"
+      />
+      <img
+        class="about-gender__image"
+        src="assets/images/photos/craft-ironwork-960.jpg"
+        srcset="assets/images/photos/craft-ironwork-600.jpg 600w, assets/images/photos/craft-ironwork-960.jpg 960w"
+        sizes="(min-width: 768px) 50vw, 100vw"
+        [alt]="'about.craftPanels.ironwork.imageAlt' | translate"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
     <div class="about-gender__content">
       <h3 class="about-gender__title">{{ 'about.craftPanels.ironwork.title' | translate }}</h3>
       <p class="about-gender__tagline">{{ 'about.craftPanels.ironwork.tagline' | translate }}</p>

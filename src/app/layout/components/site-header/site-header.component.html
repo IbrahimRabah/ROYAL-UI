@@ -58,11 +58,19 @@
 <nav class="site-depts" [attr.aria-label]="'common.menu' | translate">
   <div class="container-vl site-depts__inner">
     <a routerLink="/furniture" class="site-depts__tile">
-      <img class="site-depts__img" src="assets/images/brand/dept-furniture-tile.svg" alt="" loading="lazy" decoding="async" />
+      <picture class="art-picture">
+        <source type="image/avif" srcset="assets/images/photos/dept-furniture-tile.avif" />
+        <source type="image/webp" srcset="assets/images/photos/dept-furniture-tile.webp" />
+        <img class="site-depts__img" src="assets/images/photos/dept-furniture-tile.jpg" alt="" loading="lazy" decoding="async" />
+      </picture>
       <span class="site-depts__label">{{ 'header.nav.furniture' | translate }}</span>
     </a>
     <a routerLink="/portfolio" class="site-depts__tile">
-      <img class="site-depts__img" src="assets/images/brand/dept-ironwork-tile.svg" alt="" loading="lazy" decoding="async" />
+      <picture class="art-picture">
+        <source type="image/avif" srcset="assets/images/photos/dept-ironwork-tile.avif" />
+        <source type="image/webp" srcset="assets/images/photos/dept-ironwork-tile.webp" />
+        <img class="site-depts__img" src="assets/images/photos/dept-ironwork-tile.jpg" alt="" loading="lazy" decoding="async" />
+      </picture>
       <span class="site-depts__label">{{ 'header.nav.architecturalWork' | translate }}</span>
     </a>
   </div>

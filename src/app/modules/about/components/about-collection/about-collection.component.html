@@ -12,14 +12,22 @@
         *ngFor="let card of cards"
       >
         <div class="about-collection__image-wrap">
-          <img
-            appImgFallback
-            class="about-collection__image"
-            [src]="card.image | imageUrl"
-            [alt]="'about.collection.' + card.key + '.imageAlt' | translate"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture class="art-picture">
+            <source type="image/avif" [attr.srcset]="card.image.avif" sizes="(min-width: 768px) 33vw, 100vw" />
+            <source type="image/webp" [attr.srcset]="card.image.webp" sizes="(min-width: 768px) 33vw, 100vw" />
+            <img
+              appImgFallback
+              class="about-collection__image"
+              [src]="card.image.src"
+              [attr.srcset]="card.image.jpg"
+              sizes="(min-width: 768px) 33vw, 100vw"
+              width="800"
+              height="600"
+              [alt]="'about.collection.' + card.key + '.imageAlt' | translate"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <span class="about-collection__scrim" aria-hidden="true"></span>
         </div>
 

@@ -1,13 +1,29 @@
 <section class="about-story section">
   <div class="container-vl about-story__grid">
     <div class="about-story__image-wrap">
-      <img
-        class="about-story__image"
-        src="assets/images/brand/about-story.svg"
-        [alt]="'about.story.imageAlt' | translate"
-        loading="lazy"
-        decoding="async"
-      />
+      <picture class="art-picture">
+        <source
+          type="image/avif"
+          srcset="assets/images/photos/about-story-640.avif 640w, assets/images/photos/about-story-960.avif 960w"
+          sizes="(min-width: 768px) 50vw, 100vw"
+        />
+        <source
+          type="image/webp"
+          srcset="assets/images/photos/about-story-640.webp 640w, assets/images/photos/about-story-960.webp 960w"
+          sizes="(min-width: 768px) 50vw, 100vw"
+        />
+        <img
+          class="about-story__image"
+          src="assets/images/photos/about-story-960.jpg"
+          srcset="assets/images/photos/about-story-640.jpg 640w, assets/images/photos/about-story-960.jpg 960w"
+          sizes="(min-width: 768px) 50vw, 100vw"
+          width="960"
+          height="720"
+          [alt]="'about.story.imageAlt' | translate"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
     </div>
 
     <div class="about-story__content">

@@ -2,7 +2,13 @@
   <div class="container-vl">
     <a class="category-banner__hero" [routerLink]="link">
       <picture class="art-picture">
-        <source *ngIf="mobileBannerUrl" media="(max-width: 767.98px)" [attr.srcset]="mobileBannerUrl" />
+        <ng-container *ngIf="mobileBannerUrl">
+          <source *ngIf="variant(mobileBannerUrl, 'avif') as src" media="(max-width: 767.98px)" type="image/avif" [attr.srcset]="src" />
+          <source *ngIf="variant(mobileBannerUrl, 'webp') as src" media="(max-width: 767.98px)" type="image/webp" [attr.srcset]="src" />
+          <source media="(max-width: 767.98px)" [attr.srcset]="mobileBannerUrl" />
+        </ng-container>
+        <source *ngIf="variant(bannerUrl, 'avif') as src" type="image/avif" [attr.srcset]="src" />
+        <source *ngIf="variant(bannerUrl, 'webp') as src" type="image/webp" [attr.srcset]="src" />
         <img class="category-banner__image" [src]="bannerUrl" alt="" loading="lazy" decoding="async" />
       </picture>
       <span class="category-banner__scrim" aria-hidden="true"></span>

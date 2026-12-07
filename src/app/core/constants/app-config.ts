@@ -1,8 +1,9 @@
 export const APP_CONFIG = {
-  /** The storefront's two departments. Banners live in assets until the admin gets a banner screen. */
+  /** The storefront's two departments. Banners live in assets until the admin gets a banner screen. Each JPG has
+   *  .avif and .webp siblings, which the banner offers first. */
   departments: {
-    furniture: { banner: 'assets/images/brand/dept-furniture.svg', bannerMobile: 'assets/images/brand/dept-furniture-mobile.svg' },
-    architectural: { banner: 'assets/images/brand/dept-ironwork.svg', bannerMobile: 'assets/images/brand/dept-ironwork-mobile.svg' },
+    furniture: { banner: 'assets/images/photos/dept-furniture.jpg', bannerMobile: 'assets/images/photos/dept-furniture-mobile.jpg' },
+    architectural: { banner: 'assets/images/photos/dept-ironwork.jpg', bannerMobile: 'assets/images/photos/dept-ironwork-mobile.jpg' },
   },
   pagination: {
     products: { size: 24, maxSize: 60 },

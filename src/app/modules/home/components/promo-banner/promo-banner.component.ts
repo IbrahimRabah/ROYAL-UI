@@ -8,6 +8,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PromoBannerComponent {
-  @Input() imageUrl: string | null = 'assets/images/brand/custom-blueprint.svg';
+  /** Overrides the default workshop photo (set responsively in the stylesheet) when given. */
+  @Input() imageUrl: string | null = null;
   @Input() link: string | unknown[] = '/custom-request';
 }
