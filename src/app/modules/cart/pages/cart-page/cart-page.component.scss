@@ -138,45 +138,6 @@
   }
 }
 
-.cart-page__features {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--sp-5);
-  margin-block-start: var(--sp-8);
-  padding-block-start: var(--sp-6);
-  border-block-start: 1px solid var(--line-soft);
-
-  @include breakpoints.lg {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.cart-page__feature {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-3);
-
-  i {
-    flex-shrink: 0;
-    margin-block-start: 2px;
-    font-size: 1.25rem;
-    color: var(--brand-text);
-  }
-}
-
-.cart-page__feature-title {
-  margin: 0;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: var(--text);
-}
-
-.cart-page__feature-subtitle {
-  margin: var(--sp-1) 0 0;
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-}
-
 .cart-page__mobile-bar {
   position: fixed;
   inset-inline: 0;

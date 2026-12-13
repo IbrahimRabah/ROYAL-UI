@@ -31,12 +31,6 @@
             <span>{{ selectedVariant()?.sku }}</span>
           </p>
 
-          <ul class="pdp__trust" [attr.aria-label]="'product.features.warranty.title' | translate">
-            <li><i class="pi pi-shield" aria-hidden="true"></i>{{ 'product.trust.warranty' | translate }}</li>
-            <li><i class="pi pi-money-bill" aria-hidden="true"></i>{{ 'product.trust.cod' | translate }}</li>
-            <li><i class="pi pi-wrench" aria-hidden="true"></i>{{ 'product.trust.workshop' | translate }}</li>
-          </ul>
-
           <app-product-price-block *ngIf="readyMade(); else priceOnRequest" [price]="displayPrice()" [compareAt]="selectedVariant()?.compareAtPrice" [percent]="selectedVariant()?.discountPercent"></app-product-price-block>
           <p class="pdp__tax-note" *ngIf="readyMade()">{{ 'product.taxIncluded' | translate }}</p>
           <ng-template #priceOnRequest>
@@ -90,7 +84,6 @@
             <span>{{ 'product.requestCustomSize' | translate }}</span>
           </a>
 
-          <app-vl-feature-strip class="pdp__features-wrap"></app-vl-feature-strip>
         </div>
       </div>
     </section>
@@ -144,6 +137,14 @@
           <ng-template #barOnRequest>
             <span class="pdp-bar__price">{{ 'product.priceOnRequest' | translate }}</span>
           </ng-template>
+          <app-vl-quantity-stepper
+            *ngIf="readyMade() && inStock()"
+            class="pdp-bar__qty"
+            [value]="effectiveQuantity()"
+            [max]="maxQuantity()"
+            (decrease)="decreaseQuantity()"
+            (increase)="increaseQuantity()"
+          ></app-vl-quantity-stepper>
         </div>
         <div class="pdp-bar__action">
           <ng-container *ngTemplateOutlet="primaryAction"></ng-container>

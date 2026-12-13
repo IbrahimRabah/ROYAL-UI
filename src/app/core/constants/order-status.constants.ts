@@ -124,6 +124,7 @@ export const PAYMENT_STATUS_TONE: Record<PaymentStatus, StatusTone> = {
 };
 
 export const CONSEQUENCE_STATUSES: readonly FulfillmentStatus[] = [
+  FulfillmentStatus.PROCESSING,
   FulfillmentStatus.SHIPPED,
   FulfillmentStatus.DELIVERED,
 ];

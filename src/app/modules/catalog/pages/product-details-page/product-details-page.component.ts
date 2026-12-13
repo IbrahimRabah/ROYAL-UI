@@ -25,9 +25,6 @@ import { MiniCartStateService } from '../../../../core/state/mini-cart-state.ser
 import { LanguageStoreService } from '../../../../core/state/language-store.service';
 import { UiStoreService } from '../../../../core/state/ui-store.service';
 
-/** Intersection ratio at which the page's own primary button counts as fully visible. */
-const FULLY_VISIBLE = 0.99;
-
 /** Most pieces one customer can add from the product page in a single go. */
 const MAX_QUANTITY = 99;
 
@@ -61,34 +58,16 @@ export class ProductDetailsPageComponent implements OnDestroy {
   private readonly document = inject(DOCUMENT);
   private readonly analytics = inject(AnalyticsService);
 
-  /** True whenever the page's own primary button is not fully visible in the viewport. */
+  /** The sticky bar stays on screen the whole time the product is shown (client request), not only once the page's own button scrolls away. */
   readonly barVisible = signal(false);
-  private observer: IntersectionObserver | null = null;
 
   @HostBinding('class.pdp-host--bar') get hasBar(): boolean {
     return this.barVisible();
   }
 
-  /**
-   * The primary button's wrapper only exists once the product has loaded, hence a setter.
-   * We watch that wrapper with an IntersectionObserver: no scroll listener, no layout reads.
-   * The bar shows whenever the button is not fully in view — including below the fold on first paint — so the
-   * customer can always add to the cart without hunting for the button.
-   */
+  /** The primary button's wrapper only exists once the product has loaded, hence a setter: the bar appears with it. */
   @ViewChild('primaryActionAnchor') set primaryActionAnchor(ref: ElementRef<HTMLElement> | undefined) {
-    this.observer?.disconnect();
-    this.observer = null;
-    if (!ref || !this.isBrowser || typeof IntersectionObserver === 'undefined') {
-      this.barVisible.set(false);
-      return;
-    }
-    // The bar covers every case where the button is not fully on screen: scrolled past, still below the fold on
-    // first paint, or clipped by the bottom edge of a short phone viewport (landscape / 812px tall).
-    this.observer = new IntersectionObserver(
-      ([entry]) => this.barVisible.set(entry.intersectionRatio < FULLY_VISIBLE),
-      { threshold: [0, FULLY_VISIBLE] },
-    );
-    this.observer.observe(ref.nativeElement);
+    this.barVisible.set(!!ref && this.isBrowser);
   }
 
   private readonly slug = toSignal(this.route.paramMap.pipe(map((params) => params.get('id'))), {
@@ -253,7 +232,6 @@ export class ProductDetailsPageComponent implements OnDestroy {
   ngOnDestroy(): void {
     this.seo.setJsonLd('product', null);
     this.seo.setJsonLd('breadcrumb', null);
-    this.observer?.disconnect();
     this.ui.setStickyBarVisible(false);
     this.ui.setContactProduct(null);
   }

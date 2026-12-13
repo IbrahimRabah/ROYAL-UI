@@ -29,6 +29,19 @@ import { LanguageStoreService } from '../../../../../core/state/language-store.s
 import { ToastService } from '../../../../../core/services/toast.service';
 import { AdminInvoicePdfService } from '../../../../../core/services/admin-invoice-pdf.service';
 
+/** Mirrors the backend: an order carries an invoice from PROCESSING (being prepared for shipping) onwards. */
+const INVOICEABLE: ReadonlySet<FulfillmentStatus> = new Set([
+  FulfillmentStatus.PROCESSING,
+  FulfillmentStatus.SHIPPED,
+  FulfillmentStatus.OUT_FOR_DELIVERY,
+  FulfillmentStatus.DELIVERY_FAILED,
+  FulfillmentStatus.DELIVERED,
+]);
+
+function isInvoiceable(status: FulfillmentStatus): boolean {
+  return INVOICEABLE.has(status);
+}
+
 const MONEY_FORMATTER = new Intl.NumberFormat('en-US-u-nu-latn', {
   style: 'currency',
   currency: 'EGP',
@@ -151,11 +164,11 @@ export class OrderDetailsPageComponent {
     return INVOICE_STATUS_TONE[status];
   }
 
-  /** The card shows for delivered orders once looked up, and for any order with a cancelled invoice. */
+  /** The card shows once the order is being prepared (looked up), and for any order with a cancelled invoice. */
   showInvoiceCard(order: OrderResponse): boolean {
     return (
       order.hasCancelledInvoices === true ||
-      (order.fulfillmentStatus === FulfillmentStatus.DELIVERED && (this.invoiceChecked() || this.invoiceLookupFailed()))
+      (isInvoiceable(order.fulfillmentStatus) && (this.invoiceChecked() || this.invoiceLookupFailed()))
     );
   }
 
@@ -167,7 +180,7 @@ export class OrderDetailsPageComponent {
   }
 
   canIssueInvoice(order: OrderResponse): boolean {
-    return order.fulfillmentStatus === FulfillmentStatus.DELIVERED && this.invoiceChecked() && !this.invoice();
+    return isInvoiceable(order.fulfillmentStatus) && this.invoiceChecked() && !this.invoice();
   }
 
   issueInvoice(): void {
@@ -207,7 +220,7 @@ export class OrderDetailsPageComponent {
         this.order.set(order);
         this.loading.set(false);
         if (
-          (order.fulfillmentStatus === FulfillmentStatus.DELIVERED || order.hasCancelledInvoices === true) &&
+          (isInvoiceable(order.fulfillmentStatus) || order.hasCancelledInvoices === true) &&
           !this.invoiceChecked()
         ) {
           this.lookupInvoice(order.id);

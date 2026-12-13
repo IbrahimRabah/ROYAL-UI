@@ -50,6 +50,7 @@ const TRANSITION_ICON: Partial<Record<FulfillmentStatus, string>> = {
 };
 
 const CONSEQUENCE_COPY: Partial<Record<FulfillmentStatus, string>> = {
+  [FulfillmentStatus.PROCESSING]: 'admin.orders.detail.consequence.processing',
   [FulfillmentStatus.SHIPPED]: 'admin.orders.detail.consequence.shipped',
   [FulfillmentStatus.DELIVERED]: 'admin.orders.detail.consequence.delivered',
 };

@@ -52,20 +52,6 @@
         (removeChip)="onRemoveChip($event)"
       ></app-results-header>
 
-      <a
-        *ngIf="!promoBroken()"
-        class="plp__promo"
-        routerLink="/products"
-        [queryParams]="{ newArrival: true }"
-      >
-        <img class="plp__promo-image" [src]="promoUrl" alt="" (error)="onPromoError()" />
-        <div class="plp__promo-content">
-          <span class="plp__promo-eyebrow">{{ 'products.promo.eyebrow' | translate }}</span>
-          <span class="plp__promo-headline">{{ 'products.promo.headline' | translate }}</span>
-          <span class="plp__promo-cta">{{ 'products.promo.cta' | translate }}</span>
-        </div>
-      </a>
-
       <app-sale-banner *ngIf="categorySale() as sale" class="plp-sale-banner" [promotion]="sale"></app-sale-banner>
       <app-sale-banners *ngIf="onSaleOnly() && !categorySale()" [max]="3"></app-sale-banners>
 
@@ -83,7 +69,6 @@
     </div>
   </div>
 
-  <app-vl-feature-strip class="plp__feature-strip"></app-vl-feature-strip>
 <div class="container-vl section" *ngIf="categoryId() !== null">
     <app-faq-section scope="category" [key]="categoryId()"></app-faq-section>
   </div>

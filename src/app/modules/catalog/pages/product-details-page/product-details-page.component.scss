@@ -51,12 +51,6 @@
   @include mixins.truncate(2);
 }
 
-.pdp__features-wrap {
-  display: block;
-  padding-block-start: var(--sp-4);
-  border-block-start: 1px solid var(--border);
-}
-
 .pdp__description {
   background: var(--cream);
 }
@@ -251,9 +245,20 @@
 }
 
 .pdp-bar__price {
-  color: var(--text);
+  color: var(--price);
   font-size: var(--fs-lg);
   font-weight: 700;
+}
+
+.pdp-bar__qty {
+  display: block;
+  line-height: 0;
+
+  // A notch smaller than the page stepper so price + stepper fit the bar's fixed height.
+  ::ng-deep .vl-qty-stepper__btn,
+  ::ng-deep .vl-qty-stepper__value {
+    block-size: 1.75rem;
+  }
 }
 
 .pdp-bar__action {
@@ -332,31 +337,6 @@
 .pdp__rating-average {
   font-weight: 700;
   color: var(--ink);
-}
-
-.pdp__trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-2);
-    padding: var(--sp-1) var(--sp-3);
-    border: 1px solid var(--border);
-    border-radius: var(--r-pill, 999px);
-    background: var(--cream);
-    font-size: var(--fs-sm);
-    color: var(--text);
-  }
-
-  .pi {
-    color: var(--gold);
-  }
 }
 
 .pdp__tax-note {

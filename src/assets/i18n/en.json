@@ -1236,8 +1236,9 @@
         "changePaymentStatus": "Change payment status",
         "callCustomer": "Call customer",
         "consequence": {
+          "processing": "The order's invoice will be issued with a permanent sequential number, ready to print and send with the shipment.",
           "shipped": "Stock will be deducted from inventory. This cannot be undone.",
-          "delivered": "An invoice will be issued with a permanent sequential number. This cannot be undone."
+          "delivered": "The order will be recorded as delivered. This cannot be undone."
         },
         "address": {
           "heading": "Delivery Address",
@@ -2105,15 +2106,15 @@
       },
       "issueDialog": {
         "title": "Issue invoice",
-        "lead": "Issue an invoice for order #{{orderId}} now, without waiting for delivery.",
+        "lead": "Issue an invoice for order #{{orderId}} now.",
         "idempotentNote": "This is safe to retry — if this order already has an invoice, that one is returned instead of creating a second.",
         "submit": "Issue invoice"
       },
       "uninvoiced": {
         "errorMessage": "We couldn't load the uninvoiced report.",
-        "allInvoiced": "All delivered orders are invoiced",
-        "count": "{{count}} delivered orders have no invoice",
-        "alarmNote": "This should never happen — invoices are issued automatically at delivery. Issue these manually and investigate why the automatic issuing didn't fire.",
+        "allInvoiced": "All orders from processing onwards are invoiced",
+        "count": "{{count}} orders in processing or later have no invoice",
+        "alarmNote": "This should never happen — invoices are issued automatically when an order starts processing. Issue these manually and investigate why the automatic issuing didn't fire.",
         "orderLabel": "Order #{{id}}",
         "issueInvoice": "Issue invoice"
       }
@@ -2868,12 +2869,12 @@
     "next": "Next",
     "defaults": {
       "HOME": {
-        "title": "ROYAL IRON | Furniture and wrought ironwork",
-        "description": "Furniture in wood and forged iron, plus custom gates, staircases and railings. Delivery across Egypt."
+        "title": "ROYAL IRON | Furniture and wrought iron factory",
+        "description": "The ROYAL IRON factory makes furniture in wood and forged iron, plus custom gates, staircases and railings. Delivery across Egypt."
       },
       "PRODUCTS": {
-        "title": "Furniture and ironwork | ROYAL IRON",
-        "description": "Browse tables, beds, chairs, consoles, shelving and desks in wood and forged iron."
+        "title": "Factory-made furniture and ironwork | ROYAL IRON",
+        "description": "Browse tables, beds, chairs, consoles, shelving and desks in wood and forged iron, direct from the factory."
       },
       "ABOUT": {
         "title": "About us | ROYAL IRON",

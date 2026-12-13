@@ -143,7 +143,6 @@ export class ProductListPageComponent {
   readonly mobileFiltersOpen = signal(false);
   readonly sortChoices = SORT_CHOICES;
   readonly bannerBroken = signal(false);
-  readonly promoBroken = signal(false);
 
   readonly resolved = computed<ResolvedCategory | null>(() => {
     const id = this.categoryId();
@@ -168,9 +167,6 @@ export class ProductListPageComponent {
   });
 
   readonly bannerUrl = computed(() => this.categoryDetail()?.bannerUrl ?? null);
-  // Promotional tile: one fixed committed asset, never derived from a category slug.
-  readonly promoUrl = 'assets/images/brand/new-arrivals.svg';
-
   readonly heroTitle = computed(() => this.categoryDetail()?.name ?? null);
   readonly heroDescription = computed(() => this.categoryDetail()?.description ?? null);
 
@@ -436,10 +432,6 @@ export class ProductListPageComponent {
 
   onBannerError(): void {
     this.bannerBroken.set(true);
-  }
-
-  onPromoError(): void {
-    this.promoBroken.set(true);
   }
 
   openMobileFilters(): void {

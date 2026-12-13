@@ -50,6 +50,8 @@
   --surface: var(--paper);
   --surface-alt: var(--cream);
   --text: var(--ink);
+  // Prices are black, not navy (client request).
+  --price: #000;
   // #64748B (client slate) is 4.28:1 on #F1F3F5, under the 4.5:1 AA minimum; this one shade darker passes on both surfaces.
   --text-muted: #5b6b82;
   // Secondary text on navy surfaces (footer labels, captions): 5.9:1 on --ink.

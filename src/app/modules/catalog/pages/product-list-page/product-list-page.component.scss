@@ -9,8 +9,7 @@
   margin-block-end: var(--sp-4);
 }
 
-.plp__hero,
-.plp__promo {
+.plp__hero {
   direction: ltr;
   text-align: left;
   position: relative;
@@ -30,8 +29,7 @@
   }
 }
 
-.plp__hero::after,
-.plp__promo::after {
+.plp__hero::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -39,8 +37,7 @@
   background: linear-gradient(to top, rgba(20, 28, 51, 0.75), rgba(20, 28, 51, 0.2) 60%);
 }
 
-.plp__hero-image,
-.plp__promo-image {
+.plp__hero-image {
   position: absolute;
   inset: 0;
   inline-size: 100%;
@@ -71,8 +68,7 @@
   max-inline-size: 40ch;
 }
 
-.plp__hero-title,
-.plp__promo-headline {
+.plp__hero-title {
   margin: 0;
   font-family: var(--display);
   color: var(--cream);
@@ -158,50 +154,6 @@
   flex-direction: column;
   min-inline-size: 0;
   gap: var(--sp-10);
-}
-
-.plp__promo {
-  display: block;
-}
-
-.plp__promo-content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-  justify-content: center;
-  block-size: 100%;
-  padding-inline: var(--sp-6);
-}
-
-.plp__promo-eyebrow {
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold-lt);
-}
-
-.plp__promo-headline {
-  font-size: var(--fs-h4);
-}
-
-.plp__promo-cta {
-  align-self: flex-start;
-  margin-block-start: var(--sp-2);
-  padding: var(--sp-1) var(--sp-4);
-  border: 1px solid var(--cream);
-  border-radius: var(--r-full);
-  color: var(--cream);
-  font-size: var(--fs-sm);
-}
-
-.plp__feature-strip {
-  display: block;
-  margin-block-start: var(--sp-10);
-  padding-block-start: var(--sp-6);
-  border-block-start: 1px solid var(--border);
 }
 
 // ---- sort / filter bar (phones and tablets) ------------------------------------------------------------------

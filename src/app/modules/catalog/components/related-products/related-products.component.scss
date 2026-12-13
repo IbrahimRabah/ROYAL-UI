@@ -11,12 +11,3 @@
   text-align: center;
 }
 
-.related-products__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--sp-5);
-
-  @include breakpoints.lg {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}

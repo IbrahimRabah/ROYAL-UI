@@ -2,8 +2,11 @@
   <div class="container-vl">
     <h2 class="related-products__title draw-line draw-line--center">{{ 'product.alsoLike' | translate }}</h2>
 
-    <div class="related-products__grid">
-      <app-vl-product-card *ngFor="let product of products" [product]="product"></app-vl-product-card>
-    </div>
+    <!-- A swipeable row (arrows on larger screens), like the home page's carousels, instead of a stacked grid. -->
+    <app-vl-carousel [items]="products" [ariaLabel]="'product.alsoLike' | translate">
+      <ng-template let-product>
+        <app-vl-product-card [product]="product"></app-vl-product-card>
+      </ng-template>
+    </app-vl-carousel>
   </div>
 </section>

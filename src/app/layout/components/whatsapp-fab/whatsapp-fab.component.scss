@@ -10,9 +10,9 @@
   inline-size: 3.25rem;
   block-size: 3.25rem;
   border-radius: var(--r-full);
-  // Navy, not WhatsApp green: white on #25D366 is only 1.98:1 and green is off the site palette. The icon says WhatsApp.
-  background: var(--ink);
-  color: var(--on-brand);
+  // WhatsApp green (client request); the white icon is large, so it still reads clearly.
+  background: #25d366;
+  color: #fff;
   border: 2px solid var(--paper);
   font-size: 1.6rem;
   text-decoration: none;
