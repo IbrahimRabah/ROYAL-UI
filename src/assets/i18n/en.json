@@ -356,19 +356,19 @@
   "about": {
     "hero": {
       "imageAlt": "A hand-forged wrought-iron staircase railing with a walnut handrail by ROYAL IRON",
-      "titleLine1": "Crafted to Last.",
-      "titleLine2": "Made in Egypt.",
-      "subtitle": "Handcrafted furniture in forged iron and wood, made in Egypt since 2008.",
+      "titleLine1": "Ironwork, done right.",
+      "titleLine2": "Since 2008.",
+      "subtitle": "Royal Iron makes wrought ironwork and furniture, with more than 15 years of experience and full design and production in our own factory.",
       "cta": "Discover ROYAL IRON"
     },
     "story": {
       "eyebrow": "OUR STORY",
-      "headingLine1": "Wood and Iron.",
-      "headingLine2": "Made by Hand.",
+      "headingLine1": "Founded in 2008.",
+      "headingLine2": "Still made by hand.",
       "imageAlt": "A walnut tabletop and a hand-forged iron base on a workshop bench beside the forge",
-      "paragraph1": "ROYAL IRON is an Egyptian furniture workshop, founded in 2008 with a simple idea: furniture should be solid enough to outlast the home it is made for.",
-      "paragraph2": "Bedrooms, dining sets, tables, consoles, shelving, desks, mirrors and kitchen units — oak and walnut surfaces on black forged frames, sometimes with marble, glass or cane. We also build gates, railings and window grilles to order.",
-      "paragraph3": "After around 15 years at the bench and the forge, we still believe the best furniture is the kind you never need to replace."
+      "paragraph1": "The Royal Iron factory was founded in 2008. We specialise in wrought ironwork, with a team of highly skilled, experienced craftsmen and more than 15 years of work on residential and commercial buildings across Egypt.",
+      "paragraph2": "We offer a complete design service inside the factory, and we take pride in close attention to detail. We make window guards, balconies, fences, interior and exterior doors and staircases, as well as furniture that combines wood and wrought iron.",
+      "paragraph3": "We believe our creative taste and dedication to the craft are what set us apart. Our favourite part of the job is seeing the finished piece, and how happy our customers are when they see it."
     },
     "collection": {
       "heading": "What We Make",
@@ -385,56 +385,56 @@
       },
       "ironwork": {
         "title": "Ironwork to Order.",
-        "description": "Gates, railings and window grilles made to your measurements.",
+        "description": "Window guards, balconies, fences, doors and staircases, made to your measurements.",
         "imageAlt": "A wrought-iron garden fence and gate"
       }
     },
     "values": {
-      "heading": "Built Around You",
+      "heading": "Why choose us",
       "timelessDesign": {
-        "title": "Solid Construction",
-        "description": "Joinery and frames made to last for decades."
+        "title": "Full-size drawings",
+        "description": "We measure on site and draw the design at full scale before we start."
       },
       "attentionToDetail": {
-        "title": "Attention to Detail",
-        "description": "Every detail is considered, from material to finishing."
+        "title": "A sample first",
+        "description": "We make a sample that matches the approved drawing, and finish the rest once you approve it."
       },
       "qualitySelection": {
-        "title": "Honest Materials",
-        "description": "Natural wood, forged iron, marble, glass and cane."
+        "title": "High quality",
+        "description": "Trained craftsmen and modern equipment, supervised by specialist engineers."
       },
       "madeForYou": {
-        "title": "Made to Order",
-        "description": "Pieces built to your space and your measurements."
+        "title": "Many designs, or your own",
+        "description": "Choose from a wide range, or get a custom design drawn by hand."
       }
     },
     "promise": {
-      "heading": "The ROYAL IRON Promise",
-      "cod": {
-        "title": "Cash on Delivery",
-        "description": "Pay when your order arrives."
+      "heading": "Our guarantee",
+      "agreement": {
+        "title": "A fair, clear agreement",
+        "description": "Specifications, design and price agreed up front."
       },
-      "delivery": {
-        "title": "Free Delivery in Greater Cairo",
-        "description": "Cairo, Giza and Qalyubia — everywhere else is charged per piece."
+      "craftsmen": {
+        "title": "Skilled craftsmen",
+        "description": "Trained in the best methods and the latest equipment, and always respectful."
       },
-      "cancellation": {
-        "title": "Free Cancellation",
-        "description": "Cancel any time before shipping."
+      "engineers": {
+        "title": "Engineering supervision",
+        "description": "Qualified technical staff, all working under specialist engineers."
       },
-      "authentic": {
-        "title": "Made to Order",
-        "description": "Built to your specifications."
+      "freeQuote": {
+        "title": "Free quote",
+        "description": "For a site visit and scheduling, call 01033033636."
       },
-      "whatsapp": {
-        "title": "WhatsApp Support",
-        "description": "We're here whenever you need us."
+      "pricesOnline": {
+        "title": "Our prices online",
+        "description": "Ask us on WhatsApp: 01150500787."
       }
     },
     "closing": {
-      "headingLine1": "Wood. Iron.",
-      "headingLine2": "Built to Last.",
-      "paragraph": "From the bedroom to the dining table to the front gate, ROYAL IRON builds it by hand.",
+      "headingLine1": "Order from us and get",
+      "headingLine2": "precision, speed and quality.",
+      "paragraph": "We sell to everyone, contractors, building owners and individuals, in large or small quantities, at competitive prices, with or without installation. Call for a free quote: 01033033636",
       "shopBedrooms": "Shop Bedrooms",
       "shopDining": "Shop Dining",
       "shopTables": "Shop Tables"
@@ -561,24 +561,24 @@
       "imageAlt": "A hand-forged wrought-iron villa gate at dusk by ROYAL IRON",
       "eyebrow": "WE'D LOVE TO HEAR FROM YOU",
       "heading": "Contact Us",
-      "body": "Our team is here to help with any questions, requests, or feedback.",
+      "body": "Call for a free quote, or ask us about any design. Our specialists answer general questions and review designs and engineering drawings sent by email or phone.",
       "cta": "Chat on WhatsApp"
     },
     "cards": {
       "whatsapp": {
         "title": "WhatsApp",
         "value": "01150500787",
-        "detail": "Fastest way to reach us"
+        "detail": "Our prices, and ordering online"
       },
       "phone": {
         "title": "Phone",
         "value": "+20 10 33033636",
-        "detail": "Call us directly"
+        "detail": "Site visits, free quotes and scheduling"
       },
       "email": {
         "title": "Email",
         "value": "info@royal-iron.com",
-        "detail": "We reply within 24 hours"
+        "detail": "Send your designs and drawings; we reply within 24 hours"
       },
       "trackOrder": {
         "title": "Track Your Order",
@@ -627,8 +627,8 @@
         "description": "We deliver to all 27 governorates."
       },
       "somethingElse": {
-        "title": "Something Else",
-        "description": "Message us on WhatsApp — we reply fast."
+        "title": "Ironwork enquiries",
+        "description": "Ask about design, measurements or prices, and get a free quote."
       }
     }
   },
@@ -637,7 +637,13 @@
       "title": "Royal Iron: iron furniture and architectural metalwork, made to order in Egypt",
       "imageAlt": "Wood and forged-iron furniture by ROYAL IRON in a navy-blue room",
       "tagline": "Handcrafted furniture in forged iron and wood, made in Egypt since 2008.",
-      "cta": "Shop Now"
+      "cta": "Shop Now",
+      "slider": {
+        "prev": "Previous slide",
+        "next": "Next slide",
+        "goTo": "Slide {{n}}",
+        "region": "Royal Iron offers"
+      }
     },
     "categories": {
       "title": "Shop by Category",
@@ -1082,7 +1088,8 @@
       "faqs": "FAQs",
       "team": "Team",
       "discounts": "Discounts",
-      "announcements": "Announcement bar"
+      "announcements": "Announcement bar",
+      "heroSlides": "Home page slider"
     },
     "sidebar": {
       "logoAlt": "ROYAL IRON"
@@ -3205,6 +3212,47 @@
         "on": "Switched on",
         "off": "Switched off",
         "deleted": "Deleted"
+      }
+    },
+    "heroSlides": {
+      "title": "Home page slider",
+      "subtitle": "The pictures that rotate at the top of the home page. Upload a wide picture for each slide, put them in order and switch them on or off. With none showing, the built-in picture is used.",
+      "new": "New slide",
+      "edit": "Edit slide",
+      "titleAr": "Picture description (Arabic)",
+      "titleEn": "Picture description (English)",
+      "titleHint": "Read by screen readers and search engines; not shown on the picture.",
+      "link": "Link when tapped (optional)",
+      "linkHint": "A path on this site starting with /, like /categories/beds, or an https:// link",
+      "startsAt": "Starts (optional)",
+      "endsAt": "Ends (optional)",
+      "active": "On",
+      "imageDesktop": "Wide picture (required)",
+      "imageDesktopHint": "Best at 1600×533 px (3:1). Keep the important words in the middle so they are never cropped.",
+      "imageMobile": "Phone picture (optional)",
+      "imageMobileHint": "Same 3:1 shape, e.g. 1200×400. Without it, phones show the wide picture.",
+      "saveFirst": "Save the slide first, then upload its pictures.",
+      "upload": "Upload picture",
+      "removeImage": "Remove picture",
+      "noImage": "No picture - not shown",
+      "showingNow": "Showing now",
+      "waiting": "On - not showing now",
+      "off": "Off",
+      "switchOn": "Switch on",
+      "switchOff": "Switch off",
+      "empty": "No slides yet. The home page shows the built-in picture.",
+      "unreadable": "That picture could not be read. Try JPG, PNG or WebP.",
+      "deleteConfirm": {
+        "title": "Delete this slide?",
+        "message": "The slide and its pictures are deleted for good.",
+        "confirm": "Delete"
+      },
+      "toast": {
+        "saved": "Slide saved",
+        "image": "Picture uploaded",
+        "on": "Slide switched on",
+        "off": "Slide switched off",
+        "deleted": "Slide deleted"
       }
     }
   }

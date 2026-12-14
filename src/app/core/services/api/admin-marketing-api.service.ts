@@ -5,8 +5,10 @@ import { Observable } from 'rxjs';
 import { API_ROUTES } from '../../constants/api-routes';
 import {
   AdminAnnouncement,
+  AdminHeroSlide,
   AdminPromotion,
   AnnouncementSaveRequest,
+  HeroSlideSaveRequest,
   PageResponse,
   PromotionImpact,
   PromotionSaveRequest,
@@ -94,5 +96,41 @@ export class AdminMarketingApiService {
 
   reorderAnnouncements(ids: number[]): Observable<{ reordered: number }> {
     return this.http.put<{ reordered: number }>(API_ROUTES.admin.announcements.reorder(), { ids });
+  }
+
+  // --------------------------------------------------------------- home slider
+
+  heroSlides(): Observable<AdminHeroSlide[]> {
+    return this.http.get<AdminHeroSlide[]>(API_ROUTES.admin.heroSlides.list());
+  }
+
+  createHeroSlide(body: HeroSlideSaveRequest): Observable<AdminHeroSlide> {
+    return this.http.post<AdminHeroSlide>(API_ROUTES.admin.heroSlides.list(), body);
+  }
+
+  updateHeroSlide(id: number, body: HeroSlideSaveRequest): Observable<AdminHeroSlide> {
+    return this.http.put<AdminHeroSlide>(API_ROUTES.admin.heroSlides.one(id), body);
+  }
+
+  setHeroSlideActive(id: number, active: boolean): Observable<AdminHeroSlide> {
+    return this.http.post<AdminHeroSlide>(API_ROUTES.admin.heroSlides.toggle(id, active), null);
+  }
+
+  deleteHeroSlide(id: number): Observable<void> {
+    return this.http.delete<void>(API_ROUTES.admin.heroSlides.one(id));
+  }
+
+  reorderHeroSlides(ids: number[]): Observable<{ reordered: number }> {
+    return this.http.put<{ reordered: number }>(API_ROUTES.admin.heroSlides.reorder(), { ids });
+  }
+
+  uploadHeroSlideImage(id: number, kind: BannerKind, file: File): Observable<AdminHeroSlide> {
+    const form = new FormData();
+    form.append('file', file);
+    return this.http.post<AdminHeroSlide>(API_ROUTES.admin.heroSlides.image(id), form, { params: buildHttpParams({ kind }) });
+  }
+
+  removeHeroSlideImage(id: number, kind: BannerKind): Observable<AdminHeroSlide> {
+    return this.http.delete<AdminHeroSlide>(API_ROUTES.admin.heroSlides.image(id), { params: buildHttpParams({ kind }) });
   }
 }

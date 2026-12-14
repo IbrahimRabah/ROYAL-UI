@@ -1,60 +1,102 @@
-<section class="hero-banner">
-  <!-- LCP image (a photo: 3:1 from md up, a 4:3 crop on phones): loaded eagerly at high priority, the opposite of
-       every other image on the page. AVIF, then WebP, then JPG for browsers that take neither. -->
-  <picture class="art-picture">
-    <source
-      media="(max-width: 767.98px)"
-      type="image/avif"
-      srcset="assets/images/photos/home-hero-mobile-480.avif 480w, assets/images/photos/home-hero-mobile-768.avif 768w"
-      sizes="100vw"
-    />
-    <source
-      media="(max-width: 767.98px)"
-      type="image/webp"
-      srcset="assets/images/photos/home-hero-mobile-480.webp 480w, assets/images/photos/home-hero-mobile-768.webp 768w"
-      sizes="100vw"
-    />
-    <source
-      media="(max-width: 767.98px)"
-      srcset="assets/images/photos/home-hero-mobile-480.jpg 480w, assets/images/photos/home-hero-mobile-768.jpg 768w"
-      sizes="100vw"
-    />
-    <source
-      type="image/avif"
-      srcset="assets/images/photos/home-hero-1024.avif 1024w, assets/images/photos/home-hero-1600.avif 1600w"
-      sizes="100vw"
-    />
-    <source
-      type="image/webp"
-      srcset="assets/images/photos/home-hero-1024.webp 1024w, assets/images/photos/home-hero-1600.webp 1600w"
-      sizes="100vw"
-    />
-    <img
-      class="hero-banner__image"
-      src="assets/images/photos/home-hero-1600.jpg"
-      srcset="assets/images/photos/home-hero-1024.jpg 1024w, assets/images/photos/home-hero-1600.jpg 1600w"
-      sizes="100vw"
-      width="1600"
-      height="533"
-      [alt]="'home.hero.imageAlt' | translate"
-      fetchpriority="high"
-      loading="eager"
-    />
-  </picture>
-
-  <!-- The page's one H1 (there is no text heading in the picture). Visually hidden; screen readers and search
+<section class="hero" aria-roledescription="carousel" [attr.aria-label]="'home.hero.slider.region' | translate">
+  <!-- The page's one H1 (there is no text heading on the pictures). Visually hidden; screen readers and search
        engines read it. -->
   <h1 class="visually-hidden">{{ 'home.hero.title' | translate }}</h1>
 
-  <div class="hero-banner__content">
-    <p class="hero-banner__headline" aria-hidden="true">{{ 'footer.hero.tagline' | translate }}</p>
-    <p class="hero-banner__tagline">{{ 'home.hero.tagline' | translate }}</p>
-    <a
-      routerLink="/products"
-      pButton
-      pRipple
-      [label]="'home.hero.cta' | translate"
-      class="hero-banner__cta"
-    ></a>
+  <div
+    #frame
+    class="hero__frame"
+    (mouseenter)="hold(true)"
+    (mouseleave)="hold(false)"
+    (focusin)="hold(true)"
+    (focusout)="hold(false)"
+    (pointerdown)="pointerDown($event)"
+    (pointerup)="pointerUp($event)"
+    (pointercancel)="pointerCancel()"
+  >
+    <div class="hero__track" [style.transform]="offset()">
+      <!-- Slides from the admin -->
+      <ng-container *ngIf="slides()?.length; else builtIn">
+        <div
+          *ngFor="let s of slides(); let i = index"
+          class="hero__slide"
+          role="group"
+          aria-roledescription="slide"
+          [attr.aria-label]="(i + 1) + ' / ' + count()"
+          [attr.aria-hidden]="i !== index()"
+        >
+          <ng-template #picture>
+            <picture>
+              <source media="(max-width: 767.98px)" [attr.srcset]="s.imageMobileUrl" />
+              <img
+                class="hero__image"
+                [src]="s.imageUrl"
+                [alt]="s.alt"
+                width="1600"
+                height="533"
+                draggable="false"
+                [attr.fetchpriority]="i === 0 ? 'high' : null"
+                [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+              />
+            </picture>
+          </ng-template>
+          <a *ngIf="s.linkUrl && isInternal(s.linkUrl)" class="hero__link" [routerLink]="routes().get(s.id)?.path" [queryParams]="routes().get(s.id)?.query" [attr.tabindex]="i === index() ? null : -1" draggable="false">
+            <ng-container [ngTemplateOutlet]="picture"></ng-container>
+          </a>
+          <a *ngIf="s.linkUrl && !isInternal(s.linkUrl)" class="hero__link" [href]="s.linkUrl" rel="noopener" [attr.tabindex]="i === index() ? null : -1" draggable="false">
+            <ng-container [ngTemplateOutlet]="picture"></ng-container>
+          </a>
+          <ng-container *ngIf="!s.linkUrl" [ngTemplateOutlet]="picture"></ng-container>
+        </div>
+      </ng-container>
+
+      <!-- The built-in picture: shown when the admin has no slide on (nothing while the list is loading, so the
+           built-in picture never flashes before the real ones). -->
+      <ng-template #builtIn>
+        <div *ngIf="slides() !== null" class="hero__slide">
+          <a routerLink="/products" class="hero__link" draggable="false">
+            <picture>
+              <source type="image/avif" srcset="assets/images/photos/home-hero-1024.avif 1024w, assets/images/photos/home-hero-1600.avif 1600w"
+                      sizes="(min-width: 1280px) 1280px, 100vw" />
+              <source type="image/webp" srcset="assets/images/photos/home-hero-1024.webp 1024w, assets/images/photos/home-hero-1600.webp 1600w"
+                      sizes="(min-width: 1280px) 1280px, 100vw" />
+              <img
+                class="hero__image"
+                src="assets/images/photos/home-hero-1600.jpg"
+                srcset="assets/images/photos/home-hero-1024.jpg 1024w, assets/images/photos/home-hero-1600.jpg 1600w"
+                sizes="(min-width: 1280px) 1280px, 100vw"
+                width="1600"
+                height="533"
+                draggable="false"
+                [alt]="'home.hero.imageAlt' | translate"
+                fetchpriority="high"
+                loading="eager"
+              />
+            </picture>
+          </a>
+        </div>
+      </ng-template>
+    </div>
+
+    <ng-container *ngIf="count() > 1">
+      <button type="button" class="hero__arrow hero__arrow--prev" [attr.aria-label]="'home.hero.slider.prev' | translate" (click)="prev()">
+        <i class="pi pi-chevron-right" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="hero__arrow hero__arrow--next" [attr.aria-label]="'home.hero.slider.next' | translate" (click)="next()">
+        <i class="pi pi-chevron-left" aria-hidden="true"></i>
+      </button>
+    </ng-container>
+  </div>
+
+  <div *ngIf="count() > 1" class="hero__dots">
+    <button
+      *ngFor="let s of slides(); let i = index"
+      type="button"
+      class="hero__dot"
+      [class.hero__dot--on]="i === index()"
+      [attr.aria-current]="i === index() ? 'true' : null"
+      [attr.aria-label]="'home.hero.slider.goTo' | translate: { n: i + 1 }"
+      (click)="go(i)"
+    ></button>
   </div>
 </section>

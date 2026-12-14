@@ -215,6 +215,14 @@ export const API_ROUTES = {
       reorder: () => `${BASE}/admin/announcements/reorder`,
     },
 
+    heroSlides: {
+      list: () => `${BASE}/admin/hero-slides`,
+      one: (id: number) => `${BASE}/admin/hero-slides/${id}`,
+      toggle: (id: number, on: boolean) => `${BASE}/admin/hero-slides/${id}/${on ? 'on' : 'off'}`,
+      reorder: () => `${BASE}/admin/hero-slides/reorder`,
+      image: (id: number) => `${BASE}/admin/hero-slides/${id}/image`,
+    },
+
     seo: {
       overview: () => `${BASE}/admin/seo/overview`,
       products: () => `${BASE}/admin/seo/products`,
@@ -258,6 +266,7 @@ export const API_ROUTES = {
   marketing: {
     announcements: () => `${BASE}/announcements/active`,
     promotions: () => `${BASE}/promotions/active`,
+    heroSlides: () => `${BASE}/hero-slides/active`,
   },
 
   faq: {

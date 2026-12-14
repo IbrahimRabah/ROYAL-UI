@@ -1,0 +1,131 @@
+<div class="sa">
+  <header class="sa__row-head">
+    <div>
+      <h1 class="sa__title">{{ 'marketing.heroSlides.title' | translate }}</h1>
+      <p class="sa__sub">{{ 'marketing.heroSlides.subtitle' | translate }}</p>
+    </div>
+    <button type="button" class="sa__btn sa__btn--primary" (click)="startNew()">
+      <i class="pi pi-plus" aria-hidden="true"></i> {{ 'marketing.heroSlides.new' | translate }}
+    </button>
+  </header>
+
+  <!-- The editor -->
+  <section *ngIf="form() as f" class="sa__card sa__card--selected" aria-labelledby="hero-form-title">
+    <h2 class="sa__heading" id="hero-form-title">{{ (f.id ? 'marketing.heroSlides.edit' : 'marketing.heroSlides.new') | translate }}</h2>
+
+    <div class="sa__grid">
+      <label class="sa__field">
+        <span class="sa__label"><span>{{ 'marketing.heroSlides.titleAr' | translate }}</span><span>{{ f.titleAr.length }}/150</span></span>
+        <input type="text" class="sa__input" dir="rtl" maxlength="150" [value]="f.titleAr" (input)="patch('titleAr', $any($event.target).value)" />
+        <span class="sa__muted">{{ 'marketing.heroSlides.titleHint' | translate }}</span>
+      </label>
+      <label class="sa__field">
+        <span class="sa__label"><span>{{ 'marketing.heroSlides.titleEn' | translate }}</span><span>{{ f.titleEn.length }}/150</span></span>
+        <input type="text" class="sa__input" dir="ltr" maxlength="150" [value]="f.titleEn" (input)="patch('titleEn', $any($event.target).value)" />
+      </label>
+
+      <label class="sa__field">
+        <span class="sa__label">{{ 'marketing.heroSlides.link' | translate }}</span>
+        <input type="text" class="sa__input" dir="ltr" maxlength="500" placeholder="/categories/beds" [value]="f.linkUrl" (input)="patch('linkUrl', $any($event.target).value)" />
+        <span class="sa__muted">{{ 'marketing.heroSlides.linkHint' | translate }}</span>
+      </label>
+      <div class="sa__grid">
+        <label class="sa__field">
+          <span class="sa__label">{{ 'marketing.heroSlides.startsAt' | translate }}</span>
+          <p-datepicker [ngModel]="f.startsAt" (ngModelChange)="patch('startsAt', $event)" dateFormat="yy-mm-dd" [showTime]="true"
+                        hourFormat="24" [showIcon]="true" [iconDisplay]="'input'" [showClear]="true" appendTo="body" styleClass="sa__pdate"></p-datepicker>
+        </label>
+        <label class="sa__field">
+          <span class="sa__label">{{ 'marketing.heroSlides.endsAt' | translate }}</span>
+          <p-datepicker [ngModel]="f.endsAt" (ngModelChange)="patch('endsAt', $event)" dateFormat="yy-mm-dd" [showTime]="true"
+                        hourFormat="24" [showIcon]="true" [iconDisplay]="'input'" [showClear]="true" appendTo="body" styleClass="sa__pdate"></p-datepicker>
+        </label>
+      </div>
+    </div>
+
+    <div class="sa__actions">
+      <label class="sa__check"><input type="checkbox" [checked]="f.active" (change)="patch('active', $any($event.target).checked)" /> {{ 'marketing.heroSlides.active' | translate }}</label>
+    </div>
+
+    <div class="sa__actions">
+      <button type="button" class="sa__btn sa__btn--primary" [disabled]="!canSave()" (click)="save()">
+        <i class="pi pi-check" aria-hidden="true"></i> {{ (busy() ? 'seo.saving' : 'seo.save') | translate }}
+      </button>
+      <button type="button" class="sa__btn" (click)="cancel()">{{ 'common.cancel' | translate }}</button>
+    </div>
+
+    <!-- The pictures, once the slide exists -->
+    <div *ngIf="f.id; else saveFirst" class="sa__grid">
+      <div class="sa__field">
+        <span class="sa__label">{{ 'marketing.heroSlides.imageDesktop' | translate }}</span>
+        <img *ngIf="f.imageUrl" class="hero-admin__img" [src]="f.imageUrl" alt="" />
+        <div class="sa__actions">
+          <label class="sa__btn hero-admin__file">
+            <i class="pi pi-upload" aria-hidden="true"></i> {{ 'marketing.heroSlides.upload' | translate }}
+            <input type="file" accept="image/*" class="hero-admin__input" [disabled]="busy()" (change)="chooseImage($event, 'DESKTOP')" />
+          </label>
+          <button *ngIf="f.imageUrl" type="button" class="sa__btn sa__btn--danger" [disabled]="busy()" (click)="removeImage('DESKTOP')">
+            <i class="pi pi-trash" aria-hidden="true"></i> {{ 'marketing.heroSlides.removeImage' | translate }}
+          </button>
+        </div>
+        <span class="sa__muted">{{ 'marketing.heroSlides.imageDesktopHint' | translate }}</span>
+      </div>
+      <div class="sa__field">
+        <span class="sa__label">{{ 'marketing.heroSlides.imageMobile' | translate }}</span>
+        <img *ngIf="f.imageMobileUrl" class="hero-admin__img hero-admin__img--phone" [src]="f.imageMobileUrl" alt="" />
+        <div class="sa__actions">
+          <label class="sa__btn hero-admin__file">
+            <i class="pi pi-upload" aria-hidden="true"></i> {{ 'marketing.heroSlides.upload' | translate }}
+            <input type="file" accept="image/*" class="hero-admin__input" [disabled]="busy()" (change)="chooseImage($event, 'MOBILE')" />
+          </label>
+          <button *ngIf="f.imageMobileUrl" type="button" class="sa__btn sa__btn--danger" [disabled]="busy()" (click)="removeImage('MOBILE')">
+            <i class="pi pi-trash" aria-hidden="true"></i> {{ 'marketing.heroSlides.removeImage' | translate }}
+          </button>
+        </div>
+        <span class="sa__muted">{{ 'marketing.heroSlides.imageMobileHint' | translate }}</span>
+      </div>
+    </div>
+    <ng-template #saveFirst><p class="sa__muted">{{ 'marketing.heroSlides.saveFirst' | translate }}</p></ng-template>
+  </section>
+
+  <!-- The list -->
+  <p *ngIf="failed()" class="sa__error" role="alert">
+    {{ 'seo.failed' | translate }}
+    <button type="button" class="sa__link" (click)="load()">{{ 'common.retry' | translate }}</button>
+  </p>
+  <div *ngIf="loading()" class="sa__empty" role="status">{{ 'seo.loading' | translate }}</div>
+  <div *ngIf="!loading() && !failed() && items().length === 0" class="sa__empty">{{ 'marketing.heroSlides.empty' | translate }}</div>
+
+  <ul class="sa__list" *ngIf="!loading()">
+    <li *ngFor="let s of items(); let i = index; let last = last" class="sa__card hero-admin__row" [class.sa__card--selected]="form()?.id === s.id">
+      <div class="hero-admin__thumb">
+        <img *ngIf="s.imageUrl; else noImage" [src]="s.imageUrl" alt="" />
+        <ng-template #noImage><span class="sa__muted">{{ 'marketing.heroSlides.noImage' | translate }}</span></ng-template>
+      </div>
+      <div class="hero-admin__info">
+        <div class="sa__row-head">
+          <span class="sa__chip" [class.sa__chip--ok]="s.showingNow" [class.sa__chip--warn]="s.active && !s.showingNow">
+            {{ (s.showingNow ? 'marketing.heroSlides.showingNow' : s.active ? 'marketing.heroSlides.waiting' : 'marketing.heroSlides.off') | translate }}
+          </span>
+          <span class="sa__chip">#{{ i + 1 }}</span>
+        </div>
+        <div class="sa__name" dir="auto">{{ s.titleAr }}</div>
+        <div class="sa__muted" *ngIf="s.linkUrl" dir="ltr">{{ s.linkUrl }}</div>
+        <div class="sa__muted" *ngIf="s.startsAt || s.endsAt">{{ s.startsAt | date: 'medium' }} → {{ s.endsAt | date: 'medium' }}</div>
+        <div class="sa__actions">
+          <button type="button" class="sa__btn" (click)="edit(s)"><i class="pi pi-pencil" aria-hidden="true"></i> {{ 'seo.faq.editBtn' | translate }}</button>
+          <button type="button" class="sa__btn" [disabled]="busy()" (click)="toggle(s)">
+            {{ (s.active ? 'marketing.heroSlides.switchOff' : 'marketing.heroSlides.switchOn') | translate }}
+          </button>
+          <button type="button" class="sa__btn sa__btn--icon" [disabled]="busy() || i === 0" [attr.aria-label]="'seo.faq.moveUp' | translate" (click)="move(s, -1)">
+            <i class="pi pi-arrow-up" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="sa__btn sa__btn--icon" [disabled]="busy() || last" [attr.aria-label]="'seo.faq.moveDown' | translate" (click)="move(s, 1)">
+            <i class="pi pi-arrow-down" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="sa__btn sa__btn--danger" (click)="remove(s)"><i class="pi pi-trash" aria-hidden="true"></i> {{ 'seo.faq.delete' | translate }}</button>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>

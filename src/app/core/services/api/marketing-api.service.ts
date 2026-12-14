@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { API_ROUTES } from '../../constants/api-routes';
 import { SUPPRESS_ERROR_TOAST } from '../../interceptors/error.interceptor';
-import { PublicAnnouncement, PublicPromotion } from '../../models';
+import { PublicAnnouncement, PublicHeroSlide, PublicPromotion } from '../../models';
 
 /**
  * What the storefront reads: the message strip and the running sale banners. Both are decoration on a page that
@@ -24,5 +24,10 @@ export class MarketingApiService {
 
   promotions(): Observable<PublicPromotion[]> {
     return this.http.get<PublicPromotion[]>(API_ROUTES.marketing.promotions(), { context: this.quiet });
+  }
+
+  /** The home page slides to show now; empty means the built-in picture. */
+  heroSlides(): Observable<PublicHeroSlide[]> {
+    return this.http.get<PublicHeroSlide[]>(API_ROUTES.marketing.heroSlides(), { context: this.quiet });
   }
 }

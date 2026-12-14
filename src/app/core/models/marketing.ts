@@ -137,3 +137,41 @@ export interface AnnouncementSaveRequest {
   showCountdown: boolean;
   promotionId: number | null;
 }
+
+// ------------------------------------------------------------------ home slider
+
+/** One slide of the home page slider, as the storefront gets it. */
+export interface PublicHeroSlide {
+  id: number;
+  alt: string;
+  imageUrl: string;
+  /** The wide picture when no phone picture was uploaded. */
+  imageMobileUrl: string;
+  /** A path on this site or an https link; absent when the slide is not a link. */
+  linkUrl?: string | null;
+}
+
+export interface AdminHeroSlide {
+  id: number;
+  titleAr: string;
+  titleEn?: string | null;
+  linkUrl?: string | null;
+  imageUrl?: string | null;
+  imageMobileUrl?: string | null;
+  startsAt?: string | null;
+  endsAt?: string | null;
+  active: boolean;
+  position: number;
+  /** Visitors see it now: on, inside its dates and with a wide picture. */
+  showingNow: boolean;
+  updatedAt: string;
+}
+
+export interface HeroSlideSaveRequest {
+  titleAr: string;
+  titleEn: string | null;
+  linkUrl: string | null;
+  startsAt: string | null;
+  endsAt: string | null;
+  active: boolean;
+}

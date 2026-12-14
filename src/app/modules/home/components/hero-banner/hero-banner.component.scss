@@ -1,137 +1,143 @@
 @use 'styles/breakpoints';
 
-// A 3:1 banner. On a phone the picture is its own 4:3 crop with the words under it, so the furniture is never
-// covered; from md up the words sit over the calm floor at the bottom of the picture.
-.hero-banner {
-  position: relative;
-  inline-size: 100%;
-  background: var(--cream);
+// A shop-window slider: a rounded 3:1 picture inside the page margins, with dots under it. Every slide has the same
+// shape, so the height never jumps while it plays and nothing below it moves.
+.hero {
+  max-inline-size: var(--maxw);
+  margin-inline: auto;
+  padding: var(--sp-3) var(--pad) 0;
 }
 
-.hero-banner__image {
+.hero__frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 1;
+  border-radius: var(--r-lg);
+  background: var(--cream);
+  // Vertical scrolling stays with the page; horizontal moves are read as swipes.
+  touch-action: pan-y;
+  user-select: none;
+}
+
+// The track is laid out left to right whatever the page direction, so slide i is always at -i * 100%.
+.hero__track {
+  display: flex;
+  direction: ltr;
+  block-size: 100%;
+  transition: transform 600ms var(--ease-out);
+  will-change: transform;
+}
+
+.hero__slide {
+  flex: 0 0 100%;
+  block-size: 100%;
+  direction: rtl;
+}
+
+:host-context(html[dir='ltr']) .hero__slide {
+  direction: ltr;
+}
+
+.hero__link {
+  display: block;
+  block-size: 100%;
+}
+
+.hero__image {
   display: block;
   inline-size: 100%;
-  block-size: auto;
-  aspect-ratio: 4 / 3;
+  block-size: 100%;
   object-fit: cover;
   object-position: center;
+  -webkit-user-drag: none;
 }
 
-.hero-banner__content {
+// Dots: a short pill for each slide, the current one longer and gold.
+.hero__dots {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--sp-3);
-  padding: var(--sp-5) var(--sp-4);
-  text-align: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding-block: var(--sp-2) 0;
 }
 
-.hero-banner__headline {
-  margin: 0;
-  font-family: var(--display);
-  font-size: var(--fs-h3);
-  color: var(--gold-dp);
+.hero__dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--border, #d9d4c7);
+  cursor: pointer;
+  transition: inline-size 300ms var(--ease-out), background-color 300ms;
+
+  // A finger-sized target around the small dot.
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -0.75rem -0.25rem;
+  }
 }
 
-.hero-banner__tagline {
-  margin: 0;
-  max-inline-size: 44ch;
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-  line-height: 1.6;
+.hero__dot--on {
+  inline-size: 1.5rem;
+  background: var(--gold);
 }
 
-// The primary call to action: a comfortable touch target (>= 44px tall).
-.hero-banner .hero-banner__cta {
-  min-block-size: 2.75rem;
-  padding-inline: var(--sp-6);
-  font-size: var(--fs-base);
-  font-weight: 600;
+// Arrows: only with a mouse, on larger screens, shown when the slider is hovered or focused.
+.hero__arrow {
+  display: none;
 }
 
 @include breakpoints.md {
-  .hero-banner__image {
-    block-size: auto;
-    aspect-ratio: 3 / 1;
-    max-block-size: 34rem;
+  .hero {
+    padding-block-start: var(--sp-4);
   }
 
-  .hero-banner__content {
+  .hero__arrow {
     position: absolute;
-    inset-inline: 0;
-    inset-block-end: 0;
-    padding-block: var(--sp-10, 4rem) var(--sp-5);
-    // A navy fade keeps the light words legible over the photo without a visible box.
-    background: linear-gradient(to top, rgba(20, 28, 51, 0.9) 0%, rgba(20, 28, 51, 0.65) 55%, rgba(20, 28, 51, 0));
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--navy, #141c33);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 200ms;
   }
 
-  .hero-banner__headline {
-    font-size: var(--fs-h2);
-    color: var(--gold-lt);
+  .hero__frame:hover .hero__arrow,
+  .hero__arrow:focus-visible {
+    opacity: 1;
   }
 
-  .hero-banner__tagline {
-    color: var(--cream);
-    font-size: var(--fs-base);
+  // In Arabic "previous" sits on the right, "next" on the left.
+  .hero__arrow--prev {
+    inset-inline-start: var(--sp-3);
   }
-}
 
-// Entrance: the picture settles from a slight zoom while the words rise in one after another. Plays once, on
-// first paint (also for the server-rendered page), and the image stays fully opaque so LCP is not delayed.
-.hero-banner {
-  overflow: hidden;
-}
+  .hero__arrow--next {
+    inset-inline-end: var(--sp-3);
+  }
 
-.hero-banner__image {
-  animation: vl-settle 1800ms var(--ease-out) backwards;
-}
-
-.hero-banner__headline,
-.hero-banner__tagline,
-.hero-banner .hero-banner__cta {
-  animation: vl-rise-in 800ms var(--ease-out) backwards;
-}
-
-.hero-banner__headline {
-  animation-delay: 250ms;
-}
-
-.hero-banner__tagline {
-  animation-delay: 400ms;
-}
-
-.hero-banner .hero-banner__cta {
-  animation-delay: 550ms;
-}
-
-// A short gold stroke drawn under the headline.
-.hero-banner__headline {
-  position: relative;
-  padding-block-end: var(--sp-2);
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset-block-end: 0;
-    inset-inline-start: 50%;
-    inline-size: 4rem;
-    block-size: 2px;
-    translate: -50% 0;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    animation: vl-draw-x 1000ms var(--ease-out) 700ms backwards;
+  .hero__dots {
+    padding-block-start: var(--sp-3);
   }
 }
 
-:host-context(html[dir='rtl']) .hero-banner__headline::after {
-  translate: 50% 0;
+:host-context(html[dir='ltr']) .hero__arrow i {
+  rotate: 180deg;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-banner__image,
-  .hero-banner__headline,
-  .hero-banner__tagline,
-  .hero-banner .hero-banner__cta,
-  .hero-banner__headline::after {
-    animation: none;
+  .hero__track,
+  .hero__dot {
+    transition: none;
   }
 }

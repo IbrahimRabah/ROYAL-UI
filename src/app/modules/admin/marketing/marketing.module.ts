@@ -6,16 +6,18 @@ import { DatePickerModule } from 'primeng/datepicker';
 import { SharedModule } from '../../../shared/shared.module';
 import { DiscountsPageComponent } from './pages/discounts-page/discounts-page.component';
 import { AnnouncementsPageComponent } from './pages/announcements-page/announcements-page.component';
+import { HeroSlidesPageComponent } from './pages/hero-slides-page/hero-slides-page.component';
 
-/** Marketing: sale discounts with banners, and the announcement bar. Administrators only. */
+/** Marketing: sale discounts with banners, the announcement bar and the home page slider. Administrators only. */
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'discounts' },
   { path: 'discounts', component: DiscountsPageComponent },
   { path: 'announcements', component: AnnouncementsPageComponent },
+  { path: 'hero-slides', component: HeroSlidesPageComponent },
 ];
 
 @NgModule({
-  declarations: [DiscountsPageComponent, AnnouncementsPageComponent],
+  declarations: [DiscountsPageComponent, AnnouncementsPageComponent, HeroSlidesPageComponent],
   imports: [CommonModule, SharedModule, SelectModule, DatePickerModule, RouterModule.forChild(routes)],
 })
 export class MarketingModule {}

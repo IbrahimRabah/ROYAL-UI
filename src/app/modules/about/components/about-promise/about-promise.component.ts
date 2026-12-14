@@ -3,17 +3,17 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { APP_CONFIG } from '../../../../core/constants/app-config';
 
 interface PromiseItem {
-  key: 'cod' | 'delivery' | 'cancellation' | 'authentic' | 'whatsapp';
+  key: 'agreement' | 'craftsmen' | 'engineers' | 'freeQuote' | 'pricesOnline';
   icon: string;
   href: string | null;
 }
 
 const ITEMS: PromiseItem[] = [
-  { key: 'cod', icon: 'pi-money-bill', href: null },
-  { key: 'delivery', icon: 'pi-truck', href: null },
-  { key: 'cancellation', icon: 'pi-replay', href: null },
-  { key: 'authentic', icon: 'pi-verified', href: null },
-  { key: 'whatsapp', icon: 'pi-whatsapp', href: APP_CONFIG.contact.whatsappUrl },
+  { key: 'agreement', icon: 'pi-verified', href: null },
+  { key: 'craftsmen', icon: 'pi-wrench', href: null },
+  { key: 'engineers', icon: 'pi-compass', href: null },
+  { key: 'freeQuote', icon: 'pi-phone', href: `tel:${APP_CONFIG.contact.phone}` },
+  { key: 'pricesOnline', icon: 'pi-whatsapp', href: APP_CONFIG.contact.whatsappUrl },
 ];
 
 @Component({

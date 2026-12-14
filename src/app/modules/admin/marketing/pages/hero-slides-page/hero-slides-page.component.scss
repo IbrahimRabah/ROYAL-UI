@@ -1,0 +1,68 @@
+@use '../../../seo/seo-admin' as s;
+
+@include s.base;
+
+// The pictures are shown at the shape the home page uses (3:1), so what is cropped is visible here first.
+.hero-admin__img {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 36rem;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--r-md);
+  background: var(--admin-surface-alt);
+}
+
+.hero-admin__img--phone {
+  max-inline-size: 20rem;
+}
+
+/* The native input stays in the label (keyboard and screen readers) but is invisible. */
+.hero-admin__file {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.hero-admin__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.hero-admin__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  align-items: flex-start;
+}
+
+.hero-admin__thumb {
+  flex: 0 0 12rem;
+  max-inline-size: 100%;
+  aspect-ratio: 3 / 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--r-md);
+  background: var(--admin-surface-alt);
+  text-align: center;
+
+  img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+.hero-admin__info {
+  flex: 1 1 16rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
