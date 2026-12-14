@@ -8,75 +8,6 @@
 }
 
 
-.site-topbar {
-  background: var(--ink);
-  color: var(--cream);
-}
-
-// Phones: tighter gaps and the small size, or the English labels ("Cash on Delivery", "My Orders", the
-// language switcher) run ~27px past a 375px screen and the whole page scrolls sideways.
-.site-topbar__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-2);
-  padding-block: var(--sp-2);
-  font-size: var(--fs-xs);
-
-  @include breakpoints.md {
-    gap: var(--sp-3);
-    font-size: var(--fs-sm);
-  }
-}
-
-.site-topbar__cod {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  white-space: nowrap;
-}
-
-.site-topbar__end {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-
-  @include breakpoints.md {
-    gap: var(--sp-4);
-  }
-}
-
-.site-topbar__call {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  min-block-size: 2.75rem; // 44px touch target on phones, where only the icon shows
-  margin-block: calc(var(--sp-2) * -1);
-}
-
-// The number takes room the phone does not have: icon only below md, icon + number from md up.
-.site-topbar__call-number {
-  display: none;
-
-  @include breakpoints.md {
-    display: inline;
-  }
-}
-
-.site-topbar__link {
-  color: inherit;
-  text-decoration: none;
-  opacity: 0.85;
-  white-space: nowrap;
-  transition: opacity 220ms ease;
-
-  &:hover,
-  &:focus-visible {
-    opacity: 1;
-  }
-}
-
-
 // Sticky, not fixed: the row stays in normal flow and keeps reserving its own height, so nothing below it
 // jumps when it "sticks" (no JS, no scroll listener, no spacer). It is still a positioned element, so the
 // mega-menu keeps anchoring to it.
@@ -172,6 +103,49 @@
   flex-shrink: 0;
 }
 
+// Language toggle beside the search icon: "EN" / "ع" on phones, the full name from md up.
+.site-header__lang {
+  order: 3;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding-inline: var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 220ms ease, color 220ms ease, border-color 220ms ease;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--surface-alt);
+    color: var(--brand-text);
+    border-color: var(--brand-text);
+  }
+}
+
+.site-header__lang-full {
+  display: none;
+}
+
+@include breakpoints.md {
+  .site-header__lang-short {
+    display: none;
+  }
+
+  .site-header__lang-full {
+    display: inline;
+  }
+}
+
 .site-header__actions {
   order: 4;
   flex-shrink: 0;
@@ -193,7 +167,7 @@
 @mixin desktop-header {
   .site-header__row {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
     column-gap: var(--sp-5);
   }
 
@@ -214,6 +188,10 @@
   }
 
   .site-header__search {
+    order: 3;
+  }
+
+  .site-header__lang {
     order: 3;
   }
 

@@ -93,7 +93,7 @@
     "hero": {
       "tagline": "Crafted to Last"
     },
-    "blurb": "Handcrafted furniture in wood and forged iron, made in Egypt since 2008.",
+    "blurb": "Handcrafted furniture in forged iron and wood, made in Egypt since 2008.",
     "socialAria": "Follow us on social media",
     "social": {
       "facebook": "Facebook",
@@ -358,7 +358,7 @@
       "imageAlt": "A hand-forged wrought-iron staircase railing with a walnut handrail by ROYAL IRON",
       "titleLine1": "Crafted to Last.",
       "titleLine2": "Made in Egypt.",
-      "subtitle": "Handcrafted furniture in wood and forged iron, made in Egypt since 2008.",
+      "subtitle": "Handcrafted furniture in forged iron and wood, made in Egypt since 2008.",
       "cta": "Discover ROYAL IRON"
     },
     "story": {
@@ -572,7 +572,7 @@
       },
       "phone": {
         "title": "Phone",
-        "value": "01150500787",
+        "value": "+20 10 33033636",
         "detail": "Call us directly"
       },
       "email": {
@@ -636,7 +636,7 @@
     "hero": {
       "title": "Royal Iron: iron furniture and architectural metalwork, made to order in Egypt",
       "imageAlt": "Wood and forged-iron furniture by ROYAL IRON in a navy-blue room",
-      "tagline": "Handcrafted furniture in wood and forged iron, made in Egypt since 2008.",
+      "tagline": "Handcrafted furniture in forged iron and wood, made in Egypt since 2008.",
       "cta": "Shop Now"
     },
     "categories": {
@@ -658,14 +658,21 @@
       "cta": "Request now"
     },
     "departments": {
-      "furniture": { "title": "Furniture", "subtitle": "Handcrafted pieces in wrought iron and wood", "cta": "Browse furniture" },
-      "architectural": { "title": "Architectural Work", "subtitle": "Gates, railings and staircases made for your project", "cta": "See our work" }
+      "furniture": {
+        "title": "Furniture",
+        "subtitle": "Handcrafted pieces in wrought iron and wood",
+        "cta": "Browse furniture"
+      },
+      "architectural": {
+        "title": "Architectural Work",
+        "subtitle": "Gates, railings and staircases made for your project",
+        "cta": "See our work"
+      }
     },
     "newArrivals": {
       "title": "New Arrivals",
       "viewAll": "View All"
     }
-
   },
   "products": {
     "resultsCount": "{{count}} products",

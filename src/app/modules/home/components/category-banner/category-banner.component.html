@@ -20,20 +20,47 @@
       </span>
     </a>
 
-    <ul class="category-banner__subs" *ngIf="tiles.length">
-      <li *ngFor="let tile of tiles" data-reveal="zoom">
-        <a class="category-banner__sub" [routerLink]="tile.link" [queryParams]="tile.queryParams">
-          <img
-            appImgFallback
-            class="category-banner__sub-image"
-            [src]="tile.imageUrl | imageUrl"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="category-banner__sub-name">{{ tile.label }}</span>
-        </a>
-      </li>
-    </ul>
+    <div class="category-banner__carousel" *ngIf="tiles.length">
+      <button
+        type="button"
+        class="category-banner__arrow category-banner__arrow--prev"
+        [disabled]="!canPrev()"
+        [attr.aria-label]="'common.carousel.previous' | translate"
+        (click)="scroll(-1)"
+      >
+        <i class="pi pi-chevron-left" aria-hidden="true"></i>
+      </button>
+
+      <ul
+        #subs
+        class="category-banner__subs"
+        [class.category-banner__subs--two-rows]="tiles.length > 6"
+        (scroll)="updateArrows()"
+      >
+        <li *ngFor="let tile of tiles">
+          <a class="category-banner__sub" [routerLink]="tile.link" [queryParams]="tile.queryParams">
+            <img
+              appImgFallback
+              class="category-banner__sub-image"
+              [src]="tile.imageUrl | imageUrl"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="category-banner__sub-name">{{ tile.label }}</span>
+          </a>
+        </li>
+      </ul>
+
+      <button
+        type="button"
+        class="category-banner__arrow category-banner__arrow--next"
+        [disabled]="!canNext()"
+        [attr.aria-label]="'common.carousel.next' | translate"
+        (click)="scroll(1)"
+      >
+        <i class="pi pi-chevron-right" aria-hidden="true"></i>
+      </button>
+    </div>
   </div>
 </section>

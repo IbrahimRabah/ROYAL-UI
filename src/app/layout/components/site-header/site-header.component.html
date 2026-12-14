@@ -1,25 +1,3 @@
-<div class="site-topbar">
-  <div class="container-vl site-topbar__inner">
-    <span class="site-topbar__cod">
-      <i class="pi pi-wallet" aria-hidden="true"></i>
-      {{ 'topBar.cod' | translate }}
-    </span>
-    <div class="site-topbar__end">
-      <a
-        class="site-topbar__link site-topbar__call"
-        [href]="'tel:' + contact.phone"
-        [attr.aria-label]="('topBar.call' | translate) + ' ' + contact.phone"
-        (click)="onCallClick()"
-      >
-        <i class="pi pi-phone" aria-hidden="true"></i>
-        <span class="site-topbar__call-number" dir="ltr">{{ contact.phone }}</span>
-      </a>
-      <a routerLink="/me/orders" class="site-topbar__link">{{ 'topBar.myOrders' | translate }}</a>
-      <app-vl-language-switcher class="site-topbar__lang"></app-vl-language-switcher>
-    </div>
-  </div>
-</div>
-
 <header class="site-header" #siteHeader>
   <span class="site-header__progress" aria-hidden="true"></span>
   <div class="container-vl site-header__row">
@@ -39,6 +17,16 @@
     <app-main-nav class="site-header__nav" [categories]="categories()" [workCategories]="workCategories()"></app-main-nav>
 
     <app-search-bar class="site-header__search"></app-search-bar>
+
+    <button
+      type="button"
+      class="site-header__lang"
+      [attr.aria-label]="(isArabic() ? 'common.english' : 'common.arabic') | translate"
+      (click)="toggleLanguage()"
+    >
+      <span class="site-header__lang-short" aria-hidden="true">{{ isArabic() ? 'EN' : 'ع' }}</span>
+      <span class="site-header__lang-full" aria-hidden="true">{{ (isArabic() ? 'common.english' : 'common.arabic') | translate }}</span>
+    </button>
 
     <div class="site-header__actions">
       <app-user-menu></app-user-menu>

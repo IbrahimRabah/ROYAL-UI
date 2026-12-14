@@ -1,11 +1,51 @@
 <div class="ptabs">
-  <section class="ptabs__section" *ngIf="description">
-    <h2 class="ptabs__title">{{ 'product.description' | translate }}</h2>
-    <p class="ptabs__description-text">{{ description }}</p>
+  <!-- Two tabs, specifications first (as on Homzmart). With only one of the two, it shows without a tab bar. -->
+  <div class="ptabs__bar" role="tablist" *ngIf="description && specifications.length">
+    <button
+      type="button"
+      role="tab"
+      id="ptab-specs"
+      class="ptabs__tab"
+      [class.ptabs__tab--active]="active() === 'specs'"
+      [attr.aria-selected]="active() === 'specs'"
+      aria-controls="ptab-panel-specs"
+      (click)="active.set('specs')"
+    >
+      {{ 'product.specifications' | translate }}
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="ptab-desc"
+      class="ptabs__tab"
+      [class.ptabs__tab--active]="active() === 'description'"
+      [attr.aria-selected]="active() === 'description'"
+      aria-controls="ptab-panel-desc"
+      (click)="active.set('description')"
+    >
+      {{ 'product.description' | translate }}
+    </button>
+  </div>
+
+  <section
+    id="ptab-panel-specs"
+    class="ptabs__section"
+    role="tabpanel"
+    aria-labelledby="ptab-specs"
+    *ngIf="specifications.length && (!description || active() === 'specs')"
+  >
+    <h2 class="ptabs__title" *ngIf="!description">{{ 'product.specifications' | translate }}</h2>
+    <app-product-specs-table [specifications]="specifications"></app-product-specs-table>
   </section>
 
-  <section class="ptabs__section" *ngIf="specifications.length">
-    <h2 class="ptabs__title">{{ 'product.specifications' | translate }}</h2>
-    <app-product-specs-table [specifications]="specifications"></app-product-specs-table>
+  <section
+    id="ptab-panel-desc"
+    class="ptabs__section"
+    role="tabpanel"
+    aria-labelledby="ptab-desc"
+    *ngIf="description && (!specifications.length || active() === 'description')"
+  >
+    <h2 class="ptabs__title" *ngIf="!specifications.length">{{ 'product.description' | translate }}</h2>
+    <p class="ptabs__description-text">{{ description }}</p>
   </section>
 </div>

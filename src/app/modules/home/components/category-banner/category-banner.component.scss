@@ -64,24 +64,95 @@
   font-weight: 600;
 }
 
-// Small tiles, one scrolling row on a phone, wrapping on wider screens.
+// The sub-category circles: one swipeable strip (two rows once there are more than six), with an arrow at each
+// end. The arrows sit outside the strip on wide screens and over its edges on phones.
+.category-banner__carousel {
+  position: relative;
+  margin-block-start: var(--sp-4);
+}
+
 .category-banner__subs {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 5.5rem;
   gap: var(--sp-3);
-  margin: var(--sp-4) 0 0;
+  margin: 0;
   padding: 0 0 var(--sp-2);
   list-style: none;
   overflow-x: auto;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
 
   &::-webkit-scrollbar {
     display: none;
   }
 
-  @include breakpoints.md {
-    flex-wrap: wrap;
-    overflow: visible;
+  > li {
+    scroll-snap-align: start;
   }
+
+  &--two-rows {
+    grid-template-rows: repeat(2, auto);
+    row-gap: var(--sp-4);
+  }
+
+  @include breakpoints.md {
+    grid-auto-columns: 6.5rem;
+    gap: var(--sp-4);
+    margin-inline: 2.75rem;
+  }
+}
+
+.category-banner__arrow {
+  position: absolute;
+  inset-block-start: 50%;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  margin-block-start: -1.125rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(31, 42, 74, 0.12);
+  cursor: pointer;
+  transition: opacity 200ms ease, background 200ms ease;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: var(--surface-alt);
+  }
+
+  &:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &--prev {
+    inset-inline-start: calc(var(--sp-2) * -1);
+  }
+
+  &--next {
+    inset-inline-end: calc(var(--sp-2) * -1);
+  }
+
+  @include breakpoints.md {
+    &--prev {
+      inset-inline-start: 0;
+    }
+
+    &--next {
+      inset-inline-end: 0;
+    }
+  }
+}
+
+// The chevrons are drawn for left-to-right; in Arabic "previous" is on the right and points right.
+:host-context(html[dir='rtl']) .category-banner__arrow i {
+  transform: scaleX(-1);
 }
 
 .category-banner__sub {
@@ -89,7 +160,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--sp-2);
-  inline-size: 5.5rem;
+  inline-size: 100%;
   color: var(--text);
   text-decoration: none;
   text-align: center;

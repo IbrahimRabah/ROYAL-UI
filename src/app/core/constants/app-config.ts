@@ -73,7 +73,9 @@ export const APP_CONFIG = {
 
   contact: {
     /** Calls (header, footer, contact page "Call us"). */
-    phone: '01150500787',
+    phone: '01033033636',
+    /** How the call number is written on the site (footer, contact page). */
+    phoneDisplay: '+20 10 33033636',
     /** Every WhatsApp chat on the site opens with this number; the WhatsApp labels show it too. */
     whatsapp: '01150500787',
     whatsappUrl: 'https://wa.me/201150500787',

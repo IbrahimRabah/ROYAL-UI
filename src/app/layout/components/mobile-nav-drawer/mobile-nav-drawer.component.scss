@@ -90,6 +90,7 @@
   color: var(--text);
   text-decoration: none;
   font-size: var(--fs-base);
+  font-weight: 700;
   border-radius: var(--r-sm);
 }
 
@@ -112,9 +113,10 @@
 
 .mobile-nav-drawer__child-link {
   padding: var(--sp-2);
-  color: var(--text-muted);
+  color: var(--text);
   text-decoration: none;
   font-size: var(--fs-sm);
+  font-weight: 600;
   border-radius: var(--r-sm);
 }
 
@@ -192,6 +194,7 @@
   color: var(--text);
   font: inherit;
   font-size: var(--fs-base);
+  font-weight: 700;
   text-align: start;
   cursor: pointer;
 }
@@ -211,14 +214,14 @@
 
   &--all {
     color: var(--brand-text);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   // Parent categories read as group labels; their children sit beneath, indented. All visible at once.
   &--parent {
     margin-block-start: var(--sp-1);
     color: var(--text);
-    font-weight: 600;
+    font-weight: 800;
   }
 
   &--child {

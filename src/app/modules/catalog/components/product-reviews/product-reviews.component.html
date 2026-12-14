@@ -1,4 +1,5 @@
-<section id="reviews" class="reviews section" *ngIf="!failed()" [attr.aria-label]="'reviews.title' | translate">
+<!-- Shown only once the product has at least one approved review: an empty "no reviews yet" block is noise. -->
+<section id="reviews" class="reviews section" *ngIf="!failed() && !loading() && (summary()?.count ?? 0) > 0" [attr.aria-label]="'reviews.title' | translate">
   <div class="container-vl reviews__inner">
     <h2 class="reviews__title draw-line">{{ 'reviews.title' | translate }}</h2>
 

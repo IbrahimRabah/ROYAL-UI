@@ -32,7 +32,6 @@
           </p>
 
           <app-product-price-block *ngIf="readyMade(); else priceOnRequest" [price]="displayPrice()" [compareAt]="selectedVariant()?.compareAtPrice" [percent]="selectedVariant()?.discountPercent"></app-product-price-block>
-          <p class="pdp__tax-note" *ngIf="readyMade()">{{ 'product.taxIncluded' | translate }}</p>
           <ng-template #priceOnRequest>
             <p class="pdp__price-on-request">{{ 'product.priceOnRequest' | translate }}</p>
           </ng-template>

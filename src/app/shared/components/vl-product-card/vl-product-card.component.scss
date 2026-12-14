@@ -14,17 +14,22 @@
   z-index: 2;
 }
 
+// One card: photo and details share a white, outlined box (always, not only on hover).
 .vl-product-card {
   display: flex;
   flex-direction: column;
+  block-size: 100%;
+  overflow: hidden;
   color: var(--text);
   text-decoration: none;
-  border-radius: var(--r-md);
-  transition: transform 240ms ease, box-shadow 240ms ease;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  transition: box-shadow 240ms ease, border-color 240ms ease;
 
   &:hover,
   &:focus-visible {
-    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--ink) 18%, var(--border));
     box-shadow: var(--shadow-md);
   }
 }
@@ -34,7 +39,6 @@
   display: block;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  border-radius: var(--r-md);
   background: var(--surface-alt);
 }
 
@@ -101,33 +105,29 @@
   background: var(--ink);
   color: var(--cream);
 }
-.vl-product-card__cta {
+// The eye in the photo's bottom corner (the side the heart is on): the visible way into the product page.
+.vl-product-card__eye {
   position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
+  inset-block-end: var(--sp-3);
+  inset-inline-end: var(--sp-3);
   z-index: 1;
-  display: flex;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  padding: var(--sp-2) var(--sp-3);
-  // Near-solid navy: the band sits over product photos of any brightness, so a 55% scrim was not enough.
-  background: color-mix(in srgb, var(--ink) 92%, transparent);
-  color: var(--cream);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  text-align: center;
-  transform: translateY(0);
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--r-full);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(31, 42, 74, 0.18);
+  font-size: 1rem;
+  transition: background 200ms ease, color 200ms ease;
 }
 
-@include breakpoints.md {
-  .vl-product-card__cta {
-    transform: translateY(100%);
-    transition: transform 250ms ease;
-  }
-
-  .vl-product-card:hover .vl-product-card__cta,
-  .vl-product-card:focus-within .vl-product-card__cta {
-    transform: translateY(0);
-  }
+.vl-product-card:hover .vl-product-card__eye,
+.vl-product-card:focus-visible .vl-product-card__eye {
+  background: var(--ink);
+  color: var(--cream);
 }
 
 .vl-product-card__body {
@@ -135,10 +135,11 @@
   flex-direction: column;
   min-inline-size: 0;
   // Tighter on phones, where two cards share 375px.
-  padding: var(--sp-3) var(--sp-1) var(--sp-4);
+  flex: 1 1 auto;
+  padding: var(--sp-3);
 
   @include breakpoints.md {
-    padding: var(--sp-5) var(--sp-4);
+    padding: var(--sp-4);
   }
 }
 
@@ -168,12 +169,8 @@
   .vl-product-card,
   .vl-product-card__image,
   .vl-product-card__image--hover,
-  .vl-product-card__cta {
+  .vl-product-card__eye {
     transition: none;
-  }
-
-  .vl-product-card:hover {
-    transform: none;
   }
 
   .vl-product-card:hover .vl-product-card__image:not(.vl-product-card__image--hover) {

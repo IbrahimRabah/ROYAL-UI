@@ -42,12 +42,12 @@
     </span>
 
     <!--
-      Always navigates to the product page — purchasing happens at the variant level
-      (colour/size), so "add to cart" from the card isn't possible; this just gets the
-      customer to the picker. Not a separate <a> (nesting inside the card's own link is
-      invalid HTML) — it's a decorative affordance riding on the card's single link.
+      The eye opens the product page (as does the whole card: it is the card's single link). A span, not a
+      button or a second <a>, since either would be invalid inside the anchor.
     -->
-    <span class="vl-product-card__cta">{{ 'product.viewProduct' | translate }}</span>
+    <span class="vl-product-card__eye" [attr.title]="'product.viewProduct' | translate" aria-hidden="true">
+      <i class="pi pi-eye"></i>
+    </span>
   </span>
 
   <span class="vl-product-card__body">

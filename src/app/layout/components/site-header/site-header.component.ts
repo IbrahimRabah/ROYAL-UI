@@ -1,4 +1,5 @@
 import {
+  computed,
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
@@ -13,10 +14,9 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { CategoryNode, PortfolioCategory } from '../../../core/models';
-import { APP_CONFIG } from '../../../core/constants/app-config';
-import { AnalyticsService } from '../../../core/services/analytics.service';
 import { CatalogApiService } from '../../../core/services/api/catalog-api.service';
 import { PortfolioApiService } from '../../../core/services/api/portfolio-api.service';
+import { Language } from '../../../core/enums/language';
 import { LanguageStoreService } from '../../../core/state/language-store.service';
 
 /** The header never hides this close to the top of the page. */
@@ -34,16 +34,16 @@ export class SiteHeaderComponent implements AfterViewInit, OnDestroy {
   private readonly catalogApi = inject(CatalogApiService);
   private readonly portfolioApi = inject(PortfolioApiService);
   private readonly languageStore = inject(LanguageStoreService);
-  private readonly analytics = inject(AnalyticsService);
   private readonly zone = inject(NgZone);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   @ViewChild('siteHeader') private headerRef?: ElementRef<HTMLElement>;
 
-  readonly contact = APP_CONFIG.contact;
+  /** The header switches straight to the other language (the strip above it with the switcher is gone). */
+  readonly isArabic = computed(() => this.languageStore.lang() !== Language.EN);
 
-  onCallClick(): void {
-    this.analytics.track('call_click', { source: 'header' });
+  toggleLanguage(): void {
+    this.languageStore.setLanguage(this.isArabic() ? Language.EN : Language.AR);
   }
 
   readonly categories = signal<CategoryNode[]>([]);

@@ -25,9 +25,11 @@ export class HomePageComponent {
   readonly architecturalBannerMobile = APP_CONFIG.departments.architectural.bannerMobile;
   readonly workCategories = signal<PortfolioCategory[]>([]);
 
-  /** Every product category is a tile under the furniture banner. */
+  /** The circles under the furniture banner are the sub-categories; a category without any shows itself. */
   readonly furnitureTiles = computed<DepartmentTile[]>(() =>
-    this.categories().map((c) => ({ label: c.name, imageUrl: c.imageUrl, link: '/products', queryParams: { categoryId: c.id } })),
+    this.categories()
+      .flatMap((c) => (c.children?.length ? c.children : [c]))
+      .map((c) => ({ label: c.name, imageUrl: c.imageUrl, link: '/products', queryParams: { categoryId: c.id } })),
   );
   /** Portfolio categories are the tiles under the architectural banner. */
   readonly architecturalTiles = computed<DepartmentTile[]>(() =>
