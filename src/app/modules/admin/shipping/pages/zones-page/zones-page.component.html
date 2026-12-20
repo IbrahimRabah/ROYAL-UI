@@ -78,6 +78,7 @@
                     [class.zp__rate-value--free]="rateOf(zone, size) !== null && formatCost(rateOf(zone, size)) === ('admin.shipping.free' | translate)"
                     >{{ formatCost(rateOf(zone, size)) }}</span
                   >
+                  <span class="zp__rate-days" *ngIf="daysOf(zone, size) as d">{{ 'admin.shipping.rates.daysShort' | translate: { min: d.min, max: d.max } }}</span>
                 </div>
 
                 <div class="zp__editor">
@@ -95,6 +96,30 @@
                     (input)="onRateInput(zone, size, $any($event.target).value)"
                     [placeholder]="'admin.shipping.rates.placeholder' | translate"
                   />
+                  <input
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="365"
+                    step="1"
+                    class="zp__input zp__input--days"
+                    [attr.aria-label]="('admin.shipping.rates.daysFrom' | translate) + ' — ' + ('admin.shipping.sizes.' + size + '.name' | translate)"
+                    [value]="rateDraft(zone, size, 'min')"
+                    (input)="onRateInput(zone, size, $any($event.target).value, 'min')"
+                    [placeholder]="'admin.shipping.rates.daysFrom' | translate"
+                  />
+                  <input
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="365"
+                    step="1"
+                    class="zp__input zp__input--days"
+                    [attr.aria-label]="('admin.shipping.rates.daysTo' | translate) + ' — ' + ('admin.shipping.sizes.' + size + '.name' | translate)"
+                    [value]="rateDraft(zone, size, 'max')"
+                    (input)="onRateInput(zone, size, $any($event.target).value, 'max')"
+                    [placeholder]="'admin.shipping.rates.daysTo' | translate"
+                  />
                   <button
                     type="button"
                     class="zp__save"
@@ -105,6 +130,7 @@
                     {{ 'admin.shipping.save' | translate }}
                   </button>
                 </div>
+                <p class="zp__error-text zp__rate-error" *ngIf="rateDaysInvalid(zone, size)">{{ 'admin.shipping.terms.invalid' | translate }}</p>
               </li>
             </ul>
           </div>
@@ -144,14 +170,6 @@
               <label class="zp__term">
                 <span class="zp__term-label">{{ 'admin.shipping.terms.codFee' | translate }}</span>
                 <input type="number" inputmode="decimal" min="0" step="1" class="zp__input" [value]="termDraft(zone, 'codFee')" (input)="onTermInput(zone, 'codFee', $any($event.target).value)" />
-              </label>
-              <label class="zp__term">
-                <span class="zp__term-label">{{ 'admin.shipping.terms.daysMin' | translate }}</span>
-                <input type="number" inputmode="numeric" min="0" step="1" class="zp__input" [value]="termDraft(zone, 'min')" (input)="onTermInput(zone, 'min', $any($event.target).value)" />
-              </label>
-              <label class="zp__term">
-                <span class="zp__term-label">{{ 'admin.shipping.terms.daysMax' | translate }}</span>
-                <input type="number" inputmode="numeric" min="0" step="1" class="zp__input" [value]="termDraft(zone, 'max')" (input)="onTermInput(zone, 'max', $any($event.target).value)" />
               </label>
               <button
                 type="button"

@@ -50,7 +50,8 @@
       "allFurniture": "All furniture",
       "allWork": "View all architectural work",
       "more": "More",
-      "shopAll": "Shop all {{name}}"
+      "shopAll": "Shop all {{name}}",
+      "gallery": "Showroom"
     }
   },
   "topBar": {
@@ -180,7 +181,9 @@
       "choose": "Choose governorate",
       "days": "Arrives in {{min}}–{{max}} days",
       "free": "Free shipping",
-      "cost": "Shipping EGP {{amount}}"
+      "cost": "Shipping EGP {{amount}}",
+      "card": "Delivery in {{min}}⁠–⁠{{max}} days",
+      "cardTo": "To {{place}}: {{min}}⁠–⁠{{max}} days"
     },
     "taxIncluded": "Price includes tax",
     "requestQuote": "Request a quote",
@@ -476,7 +479,11 @@
       "all": "All",
       "label": "Filter by category"
     },
-    "emptyFiltered": "No projects in this category yet."
+    "emptyFiltered": "No projects in this category yet.",
+    "catalog": {
+      "title": "Catalogue",
+      "download": "Download catalogue"
+    }
   },
   "customRequest": {
     "requiredLegend": "Fields marked * are required.",
@@ -1089,7 +1096,8 @@
       "team": "Team",
       "discounts": "Discounts",
       "announcements": "Announcement bar",
-      "heroSlides": "Home page slider"
+      "heroSlides": "Home page slider",
+      "galleryVideos": "Showroom videos"
     },
     "sidebar": {
       "logoAlt": "ROYAL IRON"
@@ -1490,6 +1498,7 @@
           }
         },
         "importImages": "Import images",
+        "bulkUpdate": "Update products from a file",
         "allImages": "All products",
         "noImage": "No image",
         "images": {
@@ -1834,7 +1843,8 @@
           "unique": "This SKU is unique",
           "duplicate": "Another row of this sheet already has this SKU (row {{rows}})",
           "inCatalog": "This SKU is already used by the product «{{name}}». A SKU is never reused: give this row a new one"
-        }
+        },
+        "priceSource": "The final price the customer pays is taken from the yellow column «السعر بعد الخصم» (AN). Leave the two grey price columns (AG, and M in the SEO sheet) empty."
       },
       "imageImport": {
         "title": "Import images",
@@ -2242,9 +2252,12 @@
       "unpricedWarning": "This zone can't take orders for unpriced sizes.",
       "rates": {
         "heading": "Unit cost by size",
-        "hint": "The price of ONE piece of that size. Shipping = unit cost × quantity, then capped.",
+        "hint": "The price of one piece of this size and how long it takes. Shipping = unit price × quantity, then the cap applies. An order with several sizes arrives with its slowest piece.",
         "unitCost": "Unit cost",
-        "placeholder": "EGP"
+        "placeholder": "EGP",
+        "daysShort": "Delivery {{min}}–{{max}} days",
+        "daysFrom": "From (days)",
+        "daysTo": "To (days)"
       },
       "sizes": {
         "SMALL": {
@@ -2266,11 +2279,11 @@
         "helper": "Maximum shipping for one order, however many pieces. Leave empty for no cap."
       },
       "terms": {
-        "heading": "Cash on delivery & delivery time",
+        "heading": "Cash on delivery",
         "codFee": "COD fee",
         "daysMin": "Days (min)",
         "daysMax": "Days (max)",
-        "invalid": "Enter 0 or more, and make the minimum no larger than the maximum.",
+        "invalid": "Enter whole numbers from 0 to 365, with the start not after the end.",
         "needsRate": "Price at least one size before editing these."
       },
       "confirm": {
@@ -2481,6 +2494,8 @@
         "variantDefiningHintNew": "Generates a separate SKU for every combination — this cannot be changed once variants exist.",
         "variantDefiningHintLocked": "This can't be changed once the attribute is used by a variant.",
         "filterableLabel": "Filterable",
+        "showOnCardLabel": "Show on product card",
+        "showOnCardHint": "This attribute's value shows under the product name on the cards. If several are ticked, the first by display order shows.",
         "displayOrderLabel": "Display order",
         "arabic": "Arabic",
         "english": "English",
@@ -2607,6 +2622,18 @@
           "message": "This image and its file will be removed permanently.",
           "confirm": "Delete"
         }
+      },
+      "catalog": {
+        "heading": "PDF catalogue",
+        "hint": "A PDF up to 40 MB. Visitors download it from the work's page.",
+        "none": "No catalogue yet.",
+        "upload": "Upload PDF catalogue",
+        "replace": "Replace catalogue",
+        "remove": "Remove catalogue",
+        "removeConfirm": "Remove the catalogue? The file is taken off the site.",
+        "uploaded": "Catalogue uploaded.",
+        "notPdf": "Choose a PDF file.",
+        "tooLarge": "The file is larger than 40 MB."
       }
     },
     "customRequests": {
@@ -2749,6 +2776,74 @@
         "notServed": "Governorate not served",
         "noResponse": "Customer didn't respond",
         "tooSmall": "Quantity too small"
+      }
+    },
+    "bulkUpdate": {
+      "title": "Bulk product update",
+      "intro": "Update anything on existing products from the same sheet you upload products with. Nothing is saved until you review and press Apply.",
+      "step1": "Download the sheet: it is exactly the product upload sheet. Write the SKU of each product you want to change.",
+      "download": "Download sheet",
+      "step2": "Fill only the cells you want to change: price, stock, description, dimensions, or the whole row.",
+      "rules": {
+        "empty": "An empty cell means “leave it as it is”.",
+        "name": "The product name is changed in the column «العنوان SEO (عربي)», not in «اسم المنتج».",
+        "discount": "To remove a discount, write 0 in «السعر قبل الخصم»."
+      },
+      "step3": "Upload the sheet and review the changes.",
+      "upload": "Upload sheet",
+      "ready": "{{count}} products will be updated.",
+      "errorsSkipped": "{{count}} rows with a problem will be left as they are.",
+      "nothing": "Nothing in this file changes a product.",
+      "apply": "Apply updates",
+      "cancel": "Cancel",
+      "another": "Update from another file",
+      "done": "{{count}} products updated.",
+      "doneSkipped": "{{count}} rows with a problem were skipped.",
+      "confirm": {
+        "title": "Apply the updates?",
+        "message": "{{count}} products change on the site right away."
+      },
+      "tiles": {
+        "changed": "Will update",
+        "unchanged": "No change",
+        "warnings": "Warnings",
+        "errors": "Problems"
+      },
+      "filter": {
+        "all": "All",
+        "change": "Updating",
+        "error": "Problems"
+      },
+      "cols": {
+        "row": "Row",
+        "product": "Product",
+        "changes": "Changes",
+        "status": "Status"
+      },
+      "status": {
+        "CHANGE": "Will update",
+        "CHANGE_WARNING": "Will update (check)",
+        "UNCHANGED": "No change",
+        "ERROR": "Not updated"
+      },
+      "emptyValue": "empty",
+      "fields": {
+        "stock": "Stock"
+      },
+      "messages": {
+        "SKU_NOT_FOUND": "No product on the site has this SKU.",
+        "SKU_IS_ARCHIVED": "This product is archived. Restore it first.",
+        "DUPLICATE_SKU": "This SKU appears more than once in the file. Keep one row.",
+        "PRICE_COLUMNS_DIFFER": "The price is written in more than one column with different values. Make them equal, or fill one.",
+        "COMPARE_AT_REMOVED": "The pre-discount price is removed, since the new price is not below it.",
+        "SLUG_CHANGED": "The product link changes, and old links to it stop working.",
+        "SIZE_REQUIRED": "This ready-made product has no shipping size. Fill «حجم الشحن» too.",
+        "ARABIC_NAME_REQUIRED": "This product has no Arabic name. Fill the name too.",
+        "SHARED_PRODUCT": "This product has more than one SKU: everything but price and stock changes for all of them.",
+        "SHARED_VALUE_CONFLICT": "Another SKU of the same product asks for a different value in this column.",
+        "STOCK_BELOW_RESERVED": "The quantity is below what is reserved for orders in progress.",
+        "INVENTORY_RECORD_MISSING": "This SKU has no inventory record.",
+        "NAME_COLUMN_NOT_READ": "The name in «اسم المنتج» is not read. Write it in «العنوان SEO (عربي)»."
       }
     }
   },
@@ -2909,6 +3004,10 @@
       "FAQ": {
         "title": "Frequently asked questions | ROYAL IRON",
         "description": "Answers about orders, delivery, payment and custom work."
+      },
+      "GALLERY": {
+        "title": "Our showroom | Royal Iron",
+        "description": "Videos from the Royal Iron showroom and ironwork workshop: iron and wood furniture, gates and railings as they really are."
       }
     },
     "filters": {
@@ -3254,6 +3353,51 @@
         "off": "Slide switched off",
         "deleted": "Slide deleted"
       }
+    },
+    "gallery": {
+      "title": "Showroom videos",
+      "subtitle": "The videos on the «Showroom» page. Save the title first, then upload the video and a cover picture. A video shows once it is on and has its file.",
+      "new": "New video",
+      "edit": "Edit video",
+      "viewPage": "View page",
+      "titleAr": "Title (Arabic)",
+      "titleEn": "Title (English)",
+      "descriptionAr": "Short text (Arabic)",
+      "descriptionEn": "Short text (English)",
+      "active": "On (shown on the page)",
+      "video": "Video",
+      "uploadVideo": "Upload video",
+      "replaceVideo": "Replace video",
+      "videoHint": "MP4, MOV or WebM, up to 200 MB. MP4 at 1280 or 1920 wide works best.",
+      "uploading": "Uploading… {{pct}}%",
+      "poster": "Cover picture (optional)",
+      "posterHint": "Shown before the video plays. 16:9, e.g. 1280×720.",
+      "saveFirst": "Save the title first, then upload the video.",
+      "empty": "No videos yet.",
+      "showing": "Showing",
+      "noVideo": "No video",
+      "tooLarge": "The video is larger than 200 MB.",
+      "toast": {
+        "saved": "Saved.",
+        "video": "Video uploaded.",
+        "deleted": "Video deleted."
+      },
+      "deleteConfirm": {
+        "title": "Delete the video?",
+        "message": "The video and its picture are taken off the site.",
+        "confirm": "Delete"
+      }
+    }
+  },
+  "gallery": {
+    "title": "Our showroom",
+    "intro": "A video tour of the Royal Iron showroom and workshop: the furniture and ironwork as they really are, before you order.",
+    "failed": "The videos could not be loaded.",
+    "empty": "Videos are coming here soon.",
+    "seeWork": "See our architectural work",
+    "cta": {
+      "heading": "Like what you saw?",
+      "button": "Contact us"
     }
   }
 }

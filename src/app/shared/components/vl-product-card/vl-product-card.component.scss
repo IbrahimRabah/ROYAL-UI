@@ -165,6 +165,31 @@
   @include mixins.truncate(2);
 }
 
+/* The one specification picked in the admin (attribute "show on card"), e.g. "المقاس: 200×180 سم". */
+.vl-product-card__spec {
+  display: block;
+  margin-block: calc(var(--sp-2) * -0.5) var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  @include mixins.truncate(1);
+}
+
+/* Days to arrive: for the governorate the visitor picked on a product page, else across all of them. */
+.vl-product-card__delivery {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-1);
+  margin-block-start: var(--sp-2);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.vl-product-card__delivery-free {
+  color: var(--ok);
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vl-product-card,
   .vl-product-card__image,

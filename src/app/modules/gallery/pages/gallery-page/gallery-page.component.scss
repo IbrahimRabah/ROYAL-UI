@@ -1,0 +1,144 @@
+:host {
+  display: block;
+}
+
+.gallery-page__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+
+.gallery-page__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  max-inline-size: 760px;
+}
+
+.gallery-page__title {
+  margin: 0;
+  font-size: var(--fs-h2);
+}
+
+.gallery-page__intro {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.gallery-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: var(--sp-5);
+}
+
+.gallery-page__card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg, 14px);
+  background: var(--surface);
+}
+
+.gallery-page__video,
+.gallery-page__skeleton {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  object-fit: contain;
+}
+
+.gallery-page__skeleton {
+  border-radius: var(--r-lg, 14px);
+  background: var(--line);
+  animation: gallery-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes gallery-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.gallery-page__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+}
+
+.gallery-page__name {
+  margin: 0;
+  font-size: var(--fs-lg, 1.125rem);
+  color: var(--ink);
+}
+
+.gallery-page__text {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.gallery-page__state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-8) var(--sp-4);
+  text-align: center;
+  color: var(--text-muted);
+
+  p {
+    margin: 0;
+  }
+}
+
+.gallery-page__state-icon {
+  font-size: 2.5rem;
+}
+
+.gallery-page__retry,
+.gallery-page__link {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.gallery-page__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-block-start: var(--sp-6);
+  padding-block-start: var(--sp-8);
+  border-block-start: 1px solid var(--line);
+  text-align: center;
+
+  h2 {
+    margin: 0;
+    color: var(--ink);
+  }
+}
+
+.gallery-page__cta-btn {
+  display: inline-flex;
+  padding: var(--sp-3) var(--sp-6);
+  border-radius: var(--r-md, 10px);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-page__skeleton {
+    animation: none;
+  }
+}

@@ -11,6 +11,7 @@ import { unsavedChangesGuard } from '../../../core/guards/unsaved-changes.guard'
 import { SharedModule } from '../../../shared/shared.module';
 import { AdminSharedModule } from '../shared/admin-shared.module';
 import { PortfolioImagesPanelComponent } from './components/portfolio-images-panel/portfolio-images-panel.component';
+import { PortfolioCatalogPanelComponent } from './components/portfolio-catalog-panel/portfolio-catalog-panel.component';
 import { PortfolioFormPageComponent } from './pages/portfolio-form-page/portfolio-form-page.component';
 import { PortfolioListPageComponent } from './pages/portfolio-list-page/portfolio-list-page.component';
 
@@ -21,7 +22,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [PortfolioListPageComponent, PortfolioFormPageComponent, PortfolioImagesPanelComponent],
+  declarations: [PortfolioListPageComponent, PortfolioFormPageComponent, PortfolioImagesPanelComponent, PortfolioCatalogPanelComponent],
   imports: [
     CommonModule,
     FormsModule,

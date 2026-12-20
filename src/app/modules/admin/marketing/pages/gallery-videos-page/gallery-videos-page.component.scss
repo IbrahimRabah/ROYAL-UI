@@ -1,0 +1,103 @@
+@use '../../../seo/seo-admin' as s;
+
+@include s.base;
+
+// Videos and cover pictures are shown 16:9, the shape of the showroom page.
+.gallery-admin__video,
+.gallery-admin__poster {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 28rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--r-md);
+  background: #000;
+}
+
+.gallery-admin__poster {
+  background: var(--admin-surface-alt);
+}
+
+/* The native input stays in the label (keyboard and screen readers) but is invisible. */
+.gallery-admin__file {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.gallery-admin__file--busy {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.gallery-admin__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gallery-admin__progress {
+  position: relative;
+  block-size: 1.5rem;
+  max-inline-size: 28rem;
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--r-md);
+  background: var(--admin-surface-alt);
+}
+
+.gallery-admin__bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: #1e7b4a;
+  opacity: 0.35;
+  transition: inline-size 200ms linear;
+}
+
+.gallery-admin__pct {
+  position: relative;
+  display: block;
+  padding-inline: var(--sp-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5rem;
+  font-weight: 700;
+}
+
+.gallery-admin__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  align-items: flex-start;
+}
+
+.gallery-admin__thumb {
+  flex: 0 0 10rem;
+  max-inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--r-md);
+  background: var(--admin-surface-alt);
+  font-size: 1.5rem;
+  color: var(--admin-text-muted, #5b6b82);
+
+  img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+.gallery-admin__info {
+  flex: 1 1 16rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}

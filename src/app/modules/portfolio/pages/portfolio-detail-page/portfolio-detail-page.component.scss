@@ -88,6 +88,50 @@
   }
 }
 
+.pf-detail__catalog {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-4);
+  max-inline-size: 64ch;
+  margin: var(--sp-8) auto 0;
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--line, #e3e6ee);
+  border-radius: var(--r-lg, 14px);
+  background: var(--surface, #fff);
+}
+
+.pf-detail__catalog-icon {
+  font-size: 1.75rem;
+  color: #b42318;
+}
+
+.pf-detail__catalog-text {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+
+  span {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+  }
+}
+
+.pf-detail__catalog-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r-md, 10px);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .pf-detail__description {
   max-inline-size: 64ch;
   margin: var(--sp-8) auto 0;

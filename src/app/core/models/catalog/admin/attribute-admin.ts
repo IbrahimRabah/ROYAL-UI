@@ -15,6 +15,8 @@ export interface AttributeAdminResponse {
   dataType: AttributeDataType;
   variantDefining: boolean;
   filterable: boolean;
+  /** Its value shows on the product cards (the first such attribute by display order). */
+  showOnCard: boolean;
   displayOrder: number;
   nameAr: string;
   nameEn: string;
@@ -34,6 +36,7 @@ export interface AttributeUpsertRequest {
   dataType?: AttributeDataType;
   variantDefining?: boolean;
   filterable?: boolean;
+  showOnCard?: boolean;
   displayOrder?: number;
   translations: NameTranslationInput[];
   values?: AttributeValueUpsertItem[];

@@ -23,6 +23,9 @@ export interface PortfolioAdminResponse {
   published: boolean;
   archivedAt?: string | null;
   images: PortfolioImage[];
+  /** The PDF catalogue visitors can download; absent when there is none. */
+  catalogUrl?: string | null;
+  catalogName?: string | null;
   createdAt: string;
   updatedAt: string;
 }

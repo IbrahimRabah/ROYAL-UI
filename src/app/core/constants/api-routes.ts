@@ -94,6 +94,10 @@ export const API_ROUTES = {
       image: (productId: number, imageId: number) => `${BASE}/admin/products/${productId}/images/${imageId}`,
     },
 
+    bulkUpdate: {
+      preview: () => `${BASE}/admin/bulk-update/preview`,
+      apply: () => `${BASE}/admin/bulk-update/apply`,
+    },
     productImports: {
       imports: () => `${BASE}/admin/product-imports`,
       template: () => `${BASE}/admin/product-imports/template`,
@@ -144,6 +148,7 @@ export const API_ROUTES = {
       restore: (id: number) => `${BASE}/admin/portfolio/${id}/restore`,
       images: (id: number) => `${BASE}/admin/portfolio/${id}/images`,
       image: (id: number, imageId: number) => `${BASE}/admin/portfolio/${id}/images/${imageId}`,
+      catalog: (id: number) => `${BASE}/admin/portfolio/${id}/catalog`,
     },
 
     inventory: {
@@ -215,6 +220,15 @@ export const API_ROUTES = {
       reorder: () => `${BASE}/admin/announcements/reorder`,
     },
 
+    galleryVideos: {
+      list: () => `${BASE}/admin/gallery/videos`,
+      one: (id: number) => `${BASE}/admin/gallery/videos/${id}`,
+      toggle: (id: number, on: boolean) => `${BASE}/admin/gallery/videos/${id}/${on ? 'on' : 'off'}`,
+      reorder: () => `${BASE}/admin/gallery/videos/reorder`,
+      video: (id: number) => `${BASE}/admin/gallery/videos/${id}/video`,
+      poster: (id: number) => `${BASE}/admin/gallery/videos/${id}/poster`,
+    },
+
     heroSlides: {
       list: () => `${BASE}/admin/hero-slides`,
       one: (id: number) => `${BASE}/admin/hero-slides/${id}`,
@@ -267,6 +281,10 @@ export const API_ROUTES = {
     announcements: () => `${BASE}/announcements/active`,
     promotions: () => `${BASE}/promotions/active`,
     heroSlides: () => `${BASE}/hero-slides/active`,
+  },
+
+  gallery: {
+    videos: () => `${BASE}/gallery/videos`,
   },
 
   faq: {

@@ -1,0 +1,125 @@
+<div class="sa">
+  <header class="sa__row-head">
+    <div>
+      <h1 class="sa__title">{{ 'marketing.gallery.title' | translate }}</h1>
+      <p class="sa__sub">{{ 'marketing.gallery.subtitle' | translate }}</p>
+    </div>
+    <div class="sa__actions">
+      <a class="sa__btn" routerLink="/gallery" target="_blank"><i class="pi pi-external-link" aria-hidden="true"></i> {{ 'marketing.gallery.viewPage' | translate }}</a>
+      <button type="button" class="sa__btn sa__btn--primary" (click)="startNew()">
+        <i class="pi pi-plus" aria-hidden="true"></i> {{ 'marketing.gallery.new' | translate }}
+      </button>
+    </div>
+  </header>
+
+  <!-- The editor -->
+  <section *ngIf="form() as f" class="sa__card sa__card--selected" aria-labelledby="gallery-form-title">
+    <h2 class="sa__heading" id="gallery-form-title">{{ (f.id ? 'marketing.gallery.edit' : 'marketing.gallery.new') | translate }}</h2>
+
+    <div class="sa__grid">
+      <label class="sa__field">
+        <span class="sa__label"><span>{{ 'marketing.gallery.titleAr' | translate }}</span><span>{{ f.titleAr.length }}/150</span></span>
+        <input type="text" class="sa__input" dir="rtl" maxlength="150" [value]="f.titleAr" (input)="patch('titleAr', $any($event.target).value)" />
+      </label>
+      <label class="sa__field">
+        <span class="sa__label"><span>{{ 'marketing.gallery.titleEn' | translate }}</span><span>{{ f.titleEn.length }}/150</span></span>
+        <input type="text" class="sa__input" dir="ltr" maxlength="150" [value]="f.titleEn" (input)="patch('titleEn', $any($event.target).value)" />
+      </label>
+      <label class="sa__field">
+        <span class="sa__label"><span>{{ 'marketing.gallery.descriptionAr' | translate }}</span><span>{{ f.descriptionAr.length }}/500</span></span>
+        <textarea class="sa__textarea" dir="rtl" rows="3" maxlength="500" [value]="f.descriptionAr" (input)="patch('descriptionAr', $any($event.target).value)"></textarea>
+      </label>
+      <label class="sa__field">
+        <span class="sa__label"><span>{{ 'marketing.gallery.descriptionEn' | translate }}</span><span>{{ f.descriptionEn.length }}/500</span></span>
+        <textarea class="sa__textarea" dir="ltr" rows="3" maxlength="500" [value]="f.descriptionEn" (input)="patch('descriptionEn', $any($event.target).value)"></textarea>
+      </label>
+    </div>
+
+    <div class="sa__actions">
+      <label class="sa__check"><input type="checkbox" [checked]="f.active" (change)="patch('active', $any($event.target).checked)" /> {{ 'marketing.gallery.active' | translate }}</label>
+    </div>
+
+    <div class="sa__actions">
+      <button type="button" class="sa__btn sa__btn--primary" [disabled]="!canSave()" (click)="save()">
+        <i class="pi pi-check" aria-hidden="true"></i> {{ (busy() && progress() === null ? 'seo.saving' : 'seo.save') | translate }}
+      </button>
+      <button type="button" class="sa__btn" (click)="cancel()">{{ 'common.cancel' | translate }}</button>
+    </div>
+
+    <!-- The files, once the video entry exists -->
+    <div *ngIf="f.id; else saveFirst" class="sa__grid">
+      <div class="sa__field">
+        <span class="sa__label">{{ 'marketing.gallery.video' | translate }}</span>
+        <video *ngIf="f.videoUrl" class="gallery-admin__video" [src]="f.videoUrl" [attr.poster]="f.posterUrl" controls preload="metadata"></video>
+        <div class="sa__actions">
+          <label class="sa__btn gallery-admin__file" [class.gallery-admin__file--busy]="busy()">
+            <i class="pi pi-upload" aria-hidden="true"></i> {{ (f.videoUrl ? 'marketing.gallery.replaceVideo' : 'marketing.gallery.uploadVideo') | translate }}
+            <input type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" class="gallery-admin__input" [disabled]="busy()" (change)="chooseVideo($event)" />
+          </label>
+        </div>
+        <div *ngIf="progress() !== null" class="gallery-admin__progress" role="progressbar" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
+          <span class="gallery-admin__bar" [style.inline-size.%]="progress()"></span>
+          <span class="gallery-admin__pct">{{ 'marketing.gallery.uploading' | translate: { pct: progress() } }}</span>
+        </div>
+        <span class="sa__muted">{{ 'marketing.gallery.videoHint' | translate }}</span>
+      </div>
+      <div class="sa__field">
+        <span class="sa__label">{{ 'marketing.gallery.poster' | translate }}</span>
+        <img *ngIf="f.posterUrl" class="gallery-admin__poster" [src]="f.posterUrl" alt="" />
+        <div class="sa__actions">
+          <label class="sa__btn gallery-admin__file" [class.gallery-admin__file--busy]="busy()">
+            <i class="pi pi-image" aria-hidden="true"></i> {{ 'marketing.heroSlides.upload' | translate }}
+            <input type="file" accept="image/*" class="gallery-admin__input" [disabled]="busy()" (change)="choosePoster($event)" />
+          </label>
+          <button *ngIf="f.posterUrl" type="button" class="sa__btn sa__btn--danger" [disabled]="busy()" (click)="removePoster()">
+            <i class="pi pi-trash" aria-hidden="true"></i> {{ 'marketing.heroSlides.removeImage' | translate }}
+          </button>
+        </div>
+        <span class="sa__muted">{{ 'marketing.gallery.posterHint' | translate }}</span>
+      </div>
+    </div>
+    <ng-template #saveFirst><p class="sa__muted">{{ 'marketing.gallery.saveFirst' | translate }}</p></ng-template>
+  </section>
+
+  <!-- The list -->
+  <p *ngIf="failed()" class="sa__error" role="alert">
+    {{ 'seo.failed' | translate }}
+    <button type="button" class="sa__link" (click)="load()">{{ 'common.retry' | translate }}</button>
+  </p>
+  <div *ngIf="loading()" class="sa__empty" role="status">{{ 'seo.loading' | translate }}</div>
+  <div *ngIf="!loading() && !failed() && items().length === 0" class="sa__empty">{{ 'marketing.gallery.empty' | translate }}</div>
+
+  <ul class="sa__list" *ngIf="!loading()">
+    <li *ngFor="let v of items(); let i = index; let last = last" class="sa__card gallery-admin__row" [class.sa__card--selected]="form()?.id === v.id">
+      <div class="gallery-admin__thumb">
+        <img *ngIf="v.posterUrl; else noPoster" [src]="v.posterUrl" alt="" />
+        <ng-template #noPoster>
+          <i class="pi" [class.pi-video]="v.videoUrl" [class.pi-exclamation-circle]="!v.videoUrl" aria-hidden="true"></i>
+        </ng-template>
+      </div>
+      <div class="gallery-admin__info">
+        <div class="sa__row-head">
+          <span class="sa__chip" [class.sa__chip--ok]="v.showing" [class.sa__chip--warn]="v.active && !v.showing">
+            {{ (v.showing ? 'marketing.gallery.showing' : v.active ? 'marketing.gallery.noVideo' : 'marketing.heroSlides.off') | translate }}
+          </span>
+          <span class="sa__chip">#{{ i + 1 }}</span>
+        </div>
+        <div class="sa__name" dir="auto">{{ v.titleAr }}</div>
+        <div class="sa__muted" *ngIf="v.descriptionAr" dir="auto">{{ v.descriptionAr }}</div>
+        <div class="sa__actions">
+          <button type="button" class="sa__btn" (click)="edit(v)"><i class="pi pi-pencil" aria-hidden="true"></i> {{ 'seo.faq.editBtn' | translate }}</button>
+          <button type="button" class="sa__btn" [disabled]="busy()" (click)="toggle(v)">
+            {{ (v.active ? 'marketing.heroSlides.switchOff' : 'marketing.heroSlides.switchOn') | translate }}
+          </button>
+          <button type="button" class="sa__btn sa__btn--icon" [disabled]="busy() || i === 0" [attr.aria-label]="'seo.faq.moveUp' | translate" (click)="move(v, -1)">
+            <i class="pi pi-arrow-up" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="sa__btn sa__btn--icon" [disabled]="busy() || last" [attr.aria-label]="'seo.faq.moveDown' | translate" (click)="move(v, 1)">
+            <i class="pi pi-arrow-down" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="sa__btn sa__btn--danger" (click)="remove(v)"><i class="pi pi-trash" aria-hidden="true"></i> {{ 'seo.faq.delete' | translate }}</button>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>

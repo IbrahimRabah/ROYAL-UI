@@ -155,5 +155,12 @@
     </form>
 
     <app-portfolio-images-panel [itemId]="itemId()" [archived]="archived()"></app-portfolio-images-panel>
+
+    <app-portfolio-catalog-panel
+      class="portfolio-form-page__catalog"
+      [item]="item()"
+      [archived]="archived()"
+      (changed)="item.set($event)"
+    ></app-portfolio-catalog-panel>
   </ng-container>
 </div>

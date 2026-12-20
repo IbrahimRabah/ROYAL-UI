@@ -44,6 +44,7 @@ export class SiteFooterComponent {
   readonly navLinks: FooterNavLink[] = [
     { labelKey: 'common.home', path: '/' },
     { labelKey: 'common.allProducts', path: '/products' },
+    { labelKey: 'header.nav.gallery', path: '/gallery' },
     { labelKey: 'common.about', path: '/about' },
     { labelKey: 'faq.title', path: '/faq' },
     { labelKey: 'common.contact', path: '/contact' }

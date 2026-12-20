@@ -33,6 +33,8 @@ export interface ProductSummaryResponse {
   ratingCount?: number | null;
   /** When the running discount that lowers this price ends; absent when none applies. */
   saleEndsAt?: string | null;
+  /** The one specification chosen in the admin to show on the card; absent when none applies. */
+  cardSpec?: ProductSpecification | null;
 }
 
 export interface ProductDetailResponse {

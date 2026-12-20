@@ -48,6 +48,7 @@ export class AttributeFormPageComponent {
     dataType: this.fb.nonNullable.control<AttributeDataType>(AttributeDataType.TEXT, Validators.required),
     variantDefining: [false],
     filterable: [false],
+    showOnCard: [false],
     displayOrder: [0],
     translations: this.fb.nonNullable.group({
       ar: this.fb.nonNullable.group({ name: ['', Validators.required] }),
@@ -107,6 +108,7 @@ export class AttributeFormPageComponent {
       dataType: attr.dataType,
       variantDefining: attr.variantDefining,
       filterable: attr.filterable,
+      showOnCard: attr.showOnCard,
       displayOrder: attr.displayOrder,
       translations: {
         ar: { name: attr.nameAr },
@@ -154,6 +156,7 @@ export class AttributeFormPageComponent {
       dataType: v.dataType,
       variantDefining: v.variantDefining,
       filterable: v.filterable,
+      showOnCard: v.showOnCard,
       displayOrder: v.displayOrder,
       translations: [
         { locale: Language.AR, name: v.translations.ar.name },

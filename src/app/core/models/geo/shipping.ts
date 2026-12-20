@@ -25,10 +25,12 @@ export interface ShippingQuoteResponse {
   estimatedTotal: Money;
 }
 
-/** The price of ONE unit of a size class in a zone. */
+/** The price of ONE unit of a size class in a zone, and how long that size takes to arrive. */
 export interface ShippingZoneRate {
   sizeClass: ShippingSizeClass;
   unitCost: Money;
+  deliveryDaysMin?: number;
+  deliveryDaysMax?: number;
 }
 
 export interface ShippingZoneResponse {

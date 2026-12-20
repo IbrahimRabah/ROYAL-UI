@@ -73,6 +73,17 @@ export class AdminPortfolioApiService {
     return this.http.patch<PortfolioImage>(API_ROUTES.admin.portfolio.image(id, imageId), body, quiet(true));
   }
 
+  /** Sets or replaces the PDF catalogue (up to 40 MB). */
+  uploadCatalog(id: number, file: File): Observable<PortfolioAdminResponse> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post<PortfolioAdminResponse>(API_ROUTES.admin.portfolio.catalog(id), formData);
+  }
+
+  deleteCatalog(id: number): Observable<PortfolioAdminResponse> {
+    return this.http.delete<PortfolioAdminResponse>(API_ROUTES.admin.portfolio.catalog(id));
+  }
+
   deleteImage(id: number, imageId: number): Observable<void> {
     return this.http.delete<void>(API_ROUTES.admin.portfolio.image(id, imageId), quiet(true));
   }

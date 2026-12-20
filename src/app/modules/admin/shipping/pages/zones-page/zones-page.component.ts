@@ -42,6 +42,9 @@ function parseAmount(raw: string | undefined): number | null {
   return Number.isFinite(value) ? value : NaN;
 }
 
+type RateField = 'cost' | 'min' | 'max';
+const RATE_FIELDS: readonly RateField[] = ['cost', 'min', 'max'];
+
 @Component({
   selector: 'app-zones-page',
   templateUrl: './zones-page.component.html',
@@ -168,40 +171,74 @@ export class ZonesPageComponent {
     return `${zone.zoneId}:${size}`;
   }
 
-  rateDraft(zone: ShippingZoneResponse, size: ShippingSizeClass): string {
-    const draft = this.rateDrafts()[this.rateKey(zone, size)];
-    if (draft !== undefined) return draft;
-    const current = this.rateOf(zone, size);
-    return current === null ? '' : String(money(current));
+  /** The size's own delivery days in this zone: a small piece can come in 3 days, a large one in a week. */
+  daysOf(zone: ShippingZoneResponse, size: ShippingSizeClass): { min: number; max: number } | null {
+    const rate = zone.rates.find((r) => r.sizeClass === size);
+    return rate && rate.deliveryDaysMax ? { min: rate.deliveryDaysMin ?? 0, max: rate.deliveryDaysMax } : null;
   }
 
-  onRateInput(zone: ShippingZoneResponse, size: ShippingSizeClass, value: string): void {
-    this.rateDrafts.update((d) => ({ ...d, [this.rateKey(zone, size)]: value }));
+  /** The draft of one field of a size row: its price, or its days from / to. */
+  rateDraft(zone: ShippingZoneResponse, size: ShippingSizeClass, field: RateField = 'cost'): string {
+    const draft = this.rateDrafts()[this.rateFieldKey(zone, size, field)];
+    if (draft !== undefined) return draft;
+    if (field === 'cost') {
+      const current = this.rateOf(zone, size);
+      return current === null ? '' : String(money(current));
+    }
+    const days = this.daysOf(zone, size);
+    return days === null ? '' : String(field === 'min' ? days.min : days.max);
+  }
+
+  onRateInput(zone: ShippingZoneResponse, size: ShippingSizeClass, value: string, field: RateField = 'cost'): void {
+    this.rateDrafts.update((d) => ({ ...d, [this.rateFieldKey(zone, size, field)]: value }));
+  }
+
+  private rateFieldKey(zone: ShippingZoneResponse, size: ShippingSizeClass, field: RateField): string {
+    return field === 'cost' ? this.rateKey(zone, size) : `${this.rateKey(zone, size)}:${field}`;
+  }
+
+  private rateEdited(zone: ShippingZoneResponse, size: ShippingSizeClass): boolean {
+    return RATE_FIELDS.some((f) => this.rateDrafts()[this.rateFieldKey(zone, size, f)] !== undefined);
+  }
+
+  /** Days present and whole, with «from» not after «to». */
+  rateDaysInvalid(zone: ShippingZoneResponse, size: ShippingSizeClass): boolean {
+    const min = parseAmount(this.rateDraft(zone, size, 'min'));
+    const max = parseAmount(this.rateDraft(zone, size, 'max'));
+    if ([min, max].some((v) => v !== null && (Number.isNaN(v) || v < 0 || v > 365 || !Number.isInteger(v)))) return true;
+    return min !== null && max !== null && min > max;
   }
 
   canSaveRate(zone: ShippingZoneResponse, size: ShippingSizeClass): boolean {
-    const draft = this.rateDrafts()[this.rateKey(zone, size)];
-    if (draft === undefined) return false;
-    const value = parseAmount(draft);
-    if (value === null || Number.isNaN(value) || value < 0) return false;
-    const current = this.rateOf(zone, size);
-    return current === null || money(current) !== value;
+    if (!this.rateEdited(zone, size) || this.rateDaysInvalid(zone, size)) return false;
+    const value = parseAmount(this.rateDraft(zone, size));
+    return value !== null && !Number.isNaN(value) && value >= 0;
   }
 
   saveRate(zone: ShippingZoneResponse, size: ShippingSizeClass): void {
     if (!this.canSaveRate(zone, size) || this.busyKey()) return;
-    const value = parseAmount(this.rateDrafts()[this.rateKey(zone, size)])!;
+    const value = parseAmount(this.rateDraft(zone, size))!;
+    const min = parseAmount(this.rateDraft(zone, size, 'min'));
+    const max = parseAmount(this.rateDraft(zone, size, 'max'));
     this.confirmChange().subscribe((ok) => {
       if (!ok) return;
       const key = this.rateKey(zone, size);
       this.busyKey.set(key);
-      this.shippingApi.setRate({ zoneId: zone.zoneId, sizeClass: size, baseCost: value }).subscribe({
-        next: () => {
-          this.clearDraft(this.rateDrafts, key);
-          this.afterSave('toast.shipping.rateUpdated');
-        },
-        error: () => this.busyKey.set(null),
-      });
+      this.shippingApi
+        .setRate({
+          zoneId: zone.zoneId,
+          sizeClass: size,
+          baseCost: value,
+          deliveryDaysMin: min ?? undefined,
+          deliveryDaysMax: max ?? undefined,
+        })
+        .subscribe({
+          next: () => {
+            RATE_FIELDS.forEach((f) => this.clearDraft(this.rateDrafts, this.rateFieldKey(zone, size, f)));
+            this.afterSave('toast.shipping.rateUpdated');
+          },
+          error: () => this.busyKey.set(null),
+        });
     });
   }
 
@@ -245,34 +282,29 @@ export class ZonesPageComponent {
     });
   }
 
-  // ---------------------------------------------------------------- COD fee + delivery days (zone-wide terms)
+  // ---------------------------------------------------------------- COD fee (zone-wide)
 
-  termKey(zone: ShippingZoneResponse, field: 'codFee' | 'min' | 'max'): string {
+  termKey(zone: ShippingZoneResponse, field: 'codFee'): string {
     return `${zone.zoneId}:${field}`;
   }
 
-  termDraft(zone: ShippingZoneResponse, field: 'codFee' | 'min' | 'max'): string {
+  termDraft(zone: ShippingZoneResponse, field: 'codFee'): string {
     const draft = this.termDrafts()[this.termKey(zone, field)];
     if (draft !== undefined) return draft;
-    if (field === 'codFee') return zone.codFee == null ? '' : String(money(zone.codFee));
-    const days = field === 'min' ? zone.deliveryDaysMin : zone.deliveryDaysMax;
-    return days ? String(days) : '';
+    return zone.codFee == null ? '' : String(money(zone.codFee));
   }
 
-  onTermInput(zone: ShippingZoneResponse, field: 'codFee' | 'min' | 'max', value: string): void {
+  onTermInput(zone: ShippingZoneResponse, field: 'codFee', value: string): void {
     this.termDrafts.update((d) => ({ ...d, [this.termKey(zone, field)]: value }));
   }
 
   private termsEdited(zone: ShippingZoneResponse): boolean {
-    return (['codFee', 'min', 'max'] as const).some((f) => this.termDrafts()[this.termKey(zone, f)] !== undefined);
+    return this.termDrafts()[this.termKey(zone, 'codFee')] !== undefined;
   }
 
   termsInvalid(zone: ShippingZoneResponse): boolean {
     const cod = parseAmount(this.termDraft(zone, 'codFee'));
-    const min = parseAmount(this.termDraft(zone, 'min'));
-    const max = parseAmount(this.termDraft(zone, 'max'));
-    if ([cod, min, max].some((v) => v !== null && (Number.isNaN(v) || v < 0))) return true;
-    return min !== null && max !== null && min > max;
+    return cod !== null && (Number.isNaN(cod) || cod < 0);
   }
 
   /** The endpoint writes terms through a size row, so a zone with no priced size can't take them yet. */
@@ -284,8 +316,6 @@ export class ZonesPageComponent {
     if (!this.canSaveTerms(zone) || this.busyKey()) return;
     const anchor = zone.rates[0];
     const cod = parseAmount(this.termDraft(zone, 'codFee'));
-    const min = parseAmount(this.termDraft(zone, 'min'));
-    const max = parseAmount(this.termDraft(zone, 'max'));
     this.confirmChange().subscribe((ok) => {
       if (!ok) return;
       this.busyKey.set(`terms:${zone.zoneId}`);
@@ -295,8 +325,6 @@ export class ZonesPageComponent {
           sizeClass: anchor.sizeClass,
           baseCost: anchor.unitCost,
           codFee: cod ?? undefined,
-          deliveryDaysMin: min ?? undefined,
-          deliveryDaysMax: max ?? undefined,
         })
         .subscribe({
           next: () => {

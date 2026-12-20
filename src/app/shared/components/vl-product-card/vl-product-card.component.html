@@ -53,6 +53,7 @@
   <span class="vl-product-card__body">
     <span class="vl-product-card__brand" *ngIf="showBrand">{{ product.brandName }}</span>
     <span class="vl-product-card__name">{{ product.name }}</span>
+    <span class="vl-product-card__spec" *ngIf="product.cardSpec as spec">{{ spec.name }}: {{ spec.value }}</span>
     <span class="vl-product-card__rating" *ngIf="product.ratingCount">
       <app-vl-stars [value]="product.ratingAvg" size="sm"></app-vl-stars>
       <span class="vl-product-card__rating-count">({{ product.ratingCount }})</span>
@@ -67,6 +68,13 @@
     <ng-template #onRequest>
       <span class="vl-product-card__price">{{ 'product.priceOnRequest' | translate }}</span>
     </ng-template>
+    <span class="vl-product-card__delivery" *ngIf="delivery as d">
+      <i class="pi pi-truck" aria-hidden="true"></i>
+      <span>
+        {{ (d.governorate ? 'product.delivery.cardTo' : 'product.delivery.card') | translate: { place: d.governorate, min: d.min, max: d.max } }}
+        <strong *ngIf="d.free" class="vl-product-card__delivery-free">{{ 'product.delivery.free' | translate }}</strong>
+      </span>
+    </span>
   </span>
 </a>
 

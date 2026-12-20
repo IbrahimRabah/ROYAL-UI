@@ -127,6 +127,9 @@
 
     <hr class="mobile-nav-drawer__divider" />
 
+    <a routerLink="/gallery" class="mobile-nav-drawer__link" (click)="close()">
+      {{ 'header.nav.gallery' | translate }}
+    </a>
     <a routerLink="/about" class="mobile-nav-drawer__link" (click)="close()">
       {{ 'common.about' | translate }}
     </a>

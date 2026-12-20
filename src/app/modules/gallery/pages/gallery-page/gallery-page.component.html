@@ -1,0 +1,47 @@
+<section class="gallery-page section">
+  <div class="container-vl gallery-page__inner">
+    <header class="gallery-page__header">
+      <h1 class="gallery-page__title draw-line">{{ 'gallery.title' | translate }}</h1>
+      <p class="gallery-page__intro">{{ 'gallery.intro' | translate }}</p>
+    </header>
+
+    <div *ngIf="loading()" class="gallery-page__grid" aria-busy="true">
+      <div *ngFor="let i of [1, 2, 3]" class="gallery-page__skeleton"></div>
+    </div>
+
+    <p *ngIf="failed()" class="gallery-page__state" role="alert">
+      {{ 'gallery.failed' | translate }}
+      <button type="button" class="gallery-page__retry" (click)="load()">{{ 'common.retry' | translate }}</button>
+    </p>
+
+    <div *ngIf="!loading() && !failed() && videos().length === 0" class="gallery-page__state">
+      <i class="pi pi-video gallery-page__state-icon" aria-hidden="true"></i>
+      <p>{{ 'gallery.empty' | translate }}</p>
+      <a routerLink="/portfolio" class="gallery-page__link">{{ 'gallery.seeWork' | translate }}</a>
+    </div>
+
+    <div *ngIf="!loading() && videos().length > 0" class="gallery-page__grid">
+      <article *ngFor="let v of videos(); trackBy: trackById" class="gallery-page__card">
+        <video
+          class="gallery-page__video"
+          [src]="v.videoUrl"
+          [attr.poster]="v.posterUrl || null"
+          controls
+          playsinline
+          preload="metadata"
+          [attr.aria-label]="v.title"
+          (play)="onPlay($event)"
+        ></video>
+        <div class="gallery-page__body">
+          <h2 class="gallery-page__name" dir="auto">{{ v.title }}</h2>
+          <p *ngIf="v.description" class="gallery-page__text" dir="auto">{{ v.description }}</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="gallery-page__cta">
+      <h2>{{ 'gallery.cta.heading' | translate }}</h2>
+      <a routerLink="/contact" class="gallery-page__cta-btn">{{ 'gallery.cta.button' | translate }}</a>
+    </div>
+  </div>
+</section>

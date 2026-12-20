@@ -30,6 +30,9 @@ export interface PortfolioDetail {
   categoryName?: string | null;
   completedAt?: string | null;
   images?: PortfolioDetailImage[] | null;
+  /** The PDF catalogue to download; absent when there is none. */
+  catalogUrl?: string | null;
+  catalogName?: string | null;
 }
 
 /** GET /portfolio/categories — a plain array (not paged) of active PORTFOLIO categories. */

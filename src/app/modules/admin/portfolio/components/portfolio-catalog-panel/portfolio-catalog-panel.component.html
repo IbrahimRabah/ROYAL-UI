@@ -1,0 +1,36 @@
+<section class="pcp">
+  <div class="pcp__header">
+    <div class="pcp__icon-badge"><i class="pi pi-file-pdf" aria-hidden="true"></i></div>
+    <div>
+      <h2 class="pcp__title">{{ 'admin.portfolio.catalog.heading' | translate }}</h2>
+      <p class="pcp__hint">{{ 'admin.portfolio.catalog.hint' | translate }}</p>
+    </div>
+  </div>
+
+  <p class="pcp__notice" *ngIf="!item" role="note">
+    <i class="pi pi-info-circle" aria-hidden="true"></i>
+    {{ 'admin.portfolio.images.saveFirst' | translate }}
+  </p>
+
+  <ng-container *ngIf="item">
+    <div class="pcp__file" *ngIf="item.catalogUrl; else none">
+      <i class="pi pi-file-pdf pcp__file-icon" aria-hidden="true"></i>
+      <a class="pcp__file-name" [href]="item.catalogUrl" target="_blank" rel="noopener" dir="auto">{{ item.catalogName }}</a>
+    </div>
+    <ng-template #none>
+      <p class="pcp__empty">{{ 'admin.portfolio.catalog.none' | translate }}</p>
+    </ng-template>
+
+    <div class="pcp__actions" *ngIf="!archived">
+      <label class="pcp__btn pcp__btn--primary" [class.pcp__btn--busy]="busy()">
+        <i class="pi" [class.pi-upload]="!busy()" [class.pi-spin]="busy()" [class.pi-spinner]="busy()" aria-hidden="true"></i>
+        {{ (item.catalogUrl ? 'admin.portfolio.catalog.replace' : 'admin.portfolio.catalog.upload') | translate }}
+        <input type="file" accept="application/pdf,.pdf" class="pcp__input" [disabled]="busy()" (change)="onFile($event)" />
+      </label>
+      <button type="button" class="pcp__btn pcp__btn--danger" *ngIf="item.catalogUrl" [disabled]="busy()" (click)="remove()">
+        <i class="pi pi-trash" aria-hidden="true"></i>
+        {{ 'admin.portfolio.catalog.remove' | translate }}
+      </button>
+    </div>
+  </ng-container>
+</section>

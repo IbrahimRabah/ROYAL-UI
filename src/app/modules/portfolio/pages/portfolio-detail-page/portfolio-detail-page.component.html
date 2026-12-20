@@ -37,6 +37,19 @@
 
     <p class="pf-detail__description" *ngIf="it.description">{{ it.description }}</p>
 
+    <!-- The work's PDF catalogue, when the admin uploaded one. -->
+    <div class="pf-detail__catalog" *ngIf="it.catalogUrl">
+      <i class="pi pi-file-pdf pf-detail__catalog-icon" aria-hidden="true"></i>
+      <div class="pf-detail__catalog-text">
+        <strong>{{ 'portfolio.catalog.title' | translate }}</strong>
+        <span dir="auto">{{ it.catalogName }}</span>
+      </div>
+      <a class="pf-detail__catalog-btn" [href]="it.catalogUrl" [attr.download]="it.catalogName || 'catalog.pdf'" target="_blank" rel="noopener">
+        <i class="pi pi-download" aria-hidden="true"></i>
+        {{ 'portfolio.catalog.download' | translate }}
+      </a>
+    </div>
+
     <div class="pf-detail__cta">
       <h2>{{ 'portfolio.cta.heading' | translate }}</h2>
       <a routerLink="/custom-request" pButton pRipple class="pf-detail__quote">{{ 'portfolio.cta.button' | translate }}</a>

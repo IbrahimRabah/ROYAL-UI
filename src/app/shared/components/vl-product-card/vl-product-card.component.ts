@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 
 import { APP_CONFIG } from '../../../core/constants/app-config';
 import { FulfillmentType, isReadyMade } from '../../../core/enums/fulfillment-type';
 import { ProductSummaryResponse } from '../../../core/models';
+import { DeliveryEstimate, DeliveryEstimateService } from '../../../core/services/delivery-estimate.service';
 
 @Component({
   selector: 'app-vl-product-card',
@@ -10,13 +11,24 @@ import { ProductSummaryResponse } from '../../../core/models';
   styleUrl: './vl-product-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class VlProductCardComponent {
+export class VlProductCardComponent implements OnInit {
+  private readonly estimates = inject(DeliveryEstimateService);
+
   @Input({ required: true }) product!: ProductSummaryResponse;
   /** The heart is on by default; a surface that supplies its own remove control can turn it off. */
   @Input() wishlistEnabled = true;
 
   /** One switch for the whole storefront: APP_CONFIG.features.showBrand. */
   readonly showBrand = APP_CONFIG.features.showBrand;
+
+  ngOnInit(): void {
+    if (this.readyMade) this.estimates.load();
+  }
+
+  /** Days to arrive for this piece's size. Only for ready-made pieces: the rest are made first, on request. */
+  get delivery(): DeliveryEstimate | null {
+    return this.readyMade ? this.estimates.estimateFor(this.product.shippingSizeClass) : null;
+  }
 
   get readyMade(): boolean {
     return isReadyMade(this.product);

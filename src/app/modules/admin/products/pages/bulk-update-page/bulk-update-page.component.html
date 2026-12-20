@@ -1,0 +1,123 @@
+<div class="sa bulk-update">
+  <app-admin-back-link parentPath="/admin/products" labelKey="admin.products.backToList"></app-admin-back-link>
+
+  <h1 class="sa__title">{{ 'admin.bulkUpdate.title' | translate }}</h1>
+  <p class="sa__sub">{{ 'admin.bulkUpdate.intro' | translate }}</p>
+
+  <!-- Done -->
+  <section *ngIf="done() as d" class="sa__card bulk-update__done" role="status">
+    <i class="pi pi-check-circle bulk-update__done-icon" aria-hidden="true"></i>
+    <h2 class="sa__heading">{{ 'admin.bulkUpdate.done' | translate: { count: d.changed } }}</h2>
+    <p *ngIf="d.errors" class="sa__muted">{{ 'admin.bulkUpdate.doneSkipped' | translate: { count: d.errors } }}</p>
+    <div class="sa__actions">
+      <button type="button" class="sa__btn" (click)="reset()">{{ 'admin.bulkUpdate.another' | translate }}</button>
+    </div>
+  </section>
+
+  <!-- Step 1 and 2: the sheet, then the upload -->
+  <section *ngIf="!done()" class="sa__card">
+    <ol class="bulk-update__steps">
+      <li>
+        <span>{{ 'admin.bulkUpdate.step1' | translate }}</span>
+        <button type="button" class="sa__btn" [disabled]="downloading()" (click)="downloadSheet()">
+          <i class="pi" [class.pi-download]="!downloading()" [class.pi-spin]="downloading()" [class.pi-spinner]="downloading()" aria-hidden="true"></i>
+          {{ 'admin.bulkUpdate.download' | translate }}
+        </button>
+      </li>
+      <li>
+        <div>
+          {{ 'admin.bulkUpdate.step2' | translate }}
+          <ul class="bulk-update__rules">
+            <li>{{ 'admin.bulkUpdate.rules.empty' | translate }}</li>
+            <li>{{ 'admin.products.import.priceSource' | translate }}</li>
+            <li>{{ 'admin.bulkUpdate.rules.name' | translate }}</li>
+            <li>{{ 'admin.bulkUpdate.rules.discount' | translate }}</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <span>{{ 'admin.bulkUpdate.step3' | translate }}</span>
+        <label class="sa__btn sa__btn--primary bulk-update__upload" [class.bulk-update__upload--busy]="busy()">
+          <i class="pi" [class.pi-upload]="!busy()" [class.pi-spin]="busy()" [class.pi-spinner]="busy()" aria-hidden="true"></i>
+          {{ 'admin.bulkUpdate.upload' | translate }}
+          <input type="file" accept=".xlsx" class="bulk-update__file" [disabled]="busy()" (change)="onFile($event)" />
+        </label>
+        <span *ngIf="file() as f" class="sa__muted" dir="ltr">{{ f.name }}</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Preview / result -->
+  <ng-container *ngIf="(done() ?? preview()) as p">
+    <dl class="sa__tiles">
+      <div class="sa__tile sa__tile--ok"><dt>{{ 'admin.bulkUpdate.tiles.changed' | translate }}</dt><dd>{{ p.changed }}</dd></div>
+      <div class="sa__tile"><dt>{{ 'admin.bulkUpdate.tiles.unchanged' | translate }}</dt><dd>{{ p.unchanged }}</dd></div>
+      <div class="sa__tile sa__tile--warn"><dt>{{ 'admin.bulkUpdate.tiles.warnings' | translate }}</dt><dd>{{ p.warnings }}</dd></div>
+      <div class="sa__tile sa__tile--stop"><dt>{{ 'admin.bulkUpdate.tiles.errors' | translate }}</dt><dd>{{ p.errors }}</dd></div>
+    </dl>
+
+    <div *ngIf="preview()" class="sa__card bulk-update__apply">
+      <p *ngIf="p.changed; else nothing">{{ 'admin.bulkUpdate.ready' | translate: { count: p.changed } }}
+        <span *ngIf="p.errors">{{ 'admin.bulkUpdate.errorsSkipped' | translate: { count: p.errors } }}</span>
+      </p>
+      <ng-template #nothing><p>{{ 'admin.bulkUpdate.nothing' | translate }}</p></ng-template>
+      <div class="sa__actions">
+        <button type="button" class="sa__btn sa__btn--primary" [disabled]="!p.changed || busy()" (click)="apply()">
+          <i class="pi pi-check" aria-hidden="true"></i>
+          {{ 'admin.bulkUpdate.apply' | translate }}
+        </button>
+        <button type="button" class="sa__btn" [disabled]="busy()" (click)="reset()">{{ 'admin.bulkUpdate.cancel' | translate }}</button>
+      </div>
+    </div>
+
+    <div class="sa__tabs" role="tablist">
+      <button type="button" role="tab" class="sa__tab" [class.sa__tab--active]="filter() === 'all'" (click)="filter.set('all')">
+        {{ 'admin.bulkUpdate.filter.all' | translate }} ({{ p.rows.length }})
+      </button>
+      <button type="button" role="tab" class="sa__tab" [class.sa__tab--active]="filter() === 'change'" (click)="filter.set('change')">
+        {{ 'admin.bulkUpdate.filter.change' | translate }} ({{ p.changed }})
+      </button>
+      <button type="button" role="tab" class="sa__tab" [class.sa__tab--active]="filter() === 'error'" (click)="filter.set('error')">
+        {{ 'admin.bulkUpdate.filter.error' | translate }} ({{ p.errors }})
+      </button>
+    </div>
+
+    <div class="bulk-update__table-wrap">
+      <table class="bulk-update__table">
+        <thead>
+          <tr>
+            <th>{{ 'admin.bulkUpdate.cols.row' | translate }}</th>
+            <th>SKU</th>
+            <th>{{ 'admin.bulkUpdate.cols.product' | translate }}</th>
+            <th>{{ 'admin.bulkUpdate.cols.status' | translate }}</th>
+            <th>{{ 'admin.bulkUpdate.cols.changes' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of rows(); trackBy: trackRow">
+            <td dir="ltr">{{ r.rowNo ?? 'SEO ' + r.seoRowNo }}</td>
+            <td dir="ltr">{{ r.sku || '—' }}</td>
+            <td class="bulk-update__name">{{ r.productName || '—' }}</td>
+            <td>
+              <span class="sa__chip" [ngClass]="statusClass(r)">{{ 'admin.bulkUpdate.status.' + r.status | translate }}</span>
+              <span *ngFor="let m of r.messages" class="bulk-update__note">
+                <b>{{ fieldLabel(m.field, m.column) }}<ng-container *ngIf="m.cell"> (<bdi dir="ltr">{{ m.cell }}</bdi>)</ng-container>:</b>
+                {{ messageText(m) }}
+              </span>
+            </td>
+            <td class="bulk-update__changes">
+              <div *ngFor="let c of r.changes" class="bulk-update__change">
+                <span class="bulk-update__field">{{ fieldLabel(c.field, c.column) }}
+                  <small *ngIf="c.cell" class="sa__muted" dir="ltr">{{ c.cell }}</small></span>
+                <span class="bulk-update__before" dir="auto">{{ valueText(c, c.before) }}</span>
+                <i class="pi pi-arrow-left bulk-update__arrow" aria-hidden="true"></i>
+                <strong class="bulk-update__after" dir="auto">{{ valueText(c, c.after) }}</strong>
+              </div>
+              <span *ngIf="!r.changes.length">—</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+</div>

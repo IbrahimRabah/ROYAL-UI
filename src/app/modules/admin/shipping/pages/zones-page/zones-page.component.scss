@@ -279,6 +279,21 @@
   }
 }
 
+.zp__input--days {
+  flex: 0 0 4.75rem;
+}
+
+.zp__rate-days {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--admin-text-muted);
+}
+
+.zp__rate-error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
 .zp__editor--cap {
   max-inline-size: 22rem;
 }
