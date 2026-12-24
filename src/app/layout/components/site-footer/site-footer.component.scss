@@ -91,9 +91,8 @@
   color: var(--gold-lt);
 }
 
-// Side by side even on a phone: contact across the top, then address / links / payments in two columns.
-.site-footer__col--contact,
-.site-footer__col--payments {
+// Side by side even on a phone: contact across the top, then address with payments / links in two columns.
+.site-footer__col--contact {
   grid-column: 1 / -1;
 }
 
@@ -195,8 +194,46 @@
   }
 }
 
+// Closing bar: copyright on one side, the policies in one row on the other (wrapping on a phone).
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-5);
+  padding-block: var(--sp-3);
+  border-block-start: 1px solid rgba(241, 243, 245, 0.12);
+}
+
+// The floating WhatsApp / back-to-top buttons sit over the page corners: until the side margins are wide
+// enough to hold them, leave room below the links so none ends up underneath.
+@media (max-width: 1399.98px) {
+  .site-footer__legal {
+    padding-block-end: 5.5rem;
+  }
+}
+
+.site-footer__policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+
+  a {
+    color: var(--cream);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--gold-lt);
+    }
+  }
+}
+
 .site-footer__copyright {
-  grid-column: 1 / -1;
   font-size: var(--fs-xs);
   opacity: 0.7;
 }
@@ -216,9 +253,16 @@
     display: block;
   }
 
-  .site-footer__col--contact,
-  .site-footer__col--payments {
+  .site-footer__grid {
+    grid-template-columns: 1.2fr 1.4fr 0.8fr;
+  }
+
+  .site-footer__col--contact {
     grid-column: auto;
+  }
+
+  .site-footer__list--pairs {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -230,10 +274,6 @@
 
   .site-footer__brand {
     grid-column: auto;
-  }
-
-  .site-footer__list--pairs {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -253,6 +293,6 @@
   }
 }
 
-.site-footer__heading--policies {
+.site-footer__heading--payments {
   margin-block-start: var(--sp-4);
 }

@@ -61,6 +61,11 @@
             <dd>{{ 'footer.contact.hoursValue' | translate }}</dd>
           </div>
         </dl>
+
+        <h2 class="site-footer__heading site-footer__heading--payments draw-line">{{ 'footer.payments.heading' | translate }}</h2>
+        <ul class="site-footer__payments">
+          <li><i class="pi pi-money-bill" aria-hidden="true"></i>{{ 'footer.payments.cod' | translate }}</li>
+        </ul>
       </section>
 
       <nav class="site-footer__col site-footer__col--links" data-reveal="up" [attr.aria-label]="'footer.links.heading' | translate">
@@ -71,22 +76,19 @@
           </li>
         </ul>
       </nav>
+    </div>
 
-      <section class="site-footer__col site-footer__col--payments">
-        <h2 class="site-footer__heading draw-line">{{ 'footer.payments.heading' | translate }}</h2>
-        <ul class="site-footer__payments">
-          <li><i class="pi pi-money-bill" aria-hidden="true"></i>{{ 'footer.payments.cod' | translate }}</li>
-        </ul>
-
-        <h2 class="site-footer__heading site-footer__heading--policies draw-line">{{ 'policies.heading' | translate }}</h2>
-        <ul class="site-footer__list">
-          <li *ngFor="let link of policyLinks">
-            <a class="link-draw" [routerLink]="link.path">{{ link.labelKey | translate }}</a>
-          </li>
-        </ul>
-      </section>
-
-      <span class="site-footer__copyright">{{ 'footer.copyright' | translate: { year } }}</span>
+    <div class="container-vl">
+      <div class="site-footer__legal">
+        <span class="site-footer__copyright">{{ 'footer.copyright' | translate: { year } }}</span>
+        <nav [attr.aria-label]="'policies.heading' | translate">
+          <ul class="site-footer__policies">
+            <li *ngFor="let link of policyLinks">
+              <a class="link-draw" [routerLink]="link.path">{{ link.labelKey | translate }}</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </div>
 </footer>
