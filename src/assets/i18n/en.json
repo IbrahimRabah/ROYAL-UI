@@ -3446,7 +3446,7 @@
         {
           "heading": "1) Delivery areas",
           "paragraphs": [
-            "We deliver to the governorates listed at checkout. Choose your governorate on the product page to see the expected delivery time before you order."
+            "We deliver to most governorates in Egypt: the ones listed at checkout. Choose your governorate on the product page to see the expected delivery time before you order."
           ]
         },
         {
@@ -3473,6 +3473,10 @@
               [
                 "14–18 working days",
                 "Dining sets, corner sets"
+              ],
+              [
+                "By governorate and piece size",
+                "Dining chairs, outdoor sets, buffets, coffee corners, bathroom stands and all other products"
               ]
             ]
           }
@@ -3480,8 +3484,8 @@
         {
           "heading": "3) Shipping cost",
           "paragraphs": [
-            "Shipping is free to Cairo, Giza and Qalyubia. For other governorates it is calculated by governorate and by the size of each piece, and is shown in full at checkout before you confirm.",
-            "Delivery up to the fourth floor has no extra charge. Above the fourth floor a charge applies by product size; we tell you how much when we confirm the order.",
+            "Shipping cost depends on the governorate and the size of the piece. Shipping is free to some governorates, and a fee applies to others, such as Upper Egypt. The full cost is shown at checkout before you confirm.",
+            "Delivery up to the fourth floor has no extra charge. Above the fourth floor a charge applies, based on the product size and the governorate; we tell you how much when we confirm the order.",
             "The cash-on-delivery fee, if any, is shown separately at checkout."
           ]
         },
@@ -3509,7 +3513,7 @@
         {
           "heading": "6) Assembly",
           "paragraphs": [
-            "When we confirm your order we tell you whether the piece needs assembly."
+            "Some products need assembly. It is free for some and paid for others; we tell you which, and the cost if any, when we confirm your order."
           ]
         }
       ],
