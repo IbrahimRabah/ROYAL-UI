@@ -964,7 +964,8 @@
       "imagesUploaded": "{{count}} images uploaded",
       "imageMainSet": "Main image updated",
       "imageDeleted": "Image deleted",
-      "imageSaved": "Image updated"
+      "imageSaved": "Image updated",
+      "restored": "Product restored as a draft. Review it, then publish."
     },
     "inventory": {
       "received": "Received {{sku}} — {{available}} now available",
@@ -1444,7 +1445,7 @@
         },
         "archiveConfirm": {
           "title": "Archive product",
-          "message": "\"{{name}}\" will be hidden from the store. This can't be undone from here.",
+          "message": "\"{{name}}\" will be hidden from the store. You can restore it later from the Archived tab.",
           "confirm": "Archive"
         },
         "allFulfillment": "All types",
@@ -1495,7 +1496,8 @@
         "images": {
           "NONE": "Without images",
           "HAS": "With images"
-        }
+        },
+        "restore": "Restore"
       },
       "form": {
         "errorMessage": "We couldn't load this product.",
@@ -1677,7 +1679,8 @@
             "helper": "Leave 0 for free assembly.",
             "feeInvalid": "Enter 0 or more"
           }
-        }
+        },
+        "restore": "Restore"
       },
       "import": {
         "title": "Import products from Excel",

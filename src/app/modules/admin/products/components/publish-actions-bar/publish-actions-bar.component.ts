@@ -21,6 +21,7 @@ export class PublishActionsBarComponent {
   @Output() readonly publish = new EventEmitter<void>();
   @Output() readonly unpublish = new EventEmitter<void>();
   @Output() readonly archive = new EventEmitter<void>();
+  @Output() readonly restore = new EventEmitter<void>();
 
   readonly ProductStatus = ProductStatus;
 }

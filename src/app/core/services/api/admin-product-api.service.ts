@@ -50,6 +50,11 @@ export class AdminProductApiService {
     return this.http.patch<ProductAdminResponse>(API_ROUTES.admin.products.archive(productId), null);
   }
 
+  /** Brings an archived product back as an unpublished draft. */
+  restore(productId: number): Observable<ProductAdminResponse> {
+    return this.http.patch<ProductAdminResponse>(API_ROUTES.admin.products.restore(productId), null);
+  }
+
   duplicate(productId: number): Observable<ProductAdminResponse> {
     return this.http.post<ProductAdminResponse>(API_ROUTES.admin.products.duplicate(productId), null);
   }

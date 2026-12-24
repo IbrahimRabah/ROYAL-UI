@@ -43,6 +43,16 @@
       >
         {{ 'admin.products.form.archive' | translate }}
       </button>
+
+      <button
+        *ngIf="p.status === ProductStatus.ARCHIVED"
+        type="button"
+        class="publish-actions-bar__action publish-actions-bar__action--ok"
+        [disabled]="busy"
+        (click)="restore.emit()"
+      >
+        {{ 'admin.products.form.restore' | translate }}
+      </button>
     </ng-container>
   </div>
 </div>
