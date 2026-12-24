@@ -1,0 +1,77 @@
+<section class="policy-page section">
+  <div class="container-vl policy-page__layout">
+    <nav class="policy-page__nav" [attr.aria-label]="'policies.heading' | translate">
+      <p class="policy-page__nav-title">{{ 'policies.heading' | translate }}</p>
+      <a
+        *ngFor="let p of policies"
+        class="policy-page__nav-link"
+        [class.is-active]="p === key()"
+        [routerLink]="['/policies', p]"
+        [attr.aria-current]="p === key() ? 'page' : null"
+        >{{ 'policies.nav.' + p | translate }}</a
+      >
+    </nav>
+
+    <article *ngIf="policy() as t" class="policy-page__body">
+      <header class="policy-page__header">
+        <h1 class="policy-page__title draw-line">{{ t.title }}</h1>
+        <p class="policy-page__intro">{{ t.intro }}</p>
+        <p class="policy-page__updated">{{ 'policies.updated' | translate }}</p>
+      </header>
+
+      <aside *ngIf="showPending && t.pending?.length" class="policy-page__pending policy-page__pending--page">
+        <strong>{{ 'policies.pendingTitle' | translate }}</strong>
+        <ul>
+          <li *ngFor="let p of t.pending">{{ p }}</li>
+        </ul>
+        <small>{{ 'policies.pendingNote' | translate }}</small>
+      </aside>
+
+      <ul *ngIf="t.highlights?.length" class="policy-page__highlights">
+        <li *ngFor="let h of t.highlights">{{ h }}</li>
+      </ul>
+
+      <section *ngFor="let s of t.sections" class="policy-page__section">
+        <h2 class="policy-page__heading">{{ s.heading }}</h2>
+        <ul *ngIf="s.items?.length" class="policy-page__list">
+          <li *ngFor="let item of s.items">{{ item }}</li>
+        </ul>
+        <p *ngFor="let para of s.paragraphs">{{ para }}</p>
+
+        <div *ngIf="s.table" class="policy-page__table-wrap">
+          <table class="policy-page__table">
+            <thead>
+              <tr>
+                <th *ngFor="let h of s.table.head" scope="col">{{ h }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of s.table.rows">
+                <td *ngFor="let cell of row">{{ cell }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p *ngIf="s.links?.length" class="policy-page__links">
+          <a *ngFor="let l of s.links" class="link-draw" [routerLink]="l.path">{{ l.label }}</a>
+        </p>
+
+        <aside *ngIf="showPending && s.pending?.length" class="policy-page__pending">
+          <strong>{{ 'policies.pendingTitle' | translate }}</strong>
+          <ul>
+            <li *ngFor="let p of s.pending">{{ p }}</li>
+          </ul>
+        </aside>
+      </section>
+
+      <p class="policy-page__contact">
+        {{ t.contact }} <a class="policy-page__email" [href]="'mailto:' + t.contactEmail">{{ t.contactEmail }}</a>
+        <ng-container *ngIf="t.contactWhatsappUrl">
+          {{ t.whatsappLabel }}
+          <a class="policy-page__email" [href]="t.contactWhatsappUrl" target="_blank" rel="noopener">{{ t.contactWhatsapp }}</a>
+        </ng-container>
+      </p>
+    </article>
+  </div>
+</section>

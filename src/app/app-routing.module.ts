@@ -23,6 +23,7 @@ const routes: Routes = [
       { path: 'custom-request', data: { seoKey: 'CUSTOM_REQUEST' }, loadChildren: () => import('./modules/custom-request/custom-request.module').then(m => m.CustomRequestModule) },
       { path: 'contact', data: { seoKey: 'CONTACT' }, loadChildren: () => import('./modules/contact/contact.module').then(m => m.ContactModule) },
       { path: 'faq', data: { seoKey: 'FAQ' }, loadChildren: () => import('./modules/faq/faq.module').then(m => m.FaqModule) },
+      { path: 'policies', loadChildren: () => import('./modules/policies/policies.module').then(m => m.PoliciesModule) },
       { path: 'auth', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) },
       {
         path: 'me',
