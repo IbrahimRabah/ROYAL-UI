@@ -182,8 +182,8 @@
       "days": "Arrives in {{min}}–{{max}} days",
       "free": "Free shipping",
       "cost": "Shipping EGP {{amount}}",
-      "card": "Delivery in {{min}}⁠–⁠{{max}} days",
-      "cardTo": "To {{place}}: {{min}}⁠–⁠{{max}} days"
+      "card": "Delivery in {{min}}⁠–⁠{{max}} working days",
+      "cardTo": "To {{place}}: {{min}}⁠–⁠{{max}} working days"
     },
     "taxIncluded": "Price includes tax",
     "requestQuote": "Request a quote",
