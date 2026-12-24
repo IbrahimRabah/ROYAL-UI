@@ -523,7 +523,7 @@
       "submit": "Send request",
       "submitting": "Sending...",
       "typeLabel": "What do you need?",
-      "typeIronwork": "Custom ironwork",
+      "typeIronwork": "Architectural work",
       "typeFurniture": "Made-to-order piece",
       "quantity": "How many pieces?",
       "photos": "Add photos (optional)",
@@ -1098,7 +1098,8 @@
       "discounts": "Discounts",
       "announcements": "Announcement bar",
       "heroSlides": "Home page slider",
-      "galleryVideos": "Showroom videos"
+      "galleryVideos": "Showroom photos and videos",
+      "departmentBanners": "Department banners"
     },
     "sidebar": {
       "logoAlt": "ROYAL IRON"
@@ -3010,7 +3011,7 @@
       },
       "GALLERY": {
         "title": "Our showroom | Royal Iron",
-        "description": "Videos from the Royal Iron showroom and ironwork workshop: iron and wood furniture, gates and railings as they really are."
+        "description": "Photos and videos from the Royal Iron showroom and ironwork workshop: iron and wood furniture, gates and railings as they really are."
       },
       "POLICY_RETURNS": {
         "title": "Return & Refund Policy | Royal Iron",
@@ -3374,50 +3375,88 @@
       }
     },
     "gallery": {
-      "title": "Showroom videos",
-      "subtitle": "The videos on the «Showroom» page. Save the title first, then upload the video and a cover picture. A video shows once it is on and has its file.",
-      "new": "New video",
-      "edit": "Edit video",
+      "title": "Showroom photos and videos",
+      "subtitle": "The photos and videos on the «Showroom» page. Title, text and category are optional.",
+      "new": "New photo or video",
+      "edit": "Edit",
       "viewPage": "View page",
-      "titleAr": "Title (Arabic)",
-      "titleEn": "Title (English)",
+      "titleAr": "Title (Arabic, optional)",
+      "titleEn": "Title (English, optional)",
       "descriptionAr": "Short text (Arabic)",
       "descriptionEn": "Short text (English)",
       "active": "On (shown on the page)",
-      "video": "Video",
-      "uploadVideo": "Upload video",
-      "replaceVideo": "Replace video",
-      "videoHint": "MP4, MOV or WebM, up to 200 MB. MP4 at 1280 or 1920 wide works best.",
+      "video": "Photo or video",
+      "uploadVideo": "Upload photo or video",
+      "replaceVideo": "Replace file",
+      "videoHint": "A JPG, PNG or WebP photo, or an MP4, MOV or WebM video up to 200 MB. Wide 16:9 works best.",
       "uploading": "Uploading… {{pct}}%",
       "poster": "Cover picture (optional)",
       "posterHint": "Shown before the video plays. 16:9, e.g. 1280×720.",
-      "saveFirst": "Save the title first, then upload the video.",
-      "empty": "No videos yet.",
+      "empty": "No photos or videos yet.",
       "showing": "Showing",
-      "noVideo": "No video",
+      "noVideo": "No file",
       "tooLarge": "The video is larger than 200 MB.",
       "toast": {
         "saved": "Saved.",
         "video": "Video uploaded.",
-        "deleted": "Video deleted."
+        "photo": "Photo uploaded.",
+        "deleted": "Deleted."
       },
       "deleteConfirm": {
-        "title": "Delete the video?",
-        "message": "The video and its picture are taken off the site.",
+        "title": "Delete it?",
+        "message": "The file is taken off the site for good.",
         "confirm": "Delete"
+      },
+      "untitled": "No title",
+      "category": "Linked category (optional)",
+      "noCategory": "No category",
+      "categoryHint": "Shows an icon that takes the visitor to this category."
+    },
+    "banners": {
+      "title": "Furniture and architectural banners",
+      "subtitle": "The two large banners on the home page. Change the picture or the words at any time; one click brings the built-in picture back.",
+      "viewPage": "View home page",
+      "departments": {
+        "furniture": "Furniture",
+        "architectural": "Architectural work"
+      },
+      "imageDesktop": "Computer picture",
+      "imageDesktopHint": "1680×640 px (21:8) works best. The words sit at the bottom, so keep what matters in the upper half.",
+      "imageMobile": "Phone picture (optional)",
+      "imageMobileHint": "1200×900 px (4:3) works best. Without one, the computer picture you uploaded is used. It also shows in the small tile at the top on phones.",
+      "yours": "Your picture",
+      "builtIn": "Built-in picture",
+      "change": "Change picture",
+      "restore": "Restore built-in",
+      "wordsHint": "The words are optional: an empty field shows the built-in words.",
+      "titleAr": "Title (Arabic)",
+      "titleEn": "Title (English)",
+      "subtitleAr": "Line below (Arabic)",
+      "subtitleEn": "Line below (English)",
+      "buttonAr": "Button (Arabic)",
+      "buttonEn": "Button (English)",
+      "saveWords": "Save words",
+      "toast": {
+        "saved": "Words saved.",
+        "image": "Picture changed.",
+        "restored": "Built-in picture restored."
       }
     }
   },
   "gallery": {
     "title": "Our showroom",
-    "intro": "A video tour of the Royal Iron showroom and workshop: the furniture and ironwork as they really are, before you order.",
-    "failed": "The videos could not be loaded.",
-    "empty": "Videos are coming here soon.",
+    "intro": "A tour of the Royal Iron showroom and workshop in photos and videos: the furniture and ironwork as they really are, before you order.",
+    "failed": "The photos and videos could not be loaded.",
+    "empty": "Photos and videos are coming here soon.",
     "seeWork": "See our architectural work",
     "cta": {
       "heading": "Like what you saw?",
       "button": "Contact us"
-    }
+    },
+    "open": "Open",
+    "photo": "Photo from our showroom",
+    "video": "Video from our showroom",
+    "goTo": "See {{name}}"
   },
   "policies": {
     "heading": "Policies",

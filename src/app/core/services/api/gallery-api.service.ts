@@ -5,14 +5,14 @@ import { Observable } from 'rxjs';
 import { API_ROUTES } from '../../constants/api-routes';
 import { AdminGalleryVideo, GalleryVideoSaveRequest, PublicGalleryVideo } from '../../models';
 
-/** «معرضنا»: the public video list, and the admin calls that manage it. */
+/** «معرضنا»: the public list of photos and videos, and the admin calls that manage it. */
 @Injectable({
   providedIn: 'root',
 })
 export class GalleryApiService {
   private readonly http = inject(HttpClient);
 
-  /** The videos visitors see, in page order. */
+  /** The photos and videos visitors see, in page order. */
   videos(): Observable<PublicGalleryVideo[]> {
     return this.http.get<PublicGalleryVideo[]>(API_ROUTES.gallery.videos());
   }
@@ -51,6 +51,13 @@ export class GalleryApiService {
       reportProgress: true,
       observe: 'events',
     });
+  }
+
+  /** A photo: the entry's video and cover picture, if any, are replaced by it. */
+  uploadImage(id: number, file: File): Observable<AdminGalleryVideo> {
+    const formData = new FormData();
+    formData.append('file', file, file.name);
+    return this.http.post<AdminGalleryVideo>(API_ROUTES.admin.galleryVideos.image(id), formData);
   }
 
   uploadPoster(id: number, file: File): Observable<AdminGalleryVideo> {

@@ -1,14 +1,17 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, OnDestroy, ViewChild, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Params } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 
-import { PublicGalleryVideo } from '../../../../core/models';
+import { GalleryCategory, PublicGalleryVideo } from '../../../../core/models';
 import { GalleryApiService } from '../../../../core/services/api/gallery-api.service';
+import { ScrollLockService } from '../../../../core/services/scroll-lock.service';
 
 /**
- * «معرضنا»: the showroom videos the admin uploads, in the admin's order. Each video loads only its first frame
- * (preload="metadata") until the visitor presses play, so a page of many videos stays light on a phone. The
- * list is fetched again when the language changes, since the titles come in the language asked for.
+ * «معرضنا»: the showroom photos and videos the admin uploads, in the admin's order. A card opens its photo or video
+ * in a viewer; an entry tied to a category carries an icon that leads there, on the card and in the viewer. A video
+ * card loads only its first frame (preload="metadata"), so a page of many videos stays light on a phone. The list is
+ * fetched again when the language changes, since the titles come in the language asked for.
  */
 @Component({
   selector: 'app-gallery-page',
@@ -16,10 +19,16 @@ import { GalleryApiService } from '../../../../core/services/api/gallery-api.ser
   styleUrl: './gallery-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class GalleryPageComponent {
+export class GalleryPageComponent implements OnDestroy {
   private readonly api = inject(GalleryApiService);
   private readonly translate = inject(TranslateService);
 
+  private readonly scrollLock = inject(ScrollLockService);
+
+  @ViewChild('viewer') private viewerRef?: ElementRef<HTMLDialogElement>;
+
+  /** The entry open in the viewer. */
+  readonly opened = signal<PublicGalleryVideo | null>(null);
   readonly videos = signal<PublicGalleryVideo[]>([]);
   readonly loading = signal(true);
   readonly failed = signal(false);
@@ -44,14 +53,49 @@ export class GalleryPageComponent {
     });
   }
 
-  /** One video plays at a time: starting one pauses the others. */
-  onPlay(event: Event): void {
-    const playing = event.target as HTMLVideoElement;
-    (playing.closest('.gallery-page__grid')?.querySelectorAll('video') ?? []).forEach((v) => {
-      if (v !== playing && !v.paused) {
-        v.pause();
-      }
-    });
+  ngOnDestroy(): void {
+    // Leaving with the viewer open removes the <dialog> without a `close` event: release the lock here.
+    if (this.opened()) this.scrollLock.unlock();
+  }
+
+  open(v: PublicGalleryVideo): void {
+    const dialog = this.viewerRef?.nativeElement;
+    if (!dialog || dialog.open) return;
+    this.opened.set(v);
+    dialog.showModal();
+    this.scrollLock.lock();
+  }
+
+  close(): void {
+    this.viewerRef?.nativeElement.close();
+  }
+
+  /** Fires for Escape, the close button and `close()` alike. The video leaves the page with it, so it stops. */
+  onClosed(): void {
+    if (!this.opened()) return;
+    this.opened.set(null);
+    this.scrollLock.unlock();
+  }
+
+  /** A click on the dark area around the photo or video closes the viewer. */
+  onViewerClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+    if (target === this.viewerRef?.nativeElement || target.classList.contains('gallery-page__stage')) {
+      this.close();
+    }
+  }
+
+  /** An entry without a title is named by its category, or simply as a photo or video. */
+  nameOf(v: PublicGalleryVideo): string {
+    return v.title || v.category?.name || this.translate.instant(v.videoUrl ? 'gallery.video' : 'gallery.photo');
+  }
+
+  categoryLink(c: GalleryCategory): string {
+    return c.scope === 'PORTFOLIO' ? '/portfolio' : '/products';
+  }
+
+  categoryParams(c: GalleryCategory): Params {
+    return c.scope === 'PORTFOLIO' ? { category: c.slug } : { categoryId: c.id };
   }
 
   trackById(_: number, v: PublicGalleryVideo): number {

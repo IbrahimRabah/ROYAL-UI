@@ -36,6 +36,7 @@
 
 .hero-admin__row {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   gap: var(--sp-4);
   align-items: flex-start;

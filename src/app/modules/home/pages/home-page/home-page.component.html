@@ -3,21 +3,21 @@
 <app-sale-banners [max]="3"></app-sale-banners>
 
 <app-category-banner
-  [title]="'home.departments.furniture.title' | translate"
-  [subtitle]="'home.departments.furniture.subtitle' | translate"
-  [cta]="'home.departments.furniture.cta' | translate"
-  [bannerUrl]="furnitureBanner"
-  [mobileBannerUrl]="furnitureBannerMobile"
+  [title]="banners.words('FURNITURE')?.title || ('home.departments.furniture.title' | translate)"
+  [subtitle]="banners.words('FURNITURE')?.subtitle || ('home.departments.furniture.subtitle' | translate)"
+  [cta]="banners.words('FURNITURE')?.button || ('home.departments.furniture.cta' | translate)"
+  [bannerUrl]="banners.pictures('FURNITURE').wide"
+  [mobileBannerUrl]="banners.pictures('FURNITURE').phone"
   link="/furniture"
   [tiles]="furnitureTiles()"
 ></app-category-banner>
 
 <app-category-banner
-  [title]="'home.departments.architectural.title' | translate"
-  [subtitle]="'home.departments.architectural.subtitle' | translate"
-  [cta]="'home.departments.architectural.cta' | translate"
-  [bannerUrl]="architecturalBanner"
-  [mobileBannerUrl]="architecturalBannerMobile"
+  [title]="banners.words('ARCHITECTURAL')?.title || ('home.departments.architectural.title' | translate)"
+  [subtitle]="banners.words('ARCHITECTURAL')?.subtitle || ('home.departments.architectural.subtitle' | translate)"
+  [cta]="banners.words('ARCHITECTURAL')?.button || ('home.departments.architectural.cta' | translate)"
+  [bannerUrl]="banners.pictures('ARCHITECTURAL').wide"
+  [mobileBannerUrl]="banners.pictures('ARCHITECTURAL').phone"
   link="/portfolio"
   [tiles]="architecturalTiles()"
 ></app-category-banner>

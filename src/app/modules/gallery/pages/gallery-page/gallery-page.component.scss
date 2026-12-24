@@ -27,6 +27,8 @@
 }
 
 .gallery-page__grid {
+  // A photo without words keeps its own height instead of an empty box under it.
+  align-items: start;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: var(--sp-5);
@@ -47,7 +49,168 @@
   inline-size: 100%;
   aspect-ratio: 16 / 9;
   background: #000;
+  object-fit: cover;
+}
+
+.gallery-page__media {
+  position: relative;
+}
+
+.gallery-page__open {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: -3px;
+  }
+}
+
+.gallery-page__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+
+  i {
+    display: grid;
+    place-items: center;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    border-radius: 50%;
+    background: rgba(20, 28, 51, 0.72);
+    color: #fff;
+    font-size: 1.25rem;
+  }
+}
+
+// The way to the linked category: always an icon; its name slides out on hover or keyboard focus.
+.gallery-page__category {
+  position: absolute;
+  inset-block-start: var(--sp-3);
+  inset-inline-end: var(--sp-3);
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: calc(100% - 2 * var(--sp-3));
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding-inline: 0.875rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 10px rgba(20, 28, 51, 0.3);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.gallery-page__category-name {
+  max-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: max-inline-size 250ms ease, margin 250ms ease;
+}
+
+.gallery-page__card:hover .gallery-page__category-name,
+.gallery-page__category:focus-visible .gallery-page__category-name {
+  max-inline-size: 14rem;
+  margin-inline-start: var(--sp-2);
+}
+
+// A touch screen has no hover: the name is always there.
+@media (hover: none) {
+  .gallery-page__category-name {
+    max-inline-size: 14rem;
+    margin-inline-start: var(--sp-2);
+  }
+}
+
+.gallery-page__viewer {
+  inline-size: 100vw;
+  block-size: 100dvh;
+  max-inline-size: 100vw;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: #fff;
+
+  &::backdrop {
+    background: rgba(20, 28, 51, 0.94);
+  }
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.gallery-page__stage {
+  flex: 1 1 0;
+  min-block-size: 0;
+  display: grid;
+  place-items: center;
+  padding: calc(4rem + env(safe-area-inset-top)) var(--sp-4) var(--sp-4);
+}
+
+.gallery-page__full {
+  display: block;
+  min-block-size: 0;
+  max-inline-size: 100%;
+  max-block-size: 100%;
   object-fit: contain;
+}
+
+.gallery-page__close {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(var(--sp-3) + env(safe-area-inset-top));
+  inset-inline-end: var(--sp-4);
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.gallery-page__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3) var(--sp-5);
+  padding: var(--sp-3) var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-bottom));
+}
+
+.gallery-page__bar-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.gallery-page__bar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-block-size: 2.75rem;
+  padding-inline: var(--sp-5);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .gallery-page__skeleton {
@@ -140,5 +303,9 @@
 @media (prefers-reduced-motion: reduce) {
   .gallery-page__skeleton {
     animation: none;
+  }
+
+  .gallery-page__category-name {
+    transition: none;
   }
 }

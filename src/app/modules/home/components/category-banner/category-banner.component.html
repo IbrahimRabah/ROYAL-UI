@@ -1,7 +1,7 @@
 <section class="category-banner section">
   <div class="container-vl">
     <a class="category-banner__hero" [routerLink]="link">
-      <picture class="art-picture">
+      <picture class="art-picture" *ngIf="bannerUrl">
         <ng-container *ngIf="mobileBannerUrl">
           <source *ngIf="variant(mobileBannerUrl, 'avif') as src" media="(max-width: 767.98px)" type="image/avif" [attr.srcset]="src" />
           <source *ngIf="variant(mobileBannerUrl, 'webp') as src" media="(max-width: 767.98px)" type="image/webp" [attr.srcset]="src" />

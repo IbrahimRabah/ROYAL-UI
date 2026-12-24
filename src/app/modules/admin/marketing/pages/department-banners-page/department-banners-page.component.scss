@@ -1,0 +1,41 @@
+@use '../../../seo/seo-admin' as s;
+
+@include s.base;
+
+// The pictures are shown at the shapes the home page crops them to: 21:8 on wide screens, 4:3 on phones.
+.banner-admin__img {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 36rem;
+  aspect-ratio: 21 / 8;
+  object-fit: cover;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--r-md);
+  background: var(--admin-surface-alt);
+}
+
+.banner-admin__img--phone {
+  max-inline-size: 16rem;
+  aspect-ratio: 4 / 3;
+}
+
+/* The native input stays in the label (keyboard and screen readers) but is invisible. */
+.banner-admin__file {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.banner-admin__file--busy {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.banner-admin__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: pointer;
+}

@@ -40,6 +40,10 @@
   cursor: pointer;
 }
 
+.gallery-admin__category {
+  max-inline-size: 28rem;
+}
+
 .gallery-admin__progress {
   position: relative;
   block-size: 1.5rem;
@@ -70,6 +74,7 @@
 
 .gallery-admin__row {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   gap: var(--sp-4);
   align-items: flex-start;

@@ -5,9 +5,12 @@ import { Observable } from 'rxjs';
 import { API_ROUTES } from '../../constants/api-routes';
 import {
   AdminAnnouncement,
+  AdminDepartmentBanner,
   AdminHeroSlide,
   AdminPromotion,
   AnnouncementSaveRequest,
+  Department,
+  DepartmentBannerSaveRequest,
   HeroSlideSaveRequest,
   PageResponse,
   PromotionImpact,
@@ -70,6 +73,30 @@ export class AdminMarketingApiService {
 
   removeBanner(id: number, kind: BannerKind): Observable<AdminPromotion> {
     return this.http.delete<AdminPromotion>(API_ROUTES.admin.promotions.banner(id), { params: buildHttpParams({ kind }) });
+  }
+
+  // -------------------------------------------------------- department banners
+
+  departmentBanners(): Observable<AdminDepartmentBanner[]> {
+    return this.http.get<AdminDepartmentBanner[]>(API_ROUTES.admin.departmentBanners.list());
+  }
+
+  updateDepartmentBanner(department: Department, body: DepartmentBannerSaveRequest): Observable<AdminDepartmentBanner> {
+    return this.http.put<AdminDepartmentBanner>(API_ROUTES.admin.departmentBanners.one(department), body);
+  }
+
+  uploadDepartmentBannerImage(department: Department, kind: BannerKind, file: File): Observable<AdminDepartmentBanner> {
+    const form = new FormData();
+    form.append('file', file, file.name);
+    return this.http.post<AdminDepartmentBanner>(API_ROUTES.admin.departmentBanners.image(department), form, {
+      params: buildHttpParams({ kind }),
+    });
+  }
+
+  removeDepartmentBannerImage(department: Department, kind: BannerKind): Observable<AdminDepartmentBanner> {
+    return this.http.delete<AdminDepartmentBanner>(API_ROUTES.admin.departmentBanners.image(department), {
+      params: buildHttpParams({ kind }),
+    });
   }
 
   // ------------------------------------------------------------- announcements

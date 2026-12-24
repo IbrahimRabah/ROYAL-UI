@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 
 import { CategoryNode, PortfolioCategory, ProductSummaryResponse } from '../../../../core/models';
-import { APP_CONFIG } from '../../../../core/constants/app-config';
 import { CatalogApiService } from '../../../../core/services/api/catalog-api.service';
 import { PortfolioApiService } from '../../../../core/services/api/portfolio-api.service';
 import { DepartmentTile } from '../../components/category-banner/category-banner.component';
+import { DepartmentBannerStoreService } from '../../../../core/state/department-banner-store.service';
 import { LanguageStoreService } from '../../../../core/state/language-store.service';
 
 @Component({
@@ -19,10 +19,7 @@ export class HomePageComponent {
   private readonly languageStore = inject(LanguageStoreService);
 
   readonly categories = signal<CategoryNode[]>([]);
-  readonly furnitureBanner = APP_CONFIG.departments.furniture.banner;
-  readonly architecturalBanner = APP_CONFIG.departments.architectural.banner;
-  readonly furnitureBannerMobile = APP_CONFIG.departments.furniture.bannerMobile;
-  readonly architecturalBannerMobile = APP_CONFIG.departments.architectural.bannerMobile;
+  readonly banners = inject(DepartmentBannerStoreService);
   readonly workCategories = signal<PortfolioCategory[]>([]);
 
   /** The circles under the furniture banner are the sub-categories; a category without any shows itself. */

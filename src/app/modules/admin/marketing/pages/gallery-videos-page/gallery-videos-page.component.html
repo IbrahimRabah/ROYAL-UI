@@ -35,26 +35,50 @@
       </label>
     </div>
 
+    <label class="sa__field gallery-admin__category">
+      <span class="sa__label">{{ 'marketing.gallery.category' | translate }}</span>
+      <p-select
+        [ngModel]="f.categoryId"
+        (ngModelChange)="patch('categoryId', $event)"
+        [options]="categories()"
+        [group]="true"
+        optionGroupLabel="label"
+        optionGroupChildren="items"
+        optionLabel="name"
+        optionValue="id"
+        [filter]="true"
+        filterBy="name"
+        [showClear]="true"
+        [placeholder]="'marketing.gallery.noCategory' | translate"
+        appendTo="self"
+        styleClass="sa__pselect"
+      >
+        <ng-template let-group pTemplate="group">{{ group.label | translate }}</ng-template>
+      </p-select>
+      <span class="sa__muted">{{ 'marketing.gallery.categoryHint' | translate }}</span>
+    </label>
+
     <div class="sa__actions">
       <label class="sa__check"><input type="checkbox" [checked]="f.active" (change)="patch('active', $any($event.target).checked)" /> {{ 'marketing.gallery.active' | translate }}</label>
     </div>
 
     <div class="sa__actions">
-      <button type="button" class="sa__btn sa__btn--primary" [disabled]="!canSave()" (click)="save()">
+      <button *ngIf="f.id" type="button" class="sa__btn sa__btn--primary" [disabled]="!canSave()" (click)="save()">
         <i class="pi pi-check" aria-hidden="true"></i> {{ (busy() && progress() === null ? 'seo.saving' : 'seo.save') | translate }}
       </button>
       <button type="button" class="sa__btn" (click)="cancel()">{{ 'common.cancel' | translate }}</button>
     </div>
 
-    <!-- The files, once the video entry exists -->
-    <div *ngIf="f.id; else saveFirst" class="sa__grid">
+    <!-- The file: choosing it creates a new entry -->
+    <div class="sa__grid">
       <div class="sa__field">
         <span class="sa__label">{{ 'marketing.gallery.video' | translate }}</span>
+        <img *ngIf="f.imageUrl" class="gallery-admin__poster" [src]="f.imageUrl" alt="" />
         <video *ngIf="f.videoUrl" class="gallery-admin__video" [src]="f.videoUrl" [attr.poster]="f.posterUrl" controls preload="metadata"></video>
         <div class="sa__actions">
-          <label class="sa__btn gallery-admin__file" [class.gallery-admin__file--busy]="busy()">
-            <i class="pi pi-upload" aria-hidden="true"></i> {{ (f.videoUrl ? 'marketing.gallery.replaceVideo' : 'marketing.gallery.uploadVideo') | translate }}
-            <input type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" class="gallery-admin__input" [disabled]="busy()" (change)="chooseVideo($event)" />
+          <label class="sa__btn gallery-admin__file" [class.sa__btn--primary]="!f.id" [class.gallery-admin__file--busy]="busy()">
+            <i class="pi pi-upload" aria-hidden="true"></i> {{ (f.videoUrl || f.imageUrl ? 'marketing.gallery.replaceVideo' : 'marketing.gallery.uploadVideo') | translate }}
+            <input type="file" accept="image/*,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" class="gallery-admin__input" [disabled]="busy()" (change)="chooseMedia($event)" />
           </label>
         </div>
         <div *ngIf="progress() !== null" class="gallery-admin__progress" role="progressbar" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
@@ -63,7 +87,7 @@
         </div>
         <span class="sa__muted">{{ 'marketing.gallery.videoHint' | translate }}</span>
       </div>
-      <div class="sa__field">
+      <div class="sa__field" *ngIf="f.videoUrl">
         <span class="sa__label">{{ 'marketing.gallery.poster' | translate }}</span>
         <img *ngIf="f.posterUrl" class="gallery-admin__poster" [src]="f.posterUrl" alt="" />
         <div class="sa__actions">
@@ -78,7 +102,6 @@
         <span class="sa__muted">{{ 'marketing.gallery.posterHint' | translate }}</span>
       </div>
     </div>
-    <ng-template #saveFirst><p class="sa__muted">{{ 'marketing.gallery.saveFirst' | translate }}</p></ng-template>
   </section>
 
   <!-- The list -->
@@ -92,7 +115,7 @@
   <ul class="sa__list" *ngIf="!loading()">
     <li *ngFor="let v of items(); let i = index; let last = last" class="sa__card gallery-admin__row" [class.sa__card--selected]="form()?.id === v.id">
       <div class="gallery-admin__thumb">
-        <img *ngIf="v.posterUrl; else noPoster" [src]="v.posterUrl" alt="" />
+        <img *ngIf="v.imageUrl || v.posterUrl as src; else noPoster" [src]="src" alt="" />
         <ng-template #noPoster>
           <i class="pi" [class.pi-video]="v.videoUrl" [class.pi-exclamation-circle]="!v.videoUrl" aria-hidden="true"></i>
         </ng-template>
@@ -104,7 +127,8 @@
           </span>
           <span class="sa__chip">#{{ i + 1 }}</span>
         </div>
-        <div class="sa__name" dir="auto">{{ v.titleAr }}</div>
+        <div class="sa__name" dir="auto">{{ v.titleAr || ('marketing.gallery.untitled' | translate) }}</div>
+        <div class="sa__muted" *ngIf="v.categoryName"><i class="pi pi-th-large" aria-hidden="true"></i> {{ v.categoryName }}</div>
         <div class="sa__muted" *ngIf="v.descriptionAr" dir="auto">{{ v.descriptionAr }}</div>
         <div class="sa__actions">
           <button type="button" class="sa__btn" (click)="edit(v)"><i class="pi pi-pencil" aria-hidden="true"></i> {{ 'seo.faq.editBtn' | translate }}</button>

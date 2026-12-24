@@ -1,0 +1,76 @@
+<div class="sa">
+  <header class="sa__row-head">
+    <div>
+      <h1 class="sa__title">{{ 'marketing.banners.title' | translate }}</h1>
+      <p class="sa__sub">{{ 'marketing.banners.subtitle' | translate }}</p>
+    </div>
+    <a class="sa__btn" routerLink="/" target="_blank"><i class="pi pi-external-link" aria-hidden="true"></i> {{ 'marketing.banners.viewPage' | translate }}</a>
+  </header>
+
+  <p *ngIf="failed()" class="sa__error" role="alert">
+    {{ 'seo.failed' | translate }}
+    <button type="button" class="sa__link" (click)="load()">{{ 'common.retry' | translate }}</button>
+  </p>
+  <div *ngIf="loading()" class="sa__empty" role="status">{{ 'seo.loading' | translate }}</div>
+
+  <section *ngFor="let b of items(); trackBy: trackByDepartment" class="sa__card" [attr.aria-labelledby]="'banner-' + b.department">
+    <h2 class="sa__heading" [id]="'banner-' + b.department">{{ 'marketing.banners.departments.' + name(b.department) | translate }}</h2>
+
+    <div class="sa__grid">
+      <div class="sa__field">
+        <span class="sa__label">
+          <span>{{ 'marketing.banners.imageDesktop' | translate }}</span>
+          <span class="sa__chip" [class.sa__chip--ok]="b.imageUrl">{{ (b.imageUrl ? 'marketing.banners.yours' : 'marketing.banners.builtIn') | translate }}</span>
+        </span>
+        <img class="banner-admin__img" [src]="b.imageUrl || builtIn(b.department).banner" alt="" />
+        <div class="sa__actions">
+          <label class="sa__btn banner-admin__file" [class.banner-admin__file--busy]="busy()">
+            <i class="pi pi-upload" aria-hidden="true"></i> {{ 'marketing.banners.change' | translate }}
+            <input type="file" accept="image/*" class="banner-admin__input" [disabled]="busy()" (change)="chooseImage($event, b, 'DESKTOP')" />
+          </label>
+          <button *ngIf="b.imageUrl" type="button" class="sa__btn" [disabled]="busy()" (click)="removeImage(b, 'DESKTOP')">
+            <i class="pi pi-undo" aria-hidden="true"></i> {{ 'marketing.banners.restore' | translate }}
+          </button>
+        </div>
+        <span class="sa__muted">{{ 'marketing.banners.imageDesktopHint' | translate }}</span>
+      </div>
+      <div class="sa__field">
+        <span class="sa__label">
+          <span>{{ 'marketing.banners.imageMobile' | translate }}</span>
+          <span class="sa__chip" [class.sa__chip--ok]="b.imageMobileUrl">{{ (b.imageMobileUrl ? 'marketing.banners.yours' : 'marketing.banners.builtIn') | translate }}</span>
+        </span>
+        <img class="banner-admin__img banner-admin__img--phone" [src]="b.imageMobileUrl || (b.imageUrl || builtIn(b.department).bannerMobile)" alt="" />
+        <div class="sa__actions">
+          <label class="sa__btn banner-admin__file" [class.banner-admin__file--busy]="busy()">
+            <i class="pi pi-upload" aria-hidden="true"></i> {{ 'marketing.banners.change' | translate }}
+            <input type="file" accept="image/*" class="banner-admin__input" [disabled]="busy()" (change)="chooseImage($event, b, 'MOBILE')" />
+          </label>
+          <button *ngIf="b.imageMobileUrl" type="button" class="sa__btn" [disabled]="busy()" (click)="removeImage(b, 'MOBILE')">
+            <i class="pi pi-undo" aria-hidden="true"></i> {{ 'marketing.banners.restore' | translate }}
+          </button>
+        </div>
+        <span class="sa__muted">{{ 'marketing.banners.imageMobileHint' | translate }}</span>
+      </div>
+    </div>
+
+    <p class="sa__muted">{{ 'marketing.banners.wordsHint' | translate }}</p>
+    <ng-container *ngIf="words()[b.department] as w">
+      <div class="sa__grid" *ngFor="let f of fields">
+        <label class="sa__field">
+          <span class="sa__label"><span>{{ 'marketing.banners.' + f.ar | translate }}</span><span>{{ w[f.ar].length }}/{{ f.max }}</span></span>
+          <input type="text" class="sa__input" dir="rtl" [maxLength]="f.max" [value]="w[f.ar]" (input)="patch(b.department, f.ar, $any($event.target).value)" />
+        </label>
+        <label class="sa__field">
+          <span class="sa__label"><span>{{ 'marketing.banners.' + f.en | translate }}</span><span>{{ w[f.en].length }}/{{ f.max }}</span></span>
+          <input type="text" class="sa__input" dir="ltr" [maxLength]="f.max" [value]="w[f.en]" (input)="patch(b.department, f.en, $any($event.target).value)" />
+        </label>
+      </div>
+    </ng-container>
+
+    <div class="sa__actions">
+      <button type="button" class="sa__btn sa__btn--primary" [disabled]="busy() || !dirty(b)" (click)="save(b)">
+        <i class="pi pi-check" aria-hidden="true"></i> {{ (busy() ? 'seo.saving' : 'marketing.banners.saveWords') | translate }}
+      </button>
+    </div>
+  </section>
+</div>

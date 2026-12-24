@@ -1,5 +1,5 @@
 export const APP_CONFIG = {
-  /** The storefront's two departments. Banners live in assets until the admin gets a banner screen. Each JPG has
+  /** The storefront's two departments. The built-in banners, shown until staff upload their own (Admin > Marketing > Department banners). Each JPG has
    *  .avif and .webp siblings, which the banner offers first. */
   departments: {
     furniture: { banner: 'assets/images/photos/dept-furniture.jpg', bannerMobile: 'assets/images/photos/dept-furniture-mobile.jpg' },

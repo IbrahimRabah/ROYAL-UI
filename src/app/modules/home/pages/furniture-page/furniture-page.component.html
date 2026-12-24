@@ -1,10 +1,10 @@
 <app-category-banner
   heading="h1"
-  [title]="'home.departments.furniture.title' | translate"
-  [subtitle]="'home.departments.furniture.subtitle' | translate"
-  [cta]="'home.departments.furniture.cta' | translate"
-  [bannerUrl]="bannerUrl"
-  [mobileBannerUrl]="mobileBannerUrl"
+  [title]="banners.words('FURNITURE')?.title || ('home.departments.furniture.title' | translate)"
+  [subtitle]="banners.words('FURNITURE')?.subtitle || ('home.departments.furniture.subtitle' | translate)"
+  [cta]="banners.words('FURNITURE')?.button || ('home.departments.furniture.cta' | translate)"
+  [bannerUrl]="banners.pictures('FURNITURE').wide"
+  [mobileBannerUrl]="banners.pictures('FURNITURE').phone"
   link="/products"
   [tiles]="tiles()"
 ></app-category-banner>

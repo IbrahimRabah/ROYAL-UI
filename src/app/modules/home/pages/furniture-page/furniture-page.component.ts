@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 
-import { APP_CONFIG } from '../../../../core/constants/app-config';
 import { SortOption } from '../../../../core/enums/sort-option';
 import { CategoryNode, ProductSummaryResponse } from '../../../../core/models';
 import { CatalogApiService } from '../../../../core/services/api/catalog-api.service';
+import { DepartmentBannerStoreService } from '../../../../core/state/department-banner-store.service';
 import { LanguageStoreService } from '../../../../core/state/language-store.service';
 import { DepartmentTile } from '../../components/category-banner/category-banner.component';
 
@@ -17,8 +17,7 @@ export class FurniturePageComponent {
   private readonly catalogApi = inject(CatalogApiService);
   private readonly languageStore = inject(LanguageStoreService);
 
-  readonly bannerUrl = APP_CONFIG.departments.furniture.banner;
-  readonly mobileBannerUrl = APP_CONFIG.departments.furniture.bannerMobile;
+  readonly banners = inject(DepartmentBannerStoreService);
   readonly categories = signal<CategoryNode[]>([]);
   readonly products = signal<ProductSummaryResponse[]>([]);
   readonly productsLoading = signal(true);

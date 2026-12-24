@@ -17,6 +17,7 @@ import { CategoryNode, PortfolioCategory } from '../../../core/models';
 import { CatalogApiService } from '../../../core/services/api/catalog-api.service';
 import { PortfolioApiService } from '../../../core/services/api/portfolio-api.service';
 import { Language } from '../../../core/enums/language';
+import { DepartmentBannerStoreService } from '../../../core/state/department-banner-store.service';
 import { LanguageStoreService } from '../../../core/state/language-store.service';
 
 /** The header never hides this close to the top of the page. */
@@ -46,6 +47,8 @@ export class SiteHeaderComponent implements AfterViewInit, OnDestroy {
     this.languageStore.setLanguage(this.isArabic() ? Language.EN : Language.AR);
   }
 
+  /** The phone tiles follow the department banners staff upload. */
+  readonly banners = inject(DepartmentBannerStoreService);
   readonly categories = signal<CategoryNode[]>([]);
   /** Architectural Work menu entries; empty (also on failure) collapses the menu to one plain link. */
   readonly workCategories = signal<PortfolioCategory[]>([]);

@@ -228,6 +228,13 @@ export const API_ROUTES = {
       reorder: () => `${BASE}/admin/gallery/videos/reorder`,
       video: (id: number) => `${BASE}/admin/gallery/videos/${id}/video`,
       poster: (id: number) => `${BASE}/admin/gallery/videos/${id}/poster`,
+      image: (id: number) => `${BASE}/admin/gallery/videos/${id}/image`,
+    },
+
+    departmentBanners: {
+      list: () => `${BASE}/admin/department-banners`,
+      one: (department: string) => `${BASE}/admin/department-banners/${department}`,
+      image: (department: string) => `${BASE}/admin/department-banners/${department}/image`,
     },
 
     heroSlides: {
@@ -282,6 +289,7 @@ export const API_ROUTES = {
     announcements: () => `${BASE}/announcements/active`,
     promotions: () => `${BASE}/promotions/active`,
     heroSlides: () => `${BASE}/hero-slides/active`,
+    departmentBanners: () => `${BASE}/department-banners`,
   },
 
   gallery: {
