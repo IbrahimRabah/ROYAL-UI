@@ -88,6 +88,7 @@ export const API_ROUTES = {
       publish: (productId: number) => `${BASE}/admin/products/${productId}/publish`,
       unpublish: (productId: number) => `${BASE}/admin/products/${productId}/unpublish`,
       archive: (productId: number) => `${BASE}/admin/products/${productId}/archive`,
+      restore: (productId: number) => `${BASE}/admin/products/${productId}/restore`,
       duplicate: (productId: number) => `${BASE}/admin/products/${productId}/duplicate`,
       bulkStatus: () => `${BASE}/admin/products/bulk-status`,
       images: (productId: number) => `${BASE}/admin/products/${productId}/images`,

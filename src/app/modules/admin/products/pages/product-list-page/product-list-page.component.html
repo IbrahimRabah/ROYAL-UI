@@ -307,6 +307,10 @@
                     {{ 'admin.products.list.archive' | translate }}
                   </button>
 
+                  <button *ngIf="row.status === 'ARCHIVED'" type="button" class="product-list-page__menu-item" (click)="restoreRow(row); rowPopover.hide()">
+                    {{ 'admin.products.list.restore' | translate }}
+                  </button>
+
                   <button type="button" class="product-list-page__menu-item" (click)="duplicateRow(row); rowPopover.hide()">
                     {{ 'admin.products.list.duplicate' | translate }}
                   </button>
@@ -420,6 +424,10 @@
               (click)="archiveRow(row); cardPopover.hide()"
             >
               {{ 'admin.products.list.archive' | translate }}
+            </button>
+
+            <button *ngIf="row.status === 'ARCHIVED'" type="button" class="product-list-page__menu-item" (click)="restoreRow(row); cardPopover.hide()">
+              {{ 'admin.products.list.restore' | translate }}
             </button>
 
             <button type="button" class="product-list-page__menu-item" (click)="duplicateRow(row); cardPopover.hide()">

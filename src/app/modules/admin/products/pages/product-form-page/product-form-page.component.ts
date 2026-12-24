@@ -259,6 +259,22 @@ export class ProductFormPageComponent implements CanComponentDeactivate {
     });
   }
 
+  restore(): void {
+    const id = this.productId();
+    if (!id || this.actionBusy()) {
+      return;
+    }
+    this.actionBusy.set(true);
+    this.productApi.restore(id).subscribe({
+      next: (p) => {
+        this.actionBusy.set(false);
+        this.product.set(p);
+        this.toast.success(this.translate.instant('toast.products.restored'));
+      },
+      error: () => this.actionBusy.set(false),
+    });
+  }
+
   confirmArchive(): void {
     const id = this.productId();
     if (!id || this.actionBusy()) {

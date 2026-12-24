@@ -24,6 +24,7 @@ const routes: Routes = [
       { path: 'contact', data: { seoKey: 'CONTACT' }, loadChildren: () => import('./modules/contact/contact.module').then(m => m.ContactModule) },
       { path: 'faq', data: { seoKey: 'FAQ' }, loadChildren: () => import('./modules/faq/faq.module').then(m => m.FaqModule) },
       { path: 'gallery', data: { seoKey: 'GALLERY' }, loadChildren: () => import('./modules/gallery/gallery.module').then(m => m.GalleryModule) },
+      { path: 'policies', loadChildren: () => import('./modules/policies/policies.module').then(m => m.PoliciesModule) },
       { path: 'auth', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) },
       {
         path: 'me',

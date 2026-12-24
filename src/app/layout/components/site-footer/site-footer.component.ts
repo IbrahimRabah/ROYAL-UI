@@ -50,6 +50,14 @@ export class SiteFooterComponent {
     { labelKey: 'common.contact', path: '/contact' }
   ];
 
+  /** The store policies a payment provider looks for: always linked from every page. */
+  readonly policyLinks: FooterNavLink[] = [
+    { labelKey: 'policies.nav.returns', path: '/policies/returns' },
+    { labelKey: 'policies.nav.shipping', path: '/policies/shipping' },
+    { labelKey: 'policies.nav.terms', path: '/policies/terms' },
+    { labelKey: 'policies.nav.privacy', path: '/policies/privacy' }
+  ];
+
   readonly socialLinks: FooterSocialLink[] = [
     { id: 'facebook', icon: 'pi-facebook', url: 'https://www.facebook.com/royaliron1991', labelKey: 'footer.social.facebook' },
     { id: 'instagram', icon: 'pi-instagram', url: 'https://www.instagram.com/royaliron2022/', labelKey: 'footer.social.instagram' },

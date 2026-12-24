@@ -438,6 +438,17 @@ export class ProductListPageComponent {
       });
   }
 
+  /** Back to draft, not live: price and stock get a look before it is published again. */
+  restoreRow(row: ProductAdminResponse): void {
+    this.productApi.restore(row.id).subscribe({
+      next: () => {
+        this.toast.success(this.translate.instant('toast.products.restored'));
+        this.fetchAll();
+      },
+      error: () => {},
+    });
+  }
+
   duplicateRow(row: ProductAdminResponse): void {
     this.productApi.duplicate(row.id).subscribe({
       next: () => {

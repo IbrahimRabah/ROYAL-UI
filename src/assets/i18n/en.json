@@ -179,7 +179,7 @@
       "search": "Search governorate",
       "noMatch": "No results",
       "choose": "Choose governorate",
-      "days": "Arrives in {{min}}–{{max}} days",
+      "days": "Arrives in {{min}}–{{max}} working days",
       "free": "Free shipping",
       "cost": "Shipping EGP {{amount}}",
       "card": "Delivery in {{min}}⁠–⁠{{max}} working days",
@@ -258,7 +258,7 @@
       "subtotal": "Subtotal",
       "shipping": "Shipping",
       "selectGovernorate": "Select a governorate",
-      "arrivesIn": "Arrives in {{min}}–{{max}} days",
+      "arrivesIn": "Arrives in {{min}}–{{max}} working days",
       "codFee": "COD Fee",
       "total": "Total",
       "placeOrder": "Place Order",
@@ -971,7 +971,8 @@
       "imagesUploaded": "{{count}} images uploaded",
       "imageMainSet": "Main image updated",
       "imageDeleted": "Image deleted",
-      "imageSaved": "Image updated"
+      "imageSaved": "Image updated",
+      "restored": "Product restored as a draft. Review it, then publish."
     },
     "inventory": {
       "received": "Received {{sku}} — {{available}} now available",
@@ -1452,7 +1453,7 @@
         },
         "archiveConfirm": {
           "title": "Archive product",
-          "message": "\"{{name}}\" will be hidden from the store. This can't be undone from here.",
+          "message": "\"{{name}}\" will be hidden from the store. You can restore it later from the Archived tab.",
           "confirm": "Archive"
         },
         "allFulfillment": "All types",
@@ -1504,7 +1505,8 @@
         "images": {
           "NONE": "Without images",
           "HAS": "With images"
-        }
+        },
+        "restore": "Restore"
       },
       "form": {
         "errorMessage": "We couldn't load this product.",
@@ -1686,7 +1688,8 @@
             "helper": "Leave 0 for free assembly.",
             "feeInvalid": "Enter 0 or more"
           }
-        }
+        },
+        "restore": "Restore"
       },
       "import": {
         "title": "Import products from Excel",
@@ -3008,6 +3011,22 @@
       "GALLERY": {
         "title": "Our showroom | Royal Iron",
         "description": "Videos from the Royal Iron showroom and ironwork workshop: iron and wood furniture, gates and railings as they really are."
+      },
+      "POLICY_RETURNS": {
+        "title": "Return & Refund Policy | Royal Iron",
+        "description": "Return and refund rules at Royal Iron: 24 hours for a change of mind, 30 days for manufacturing defects and a 2-year warranty."
+      },
+      "POLICY_SHIPPING": {
+        "title": "Shipping & Delivery Policy | Royal Iron",
+        "description": "Delivery areas, times and costs by governorate and piece size, and inspection on delivery."
+      },
+      "POLICY_TERMS": {
+        "title": "Terms & Conditions | Royal Iron",
+        "description": "Terms for using and ordering from the Royal Iron website: prices, payment, warranty and liability."
+      },
+      "POLICY_PRIVACY": {
+        "title": "Privacy Policy | Royal Iron",
+        "description": "What data the Royal Iron website collects and how we use and protect it."
       }
     },
     "filters": {
@@ -3398,6 +3417,415 @@
     "cta": {
       "heading": "Like what you saw?",
       "button": "Contact us"
+    }
+  },
+  "policies": {
+    "heading": "Policies",
+    "nav": {
+      "returns": "Returns & Refunds",
+      "shipping": "Shipping & Delivery",
+      "terms": "Terms & Conditions",
+      "privacy": "Privacy Policy"
+    },
+    "pendingTitle": "Points the client still has to confirm",
+    "pendingNote": "These notes show on the development machine only, never on the live site.",
+    "updated": "Last updated: December 2026",
+    "returns": {
+      "title": "Return & Refund Policy",
+      "intro": "Clear rules, timelines and conditions for returns, refunds and warranties at Royal Iron. They apply to ready-made home furniture, not to custom orders or architectural work.",
+      "highlights": [
+        "Shipping damage: within 24h",
+        "Missing or wrong item: within 48h",
+        "Change of mind: within 24h",
+        "Manufacturing defect: 30 days",
+        "2-year warranty on furniture"
+      ],
+      "sections": [
+        {
+          "heading": "1) How to request a return",
+          "items": [
+            "Within 24 hours: report shipping damage (3 photos or 1 video).",
+            "Within 48 hours: report missing parts, a wrong item or a visible defect (3 photos or 1 video).",
+            "Within 24 hours: request a change-of-mind return (original condition).",
+            "Within 30 days: request a return for a manufacturing defect."
+          ],
+          "paragraphs": [
+            "Include the order number, the reason for the return and the packaging condition, and send the photos or video to the complaints WhatsApp or the email at the bottom of this page."
+          ]
+        },
+        {
+          "heading": "2) Rejecting an item on delivery",
+          "paragraphs": [
+            "Inspect the item during delivery. You may reject it immediately for visible damage or a discrepancy; a full refund applies when the rejection is accepted.",
+            "You may also refuse a ready-made item that is in good condition; a fee of 5% of the order total then applies. This does not apply to custom orders, which are made to your request."
+          ],
+          "table": {
+            "head": [
+              "Reason",
+              "Accepted",
+              "Refund"
+            ],
+            "rows": [
+              [
+                "Wrong colour",
+                "✔",
+                "Full"
+              ],
+              [
+                "Wrong size",
+                "✔",
+                "Full"
+              ],
+              [
+                "Wrong material",
+                "✔",
+                "Full"
+              ],
+              [
+                "Wrong dimensions",
+                "✔",
+                "Full"
+              ],
+              [
+                "Defective item",
+                "✔",
+                "Full"
+              ],
+              [
+                "Damaged packaging",
+                "✔",
+                "Full"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "3) Change of mind (24 hours)",
+          "paragraphs": [
+            "Ready-made products can be returned if you request it within 24 hours of receipt, in their original condition and unused, with all accessories and gifts, and with the packaging in the same condition as on delivery.",
+            "Our courier collects the item from you within 3 working days.",
+            "10% of the returned order total is deducted for shipping and the rest is refunded.",
+            "Custom orders and made-to-order products cannot be returned for a change of mind."
+          ]
+        },
+        {
+          "heading": "4) Manufacturing defects (30 days)",
+          "paragraphs": [
+            "Report within 30 days of receipt and attach 3 photos or 1 video.",
+            "Within 30 days you may choose a return or warranty service; after 30 days, warranty service applies."
+          ]
+        },
+        {
+          "heading": "5) Warranty",
+          "paragraphs": [
+            "All furniture products carry a 2-year warranty against manufacturing defects.",
+            "The warranty does not cover damage caused by misuse or assembly by an unauthorised party."
+          ]
+        },
+        {
+          "heading": "6) Non-returnable items",
+          "items": [
+            "Custom orders and made-to-order products.",
+            "Architectural work: no return policy applies; it follows the signed contract.",
+            "Products without their original packaging or seal.",
+            "Products misused or assembled by an unauthorised party."
+          ],
+          "paragraphs": [
+            "Custom orders cannot be exchanged. A colour change or maintenance is available at an extra cost.",
+            "If your custom order arrives damaged in shipping or for any reason on our side, we bear the full cost and agree a new delivery date with you."
+          ]
+        },
+        {
+          "heading": "7) Refund process",
+          "paragraphs": [
+            "Processing starts after the product has been inspected and approved.",
+            "Cash on delivery: refunded by bank transfer within 5–14 working days.",
+            "Online payment: refunded to the same payment method within 7–14 days, depending on the payment provider.",
+            "No cash refunds. 10% is deducted for a change-of-mind return, and 5% when a sound item is refused on delivery."
+          ],
+          "table": {
+            "head": [
+              "Payment method",
+              "Refund type"
+            ],
+            "rows": [
+              [
+                "Cash on delivery",
+                "Bank transfer"
+              ],
+              [
+                "Bank transfer",
+                "Bank transfer"
+              ],
+              [
+                "Credit card",
+                "Credit back to card"
+              ],
+              [
+                "valU",
+                "Refund to valU wallet"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "8) Cancelling an order",
+          "paragraphs": [
+            "You can cancel your order within 3 working days of placing it and before it is shipped, from «My orders» in your account or by contacting customer service.",
+            "Custom orders cannot be cancelled.",
+            "If the order was paid online, the full amount goes back to the original payment method within the refund timeline above."
+          ]
+        }
+      ],
+      "contact": "Need help? Email",
+      "contactEmail": "cust-serv@royal-iron.com",
+      "contactWhatsapp": "01033033636",
+      "contactWhatsappUrl": "https://wa.me/201033033636",
+      "whatsappLabel": "or message the complaints WhatsApp"
+    },
+    "shipping": {
+      "title": "Shipping & Delivery Policy",
+      "intro": "How we deliver your order, how long it takes and what it costs, and what happens on delivery.",
+      "sections": [
+        {
+          "heading": "1) Delivery areas",
+          "paragraphs": [
+            "We deliver to most governorates in Egypt: the ones listed at checkout. Choose your governorate on the product page to see the expected delivery time before you order."
+          ]
+        },
+        {
+          "heading": "2) Delivery time",
+          "paragraphs": [
+            "Delivery time depends on the type of product, as shown in the table.",
+            "All times are in working days; Friday is a day off.",
+            "For custom orders we tell you how long when we confirm the order."
+          ],
+          "table": {
+            "head": [
+              "Time",
+              "Products"
+            ],
+            "rows": [
+              [
+                "8–12 working days",
+                "Bar stools, desks, banquettes, serving tables, side tables, coffee tables, mirrors, nightstands, towel holders"
+              ],
+              [
+                "10–14 working days",
+                "Dressing tables, beds, bunk beds, display units, consoles, kitchen stands, TV units, clothes racks"
+              ],
+              [
+                "14–18 working days",
+                "Dining sets, corner sets"
+              ],
+              [
+                "By governorate and piece size",
+                "Dining chairs, outdoor sets, buffets, coffee corners, bathroom stands and all other products"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "3) Shipping cost",
+          "paragraphs": [
+            "Shipping cost depends on the governorate and the size of the piece. Shipping is free to some governorates, and a fee applies to others, such as Upper Egypt. The full cost is shown at checkout before you confirm.",
+            "Delivery up to the fourth floor has no extra charge. Above the fourth floor a charge applies, based on the product size and the governorate; we tell you how much when we confirm the order.",
+            "The cash-on-delivery fee, if any, is shown separately at checkout."
+          ]
+        },
+        {
+          "heading": "4) Order confirmation and delivery date",
+          "paragraphs": [
+            "After you place your order, our team calls you to confirm it. For large pieces we agree a delivery date with you.",
+            "You can follow your order at any time from «My orders» in your account.",
+            "If you are not there at delivery time, we deliver again free of charge."
+          ]
+        },
+        {
+          "heading": "5) Receiving and inspecting",
+          "paragraphs": [
+            "Inspect the product in front of the courier before accepting it. If you find visible damage or a discrepancy you can refuse delivery, as described in the Return & Refund Policy.",
+            "Report any shipping damage within 24 hours of receipt."
+          ],
+          "links": [
+            {
+              "label": "Return & Refund Policy",
+              "path": "/policies/returns"
+            }
+          ]
+        },
+        {
+          "heading": "6) Assembly",
+          "paragraphs": [
+            "Some products need assembly. It is free for some and paid for others; we tell you which, and the cost if any, when we confirm your order."
+          ]
+        }
+      ],
+      "contact": "For delivery questions email",
+      "contactEmail": "info@royal-iron.com"
+    },
+    "terms": {
+      "title": "Terms & Conditions",
+      "intro": "By using or ordering from the Royal Iron website, you agree to the following terms.",
+      "sections": [
+        {
+          "heading": "1) About us",
+          "paragraphs": [
+            "royal-iron.com is run by Royal Iron, makers of furniture and ironwork in Egypt since 2008.",
+            "Legal name: Royal Iron for Non-Specialised Wholesale Trade.",
+            "Commercial register number: 17185.",
+            "Address: 8 Madkhal Al-Baqoushi, off the Ismailia Canal, El Khosous."
+          ]
+        },
+        {
+          "heading": "2) Products and prices",
+          "items": [
+            "Prices are in Egyptian pounds and include VAT.",
+            "We take care that photos and specifications are accurate; colours may differ slightly with your screen and with natural materials such as solid wood and hand-worked iron.",
+            "Prices may change at any time; your order is charged at the price shown when you placed it.",
+            "Custom sizes and custom requests are priced and scheduled with you before work starts."
+          ]
+        },
+        {
+          "heading": "3) Orders and confirmation",
+          "paragraphs": [
+            "An order is accepted once our team confirms it. We may decline or cancel an order if the product is unavailable or the price is clearly wrong, and we refund anything you paid in full."
+          ]
+        },
+        {
+          "heading": "4) Payment",
+          "paragraphs": [
+            "Payment is currently cash on delivery. When online payment is enabled, it is handled by a licensed payment provider, and we do not keep your card details on our servers.",
+            "Custom furniture orders require a 25% deposit, paid at the factory or by bank transfer.",
+            "Architectural work is carried out under a written contract that sets the quotation, specifications and duration, and is paid in instalments as the work progresses."
+          ]
+        },
+        {
+          "heading": "5) Shipping, cancellation and returns",
+          "paragraphs": [
+            "Delivery, cancellation and returns follow these policies:",
+            "Custom orders cannot be cancelled or returned. No return policy applies to architectural work, which follows the contract signed with the customer."
+          ],
+          "links": [
+            {
+              "label": "Shipping & Delivery Policy",
+              "path": "/policies/shipping"
+            },
+            {
+              "label": "Return & Refund Policy",
+              "path": "/policies/returns"
+            }
+          ]
+        },
+        {
+          "heading": "6) Warranty",
+          "paragraphs": [
+            "All furniture products carry a 2-year warranty against manufacturing defects."
+          ]
+        },
+        {
+          "heading": "7) Your account",
+          "paragraphs": [
+            "You are responsible for keeping your sign-in details private and for the accuracy of the details you enter, such as your address and phone number."
+          ]
+        },
+        {
+          "heading": "8) Intellectual property",
+          "paragraphs": [
+            "All site content, including photos, designs, text and the logo, belongs to Royal Iron and may not be copied or used commercially without written permission."
+          ]
+        },
+        {
+          "heading": "9) Limitation of liability",
+          "paragraphs": [
+            "We are not responsible for damage caused by misuse, assembly by an unauthorised party, or not following the care instructions."
+          ]
+        },
+        {
+          "heading": "10) Governing law",
+          "paragraphs": [
+            "These terms are governed by the laws of the Arab Republic of Egypt, including Consumer Protection Law No. 181 of 2018."
+          ]
+        },
+        {
+          "heading": "11) Changes to these terms",
+          "paragraphs": [
+            "We may update these terms from time to time; changes apply from the date they are published on this page."
+          ]
+        }
+      ],
+      "contact": "For any question email",
+      "contactEmail": "info@royal-iron.com"
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "What data we collect when you use the Royal Iron website, and how we use and protect it.",
+      "sections": [
+        {
+          "heading": "1) Data we collect",
+          "items": [
+            "Your name, phone number and email when you create an account or place an order.",
+            "Delivery addresses.",
+            "Details of your orders and custom requests, and any messages or photos you send us.",
+            "Small pieces of data the site needs to work, such as your language, cart and wishlist, kept on your device."
+          ]
+        },
+        {
+          "heading": "2) How we use it",
+          "items": [
+            "To fulfil and deliver your orders and contact you about them.",
+            "To email you your order confirmation.",
+            "To answer your questions and handle returns and warranty claims.",
+            "To improve the site and our service.",
+            "For legal and accounting duties, such as keeping invoices."
+          ]
+        },
+        {
+          "heading": "3) Sharing",
+          "paragraphs": [
+            "We do not sell your data. We share it only as needed with: couriers to deliver your order, the payment provider when you pay by card, and the authorities when the law requires it."
+          ]
+        },
+        {
+          "heading": "4) Online payment",
+          "paragraphs": [
+            "Card details are entered with the payment provider directly; we do not keep them on our servers."
+          ]
+        },
+        {
+          "heading": "5) Cookies and on-device storage",
+          "paragraphs": [
+            "We keep your language, cart, wishlist and sign-in on your device so that the site works properly."
+          ]
+        },
+        {
+          "heading": "6) How we protect your data",
+          "paragraphs": [
+            "The site runs over an encrypted connection (HTTPS), passwords are stored encrypted, and access to customer data is limited to the staff who need it."
+          ]
+        },
+        {
+          "heading": "7) Your rights",
+          "paragraphs": [
+            "You can edit your details and addresses from your account, or ask us to delete your account and data, except what the law requires us to keep, such as invoices.",
+            "We follow the Egyptian Personal Data Protection Law No. 151 of 2020."
+          ]
+        },
+        {
+          "heading": "8) How long we keep data",
+          "paragraphs": [
+            "We keep order and invoice records for as long as the law requires, and the rest of your data while your account exists."
+          ]
+        },
+        {
+          "heading": "9) Changes to this policy",
+          "paragraphs": [
+            "We may update this policy from time to time; changes apply from the date they are published on this page."
+          ]
+        }
+      ],
+      "contact": "For questions about your data email",
+      "contactEmail": "info@royal-iron.com"
     }
   }
 }

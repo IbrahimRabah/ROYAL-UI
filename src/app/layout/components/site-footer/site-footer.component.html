@@ -77,6 +77,13 @@
         <ul class="site-footer__payments">
           <li><i class="pi pi-money-bill" aria-hidden="true"></i>{{ 'footer.payments.cod' | translate }}</li>
         </ul>
+
+        <h2 class="site-footer__heading site-footer__heading--policies draw-line">{{ 'policies.heading' | translate }}</h2>
+        <ul class="site-footer__list">
+          <li *ngFor="let link of policyLinks">
+            <a class="link-draw" [routerLink]="link.path">{{ link.labelKey | translate }}</a>
+          </li>
+        </ul>
       </section>
 
       <span class="site-footer__copyright">{{ 'footer.copyright' | translate: { year } }}</span>
