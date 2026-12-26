@@ -5,7 +5,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { Subject, catchError, debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
 
-import { GovernorateResponse, OrderResponse, PlaceOrderRequest, ShippingQuoteResponse, isApiError, money } from '../../../../core/models';
+import { GovernorateResponse, Money, OrderResponse, PlaceOrderRequest, ShippingQuoteResponse, isApiError, money } from '../../../../core/models';
 import { ERROR_MESSAGES_AR, ERROR_MESSAGES_EN } from '../../../../core/constants/error-messages';
 import { ErrorCode } from '../../../../core/enums/error-code';
 import { Language } from '../../../../core/enums/language';
@@ -18,7 +18,7 @@ import { AuthStoreService } from '../../../../core/state/auth-store.service';
 import { CartStoreService } from '../../../../core/state/cart-store.service';
 import { LanguageStoreService } from '../../../../core/state/language-store.service';
 import { UiStoreService } from '../../../../core/state/ui-store.service';
-import { AnalyticsService } from '../../../../core/services/analytics.service';
+import { AnalyticsService, CommerceData } from '../../../../core/services/analytics.service';
 import { ToastService } from '../../../../core/services/toast.service';
 import { FormIssue, focusFormField } from '../../../../shared/utils/form-issues.util';
 import { AddressStepComponent, AddressStepValue } from '../../components/address-step/address-step.component';
@@ -85,7 +85,12 @@ export class CheckoutPageComponent {
     // The fixed bottom CTA bar is always rendered on this page below `lg`: keep the WhatsApp button above it.
     const ui = inject(UiStoreService);
     ui.setMobileBarVisible(true);
-    this.analytics.track('checkout_start', { items: this.cartStore.cart()?.totalQuantity ?? 0, value: money(this.cartStore.cart()?.estimatedTotal) });
+    const cart = this.cartStore.cart();
+    this.analytics.track(
+      'checkout_start',
+      { items: cart?.totalQuantity ?? 0, value: money(cart?.estimatedTotal) },
+      { items: this.commerceItems(cart?.items ?? []), value: money(cart?.estimatedTotal) },
+    );
     inject(DestroyRef).onDestroy(() => ui.setMobileBarVisible(false));
 
     this.geoApi.getGovernorates().subscribe((list) => this.governorates.set(list));
@@ -186,8 +191,16 @@ export class CheckoutPageComponent {
     if (!issues.length) this.summaryShown = false;
   }
 
+  private commerceItems(lines: { sku: string; name: string; unitPrice: Money; quantity: number }[]): CommerceData['items'] {
+    return lines.map((line) => ({ sku: line.sku, name: line.name, price: money(line.unitPrice), quantity: line.quantity }));
+  }
+
   private onOrderPlaced(order: OrderResponse): void {
-    this.analytics.track('checkout_confirm', { order_number: order.orderNumber, value: money(order.grandTotal), payment_method: PaymentMethod.COD });
+    this.analytics.track(
+      'checkout_confirm',
+      { order_number: order.orderNumber, value: money(order.grandTotal), payment_method: PaymentMethod.COD },
+      { items: this.commerceItems(order.items), value: money(order.grandTotal), orderNumber: order.orderNumber },
+    );
     this.cartApi.clear().subscribe({
       next: (cart) => this.cartStore.set(cart),
       error: () => {},

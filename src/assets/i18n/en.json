@@ -3822,7 +3822,7 @@
         {
           "heading": "3) Sharing",
           "paragraphs": [
-            "We do not sell your data. We share it only as needed with: couriers to deliver your order, the payment provider when you pay by card, and the authorities when the law requires it."
+            "We do not sell your data. We share it only as needed with: couriers to deliver your order, the payment provider when you pay by card, the authorities when the law requires it, and Meta (Facebook and Instagram) to measure our ads, as explained in section 5."
           ]
         },
         {
@@ -3834,7 +3834,9 @@
         {
           "heading": "5) Cookies and on-device storage",
           "paragraphs": [
-            "We keep your language, cart, wishlist and sign-in on your device so that the site works properly."
+            "We keep your language, cart, wishlist and sign-in on your device so that the site works properly.",
+            "We also use the Meta Pixel, a tool from Meta. It stores cookies on your device and tells Meta which pages and products you view, your searches, what you add to the cart, and your order and its value, along with technical data such as your IP address and browser type, so that we can measure our ads and show you relevant ones. We do not send Meta your name, phone number or address.",
+            "You can control this from the ad settings of your Facebook or Instagram account, or by blocking cookies in your browser."
           ]
         },
         {

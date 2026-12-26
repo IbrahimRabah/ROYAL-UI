@@ -14,7 +14,7 @@ import {
   VariantResponse,
   money,
 } from '../../../../core/models';
-import { AnalyticsService } from '../../../../core/services/analytics.service';
+import { AnalyticsService, CommerceData } from '../../../../core/services/analytics.service';
 import { CartActionsService } from '../../../../core/services/cart-actions.service';
 import { BreadcrumbItem } from '../../../../shared/components/vl-breadcrumb/vl-breadcrumb.component';
 import { CatalogApiService } from '../../../../core/services/api/catalog-api.service';
@@ -207,6 +207,16 @@ export class ProductDetailsPageComponent implements OnDestroy {
     }, { allowSignalWrites: true });
   }
 
+  private viewedProductId: number | null = null;
+
+  private commerce(quantity: number): CommerceData | undefined {
+    const product = this.product();
+    const variant = this.selectedVariant();
+    if (!product || !variant) return undefined;
+    const price = money(variant.price);
+    return { items: [{ sku: variant.sku, name: product.name, price, quantity }], value: price * quantity };
+  }
+
   private loadProduct(slug: string): void {
     this.loading.set(true);
     this.catalogApi.getProduct(slug).subscribe({
@@ -219,7 +229,11 @@ export class ProductDetailsPageComponent implements OnDestroy {
         this.activeGalleryImageId.set(this.posterId(product));
         this.loading.set(false);
         this.saved.recordView({ id: product.id, slug: product.slug });
-        this.analytics.track('pdp_view', { product_id: product.id, slug: product.slug });
+        // Switching language loads the same product again: that is not a second view.
+        if (this.viewedProductId !== product.id) {
+          this.viewedProductId = product.id;
+          this.analytics.track('pdp_view', { product_id: product.id, slug: product.slug }, this.commerce(1));
+        }
         this.fetchRelated(product.id);
       },
       error: () => {
@@ -342,6 +356,7 @@ export class ProductDetailsPageComponent implements OnDestroy {
     if (!variant || !this.readyMade() || this.addingToCart()) return;
 
     this.analytics.track('atc_click', { product_id: this.product()?.id, variant_id: variant.id, quantity: this.effectiveQuantity() });
+    const commerce = this.commerce(this.effectiveQuantity());
     this.addingToCart.set(true);
     // The page's button and the sticky bar's button are the same template, so this is the only add path;
     // the panel itself confirms the add, which is why there is no "added" toast any more.
@@ -349,6 +364,7 @@ export class ProductDetailsPageComponent implements OnDestroy {
       next: () => {
         this.addingToCart.set(false);
         this.justAddedToCart.set(true);
+        this.analytics.track('atc_success', { variant_id: variant.id }, commerce);
         this.miniCart.openAfterAdd(variant.id);
         setTimeout(() => this.justAddedToCart.set(false), 1500);
       },

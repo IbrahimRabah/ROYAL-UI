@@ -16,6 +16,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { CustomRequestCreateRequest, FieldError, GovernorateResponse, ProductDetailResponse } from '../../../../core/models';
 import { customRequestTypeFor } from '../../../../core/enums/fulfillment-type';
+import { AnalyticsService } from '../../../../core/services/analytics.service';
 import { CatalogApiService } from '../../../../core/services/api/catalog-api.service';
 import { CustomRequestApiService } from '../../../../core/services/api/custom-request-api.service';
 import { GeoApiService } from '../../../../core/services/api/geo-api.service';
@@ -52,6 +53,7 @@ export class CustomRequestPageComponent implements OnDestroy {
   private readonly api = inject(CustomRequestApiService);
   private readonly geoApi = inject(GeoApiService);
   private readonly catalogApi = inject(CatalogApiService);
+  private readonly analytics = inject(AnalyticsService);
   private readonly route = inject(ActivatedRoute);
   private readonly languageStore = inject(LanguageStoreService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -251,10 +253,12 @@ export class CustomRequestPageComponent implements OnDestroy {
 
     this.productError.set(null);
     this.submitting.set(true);
-    this.api.create(this.buildBody()).subscribe({
+    const body = this.buildBody();
+    this.api.create(body).subscribe({
       next: (res) => {
         // From here the request EXISTS: whatever happens to the photos, this is a success.
         this.reference.set(res.requestNumber);
+        this.analytics.track('quote_request', { type: body.type });
         this.submitting.set(false);
         if (this.isBrowser) window.scrollTo({ top: 0 });
         this.uploadPhotos(res.id, res.attachmentToken ?? null);
