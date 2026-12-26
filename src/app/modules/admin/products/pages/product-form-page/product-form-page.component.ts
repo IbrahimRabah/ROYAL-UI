@@ -4,12 +4,14 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 
 import {
+  AdminProductLabel,
   BrandAdminResponse,
   CategoryAdminResponse,
   ProductAdminResponse,
   ProductSpecificationInput,
   ProductUpsertRequest,
 } from '../../../../../core/models';
+import { AdminProductLabelApiService } from '../../../../../core/services/api/admin-product-label-api.service';
 import { isSpecRowIncomplete } from '../../components/product-specs-tab/product-specs-tab.component';
 import { brandDisplayName } from '../../../../../shared/utils/brand-display-name.util';
 import { ProductStatus } from '../../../../../core/enums/product-status';
@@ -64,6 +66,7 @@ export class ProductFormPageComponent implements CanComponentDeactivate {
 
   readonly categories = signal<CategoryAdminResponse[]>([]);
   readonly brands = signal<BrandAdminResponse[]>([]);
+  readonly labels = signal<AdminProductLabel[]>([]);
   readonly categoriesError = signal(false);
   readonly brandsError = signal(false);
   readonly categoryOptions = computed(() => flattenCategoryTree(this.categories(), this.languageStore.lang()));
@@ -77,6 +80,7 @@ export class ProductFormPageComponent implements CanComponentDeactivate {
     slug: this.fb.nonNullable.control<string>(''),
     featured: this.fb.nonNullable.control<boolean>(false),
     newArrival: this.fb.nonNullable.control<boolean>(false),
+    labelIds: this.fb.nonNullable.control<number[]>([]),
     fulfillmentType: this.fb.nonNullable.control<FulfillmentType>(FulfillmentType.READY_MADE),
     shippingSizeClass: this.fb.control<ShippingSizeClass | null>(null, Validators.required),
     requiresAssembly: this.fb.nonNullable.control<boolean>(false),
@@ -100,6 +104,7 @@ export class ProductFormPageComponent implements CanComponentDeactivate {
   });
 
   constructor() {
+    inject(AdminProductLabelApiService).list().subscribe({ next: (l) => this.labels.set(l), error: () => {} });
     this.syncSizeRequirement(this.form.controls.fulfillmentType.value);
     this.form.controls.fulfillmentType.valueChanges.subscribe((type) => this.syncSizeRequirement(type));
 
@@ -329,6 +334,7 @@ export class ProductFormPageComponent implements CanComponentDeactivate {
       slug: p.slug,
       featured: p.featured,
       newArrival: p.newArrival,
+      labelIds: p.labelIds ?? [],
       fulfillmentType: p.fulfillmentType ?? FulfillmentType.READY_MADE,
       shippingSizeClass: p.shippingSizeClass ?? null,
       requiresAssembly: p.requiresAssembly ?? false,
@@ -380,6 +386,7 @@ export class ProductFormPageComponent implements CanComponentDeactivate {
       slug: v.slug || null,
       featured: v.featured ?? false,
       newArrival: v.newArrival ?? false,
+      labelIds: v.labelIds,
       fulfillmentType: v.fulfillmentType,
       ...(v.shippingSizeClass ? { shippingSizeClass: v.shippingSizeClass } : {}),
       requiresAssembly: v.requiresAssembly,

@@ -9,11 +9,13 @@ import { AnnouncementsPageComponent } from './pages/announcements-page/announcem
 import { HeroSlidesPageComponent } from './pages/hero-slides-page/hero-slides-page.component';
 import { DepartmentBannersPageComponent } from './pages/department-banners-page/department-banners-page.component';
 import { GalleryVideosPageComponent } from './pages/gallery-videos-page/gallery-videos-page.component';
+import { ProductLabelsPageComponent } from './pages/product-labels-page/product-labels-page.component';
 
-/** Marketing: sale discounts with banners, the announcement bar, the home page slider and banners, and the showroom page. Administrators only. */
+/** Marketing: product labels, sale discounts with banners, the announcement bar, the home page slider and banners, and the showroom page. Administrators only. */
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'discounts' },
   { path: 'discounts', component: DiscountsPageComponent },
+  { path: 'labels', component: ProductLabelsPageComponent },
   { path: 'announcements', component: AnnouncementsPageComponent },
   { path: 'hero-slides', component: HeroSlidesPageComponent },
   { path: 'department-banners', component: DepartmentBannersPageComponent },
@@ -21,7 +23,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [DiscountsPageComponent, AnnouncementsPageComponent, HeroSlidesPageComponent, DepartmentBannersPageComponent, GalleryVideosPageComponent],
+  declarations: [DiscountsPageComponent, AnnouncementsPageComponent, HeroSlidesPageComponent, DepartmentBannersPageComponent, GalleryVideosPageComponent, ProductLabelsPageComponent],
   imports: [CommonModule, SharedModule, SelectModule, DatePickerModule, RouterModule.forChild(routes)],
 })
 export class MarketingModule {}

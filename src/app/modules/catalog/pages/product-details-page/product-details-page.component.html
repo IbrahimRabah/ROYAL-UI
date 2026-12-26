@@ -14,6 +14,11 @@
         ></app-product-gallery>
 
         <div class="pdp__details">
+          <div *ngIf="p.labels?.length" class="pdp__labels">
+            <a *ngFor="let label of p.labels" routerLink="/products" [queryParams]="{ labelId: label.id }">
+              <app-product-label-badge [name]="label.name" [theme]="label.theme"></app-product-label-badge>
+            </a>
+          </div>
           <span *ngIf="p.newArrival" class="pdp__badge">{{ 'product.new' | translate }}</span>
 
           <h1 class="pdp__name">{{ p.name }}</h1>

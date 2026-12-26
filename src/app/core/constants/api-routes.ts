@@ -221,6 +221,15 @@ export const API_ROUTES = {
       reorder: () => `${BASE}/admin/announcements/reorder`,
     },
 
+    productLabels: {
+      list: () => `${BASE}/admin/product-labels`,
+      one: (id: number) => `${BASE}/admin/product-labels/${id}`,
+      toggle: (id: number, on: boolean) => `${BASE}/admin/product-labels/${id}/${on ? 'on' : 'off'}`,
+      reorder: () => `${BASE}/admin/product-labels/reorder`,
+      products: (id: number) => `${BASE}/admin/product-labels/${id}/products`,
+      product: (id: number, productId: number) => `${BASE}/admin/product-labels/${id}/products/${productId}`,
+    },
+
     galleryVideos: {
       list: () => `${BASE}/admin/gallery/videos`,
       one: (id: number) => `${BASE}/admin/gallery/videos/${id}`,
@@ -290,6 +299,7 @@ export const API_ROUTES = {
     promotions: () => `${BASE}/promotions/active`,
     heroSlides: () => `${BASE}/hero-slides/active`,
     departmentBanners: () => `${BASE}/department-banners`,
+    productLabels: () => `${BASE}/product-labels`,
   },
 
   gallery: {

@@ -76,6 +76,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--sp-2);
+  // Leaves the other corner to the heart.
+  max-inline-size: calc(100% - var(--sp-3) * 2 - 2.75rem);
 }
 
 .vl-product-card__badge {

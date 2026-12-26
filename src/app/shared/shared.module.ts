@@ -43,6 +43,7 @@ import { VlPriceComponent } from './components/vl-price/vl-price.component';
 import { VlQuantityStepperComponent } from './components/vl-quantity-stepper/vl-quantity-stepper.component';
 import { VlStatusBadgeComponent } from './components/vl-status-badge/vl-status-badge.component';
 import { VlStockIndicatorComponent } from './components/vl-stock-indicator/vl-stock-indicator.component';
+import { ProductLabelBadgeComponent } from './components/product-label-badge/product-label-badge.component';
 import { VlProductCardComponent } from './components/vl-product-card/vl-product-card.component';
 import { VlFeatureStripComponent } from './components/vl-feature-strip/vl-feature-strip.component';
 import { VlGovernorateSelectComponent } from './components/vl-governorate-select/vl-governorate-select.component';
@@ -115,6 +116,7 @@ import { AutoRevealDirective } from './directives/auto-reveal.directive';
     VlQuantityStepperComponent,
     VlStatusBadgeComponent,
     VlStockIndicatorComponent,
+    ProductLabelBadgeComponent,
     VlProductCardComponent,
     WishlistHeartComponent,
     RecentlyViewedStripComponent,
@@ -197,6 +199,7 @@ import { AutoRevealDirective } from './directives/auto-reveal.directive';
     VlQuantityStepperComponent,
     VlStatusBadgeComponent,
     VlStockIndicatorComponent,
+    ProductLabelBadgeComponent,
     VlProductCardComponent,
     WishlistHeartComponent,
     RecentlyViewedStripComponent,

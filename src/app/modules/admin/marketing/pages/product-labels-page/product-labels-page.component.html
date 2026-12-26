@@ -1,0 +1,124 @@
+<div class="sa">
+  <header class="sa__row-head">
+    <div>
+      <h1 class="sa__title">{{ 'marketing.labels.title' | translate }}</h1>
+      <p class="sa__sub">{{ 'marketing.labels.subtitle' | translate }}</p>
+    </div>
+    <button type="button" class="sa__btn sa__btn--primary" (click)="startNew()">
+      <i class="pi pi-plus" aria-hidden="true"></i> {{ 'marketing.labels.new' | translate }}
+    </button>
+  </header>
+
+  <p class="sa__muted">{{ 'marketing.labels.builtIn' | translate }}</p>
+
+  <!-- The editor -->
+  <section *ngIf="form() as f" class="sa__card sa__card--selected" aria-labelledby="label-form-title">
+    <h2 class="sa__heading" id="label-form-title">{{ (f.id ? 'marketing.labels.edit' : 'marketing.labels.new') | translate }}</h2>
+
+    <div class="sa__grid">
+      <label class="sa__field">
+        <span class="sa__label"><span>{{ 'marketing.labels.nameAr' | translate }}</span><span>{{ f.nameAr.length }}/60</span></span>
+        <input type="text" class="sa__input" dir="rtl" maxlength="60" [value]="f.nameAr" [placeholder]="'marketing.labels.namePlaceholder' | translate"
+               (input)="patch('nameAr', $any($event.target).value)" />
+      </label>
+      <label class="sa__field">
+        <span class="sa__label"><span>{{ 'marketing.labels.nameEn' | translate }}</span><span>{{ f.nameEn.length }}/60</span></span>
+        <input type="text" class="sa__input" dir="ltr" maxlength="60" [value]="f.nameEn" (input)="patch('nameEn', $any($event.target).value)" />
+        <span class="sa__muted">{{ 'marketing.labels.nameEnHint' | translate }}</span>
+      </label>
+
+      <div class="sa__field" role="radiogroup" [attr.aria-label]="'marketing.labels.theme' | translate">
+        <span class="sa__label">{{ 'marketing.labels.theme' | translate }}</span>
+        <div class="sa__actions">
+          <button *ngFor="let t of themes" type="button" role="radio" class="lbl-theme" [class.lbl-theme--on]="f.theme === t"
+                  [attr.aria-checked]="f.theme === t" [attr.aria-label]="'marketing.labels.themes.' + t | translate" (click)="patch('theme', t)">
+            <app-product-label-badge [name]="f.nameAr.trim() || ('marketing.labels.themes.' + t | translate)" [theme]="t"></app-product-label-badge>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sa__actions">
+      <label class="sa__check"><input type="checkbox" [checked]="f.showOnHome" (change)="patch('showOnHome', $any($event.target).checked)" /> {{ 'marketing.labels.showOnHome' | translate }}</label>
+      <label class="sa__check"><input type="checkbox" [checked]="f.showAsBadge" (change)="patch('showAsBadge', $any($event.target).checked)" /> {{ 'marketing.labels.showAsBadge' | translate }}</label>
+      <label class="sa__check"><input type="checkbox" [checked]="f.active" (change)="patch('active', $any($event.target).checked)" /> {{ 'marketing.labels.active' | translate }}</label>
+    </div>
+
+    <div class="sa__actions">
+      <button type="button" class="sa__btn sa__btn--primary" [disabled]="!canSave()" (click)="save()">
+        <i class="pi pi-check" aria-hidden="true"></i> {{ (busy() ? 'seo.saving' : 'seo.save') | translate }}
+      </button>
+      <button type="button" class="sa__btn" (click)="cancel()">{{ 'common.cancel' | translate }}</button>
+    </div>
+  </section>
+
+  <!-- The list -->
+  <p *ngIf="failed()" class="sa__error" role="alert">
+    {{ 'seo.failed' | translate }}
+    <button type="button" class="sa__link" (click)="load()">{{ 'common.retry' | translate }}</button>
+  </p>
+  <div *ngIf="loading()" class="sa__empty" role="status">{{ 'seo.loading' | translate }}</div>
+  <div *ngIf="!loading() && !failed() && items().length === 0" class="sa__empty">{{ 'marketing.labels.empty' | translate }}</div>
+
+  <ul class="sa__list" *ngIf="!loading()">
+    <li *ngFor="let l of items(); let first = first; let last = last" class="sa__card" [class.sa__card--selected]="openId() === l.id || form()?.id === l.id">
+      <div class="sa__row-head">
+        <app-product-label-badge [name]="l.nameAr" [theme]="l.theme"></app-product-label-badge>
+        <span class="sa__chip" [class.sa__chip--ok]="l.active">{{ (l.active ? 'marketing.labels.on' : 'marketing.labels.off') | translate }}</span>
+        <span *ngIf="l.showOnHome" class="sa__chip"><i class="pi pi-home" aria-hidden="true"></i> {{ 'marketing.labels.onHome' | translate }}</span>
+        <span *ngIf="l.showAsBadge" class="sa__chip"><i class="pi pi-tag" aria-hidden="true"></i> {{ 'marketing.labels.onCard' | translate }}</span>
+        <span class="sa__chip" [class.sa__chip--warn]="l.productCount === 0">{{ 'marketing.labels.count' | translate: { count: l.productCount } }}</span>
+      </div>
+
+      <div class="sa__actions">
+        <button type="button" class="sa__btn sa__btn--primary" [attr.aria-expanded]="openId() === l.id" (click)="toggleProducts(l.id)">
+          <i class="pi pi-box" aria-hidden="true"></i> {{ (openId() === l.id ? 'marketing.labels.closeProducts' : 'marketing.labels.products') | translate }}
+        </button>
+        <button type="button" class="sa__btn" (click)="edit(l)"><i class="pi pi-pencil" aria-hidden="true"></i> {{ 'seo.faq.editBtn' | translate }}</button>
+        <button type="button" class="sa__btn" [disabled]="busy()" (click)="toggle(l)">
+          {{ (l.active ? 'marketing.announcements.switchOff' : 'marketing.announcements.switchOn') | translate }}
+        </button>
+        <button type="button" class="sa__btn sa__btn--icon" [disabled]="busy() || first" [attr.aria-label]="'seo.faq.moveUp' | translate" (click)="move(l, -1)">
+          <i class="pi pi-arrow-up" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="sa__btn sa__btn--icon" [disabled]="busy() || last" [attr.aria-label]="'seo.faq.moveDown' | translate" (click)="move(l, 1)">
+          <i class="pi pi-arrow-down" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="sa__btn sa__btn--danger" [disabled]="busy()" (click)="remove(l)"><i class="pi pi-trash" aria-hidden="true"></i> {{ 'seo.faq.delete' | translate }}</button>
+      </div>
+
+      <!-- Its products -->
+      <div *ngIf="openId() === l.id" class="lbl-products">
+        <label class="sa__field">
+          <span class="sa__label">{{ 'marketing.labels.addProduct' | translate }}</span>
+          <input type="search" class="sa__input" dir="auto" autocomplete="off" [value]="query()" [placeholder]="'marketing.labels.searchProduct' | translate"
+                 (input)="search($any($event.target).value)" />
+        </label>
+        <ul class="sa__picks" *ngIf="results().length > 0">
+          <li *ngFor="let r of results()">
+            <button type="button" class="sa__pick" dir="auto" [disabled]="busy() || isUnder(r.id)" (click)="add(r)">
+              <i class="pi" [ngClass]="isUnder(r.id) ? 'pi-check' : 'pi-plus'" aria-hidden="true"></i>
+              {{ r.name }} <span *ngIf="isUnder(r.id)" class="sa__muted">{{ 'marketing.labels.already' | translate }}</span>
+            </button>
+          </li>
+        </ul>
+
+        <p *ngIf="productsLoading() && products().length === 0" class="sa__muted" role="status">{{ 'seo.loading' | translate }}</p>
+        <p *ngIf="!productsLoading() && products().length === 0" class="sa__muted">{{ 'marketing.labels.noProducts' | translate }}</p>
+        <ul class="lbl-products__list" *ngIf="products().length > 0">
+          <li *ngFor="let p of products()" class="lbl-products__row">
+            <img appImgFallback class="lbl-products__image" [src]="p.imageUrl | imageUrl" alt="" loading="lazy" />
+            <a class="lbl-products__name" dir="auto" [routerLink]="['/admin/products', p.id]">{{ p.name }}</a>
+            <span *ngIf="p.status !== 'ACTIVE'" class="sa__chip sa__chip--warn">{{ 'marketing.labels.notPublished' | translate }}</span>
+            <button type="button" class="sa__btn sa__btn--danger sa__btn--icon" [disabled]="busy()" [attr.aria-label]="'marketing.labels.takeOut' | translate: { name: p.name }" (click)="take(p)">
+              <i class="pi pi-times" aria-hidden="true"></i>
+            </button>
+          </li>
+        </ul>
+        <button *ngIf="products().length < productsTotal()" type="button" class="sa__btn" [disabled]="productsLoading()" (click)="more()">
+          {{ 'marketing.labels.more' | translate: { left: productsTotal() - products().length } }}
+        </button>
+      </div>
+    </li>
+  </ul>
+</div>

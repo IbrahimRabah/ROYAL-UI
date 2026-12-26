@@ -1,0 +1,62 @@
+@use '../../../seo/seo-admin' as s;
+
+@include s.base;
+
+/* A colour to pick, shown as the badge itself; the chosen one has a ring as well. */
+.lbl-theme {
+  max-inline-size: 100%;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: var(--r-md);
+  background: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+.lbl-theme--on {
+  border-color: var(--admin-text);
+}
+
+.lbl-products {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-block-start: var(--sp-3);
+  border-block-start: 1px solid var(--admin-border);
+}
+
+.lbl-products__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lbl-products__row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-block: var(--sp-2);
+  border-block-end: 1px solid var(--admin-border);
+}
+
+.lbl-products__image {
+  flex: 0 0 auto;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: var(--r-sm);
+  object-fit: contain;
+  background: var(--admin-surface-alt);
+}
+
+.lbl-products__name {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  color: var(--admin-text);
+}

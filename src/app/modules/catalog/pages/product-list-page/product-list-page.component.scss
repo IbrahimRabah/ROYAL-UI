@@ -242,3 +242,9 @@
     block-size: 1.25rem;
   }
 }
+
+.plp__label-title {
+  margin: 0 0 var(--sp-4);
+  font-family: var(--display);
+  font-size: var(--fs-h3);
+}

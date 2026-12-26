@@ -65,3 +65,4 @@ export * from './custom-request/my-custom-request';
 export * from './geo/delivery-option';
 export * from './gallery';
 export * from './department-banner';
+export * from './product-label';

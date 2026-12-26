@@ -2,8 +2,11 @@ import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angu
 
 import { APP_CONFIG } from '../../../core/constants/app-config';
 import { FulfillmentType, isReadyMade } from '../../../core/enums/fulfillment-type';
-import { ProductSummaryResponse } from '../../../core/models';
+import { ProductBadge, ProductSummaryResponse } from '../../../core/models';
 import { DeliveryEstimate, DeliveryEstimateService } from '../../../core/services/delivery-estimate.service';
+
+/** More labels than this would cover the photo; the first ones, in the admin's order, win. */
+const MAX_LABEL_BADGES = 2;
 
 @Component({
   selector: 'app-vl-product-card',
@@ -28,6 +31,10 @@ export class VlProductCardComponent implements OnInit {
   /** Days to arrive for this piece's size. Only for ready-made pieces: the rest are made first, on request. */
   get delivery(): DeliveryEstimate | null {
     return this.readyMade ? this.estimates.estimateFor(this.product.shippingSizeClass) : null;
+  }
+
+  get badges(): ProductBadge[] {
+    return (this.product.labels ?? []).slice(0, MAX_LABEL_BADGES);
   }
 
   get readyMade(): boolean {

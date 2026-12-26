@@ -32,6 +32,7 @@ export interface ProductAdminResponse {
   updatedAt: string;
   warnings: string[];
   specifications: ProductSpecificationInput[];
+  labelIds?: number[];
 }
 
 export interface ProductSpecificationInput {
@@ -54,6 +55,8 @@ export interface ProductUpsertRequest {
   /** Turning assembly off needs requiresAssembly:false AND assemblyFee:0 — a field can't be nulled. */
   assemblyFee: number;
   specifications?: ProductSpecificationInput[];
+  /** Every label the product is under; omitted = unchanged. */
+  labelIds?: number[];
 }
 
 export type ProductBulkAction = 'PUBLISH' | 'UNPUBLISH';

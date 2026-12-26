@@ -7,6 +7,8 @@ import { BrandResponse } from './brand';
 import { CategoryBreadcrumbItem } from './category';
 import { ImageResponse } from './image';
 import { VariantResponse } from './variant';
+import { ProductBadge } from '../product-label';
+
 export interface ProductSummaryResponse {
   id: number;
   slug: string;
@@ -35,6 +37,8 @@ export interface ProductSummaryResponse {
   saleEndsAt?: string | null;
   /** The one specification chosen in the admin to show on the card; absent when none applies. */
   cardSpec?: ProductSpecification | null;
+  /** The labels to show as badges, in display order. */
+  labels?: ProductBadge[] | null;
 }
 
 export interface ProductDetailResponse {
@@ -61,6 +65,8 @@ export interface ProductDetailResponse {
   ratingCount?: number | null;
   /** The running discount that lowers a price of this product: the badge and the countdown. */
   sale?: { promotionId: number; name: string; percent: number; endsAt: string } | null;
+  /** The labels to show as badges, in display order. */
+  labels?: ProductBadge[] | null;
   seo: ProductSeo;
 }
 
@@ -88,6 +94,8 @@ export interface ProductFilter {
   newArrival?: boolean;
   /** Only products that are cheaper right now because of a running discount. */
   onSale?: boolean;
+  /** Only products under this label. */
+  labelId?: number;
   sort?: SortOption;
   page?: number;
   size?: number;

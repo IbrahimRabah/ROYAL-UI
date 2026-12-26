@@ -27,6 +27,7 @@
     -->
 
     <span class="vl-product-card__badges">
+      <app-product-label-badge *ngFor="let label of badges" [name]="label.name" [theme]="label.theme"></app-product-label-badge>
       <span *ngIf="product.newArrival" class="vl-product-card__badge vl-product-card__badge--new">
         {{ 'product.new' | translate }}
       </span>

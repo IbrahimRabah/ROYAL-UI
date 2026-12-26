@@ -131,6 +131,28 @@
   inline-size: 100%;
 }
 
+.ptt__labels {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ptt__label-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+}
+
+.ptt__label-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  max-inline-size: 100%;
+  min-block-size: 32px;
+  cursor: pointer;
+}
+
 .ptt__toggles {
   display: flex;
   flex-direction: column;

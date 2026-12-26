@@ -21,6 +21,17 @@
   gap: var(--sp-5);
 }
 
+.pdp__labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+
+  a {
+    max-inline-size: 100%;
+    text-decoration: none;
+  }
+}
+
 .pdp__badge {
   font-size: var(--fs-sm);
   font-weight: 700;

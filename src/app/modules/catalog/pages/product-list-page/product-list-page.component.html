@@ -1,8 +1,8 @@
 <div class="plp container-vl">
   <app-vl-breadcrumb class="plp__breadcrumb" [items]="breadcrumbItems()"></app-vl-breadcrumb>
 
-  <h1 *ngIf="!bannerUrl() || bannerBroken()" class="visually-hidden">
-    {{ heroTitle() ?? ('common.allProducts' | translate) }}
+  <h1 *ngIf="!bannerUrl() || bannerBroken()" [class.visually-hidden]="!activeLabel()" [class.plp__label-title]="activeLabel()">
+    {{ activeLabel()?.name ?? heroTitle() ?? ('common.allProducts' | translate) }}
   </h1>
 
   <section *ngIf="bannerUrl() && !bannerBroken()" class="plp__hero">
@@ -20,7 +20,7 @@
   </section>
 
   <app-category-card-grid
-    *ngIf="categoryCards().length"
+    *ngIf="categoryCards().length && !activeLabel()"
     class="plp__category-cards"
     [cards]="categoryCards()"
   ></app-category-card-grid>

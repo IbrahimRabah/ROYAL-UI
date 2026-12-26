@@ -183,5 +183,6 @@ function toSummary(detail: ProductDetailResponse): ProductSummaryResponse {
     shippingSizeClass: detail.shippingSizeClass,
     requiresAssembly: detail.requiresAssembly,
     assemblyFee: detail.assemblyFee,
+    labels: detail.labels,
   };
 }

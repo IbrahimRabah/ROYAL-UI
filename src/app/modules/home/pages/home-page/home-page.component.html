@@ -34,4 +34,12 @@
 
 <app-new-arrivals-section [products]="newArrivals()" [loading]="newArrivalsLoading()"></app-new-arrivals-section>
 
+<app-featured-section
+  *ngFor="let strip of labelStrips(); trackBy: trackStrip"
+  [products]="strip.products"
+  [title]="strip.label.name"
+  viewAllKey="home.featured.viewAll"
+  [viewAllParams]="{ labelId: strip.label.id }"
+></app-featured-section>
+
 <app-recently-viewed-strip></app-recently-viewed-strip>

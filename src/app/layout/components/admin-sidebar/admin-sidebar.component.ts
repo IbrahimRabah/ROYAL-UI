@@ -78,6 +78,7 @@ const NAV_GROUPS: AdminNavGroup[] = [
     labelKey: 'admin.nav.groups.marketing',
     items: [
       { labelKey: 'admin.nav.discounts', icon: 'pi-percentage', route: '/admin/marketing/discounts' },
+      { labelKey: 'admin.nav.productLabels', icon: 'pi-tags', route: '/admin/marketing/labels' },
       { labelKey: 'admin.nav.announcements', icon: 'pi-megaphone', route: '/admin/marketing/announcements' },
       { labelKey: 'admin.nav.heroSlides', icon: 'pi-images', route: '/admin/marketing/hero-slides' },
       { labelKey: 'admin.nav.departmentBanners', icon: 'pi-image', route: '/admin/marketing/department-banners' },

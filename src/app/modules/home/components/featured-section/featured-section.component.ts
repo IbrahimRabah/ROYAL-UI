@@ -14,6 +14,8 @@ export class FeaturedSectionComponent {
   @Input() loading = false;
   /** Translation keys and link of the heading; the defaults make it the "featured" strip. */
   @Input() titleKey = 'home.featured.title';
+  /** A ready title, for a strip staff named themselves. Wins over titleKey. */
+  @Input() title: string | null = null;
   @Input() viewAllKey = 'home.featured.viewAll';
   @Input() viewAllParams: Params = { featured: true };
 

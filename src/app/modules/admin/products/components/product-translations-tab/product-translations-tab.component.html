@@ -154,6 +154,21 @@
           {{ 'admin.products.form.newArrival' | translate }}
         </label>
       </div>
+
+      <fieldset class="ptt__field ptt__labels">
+        <legend class="ptt__label">{{ 'admin.products.form.labels' | translate }}</legend>
+        <div class="ptt__label-options" *ngIf="labels.length > 0">
+          <label class="ptt__label-option" *ngFor="let label of labels">
+            <input type="checkbox" [checked]="hasLabel(label.id)" (change)="toggleLabel(label.id)" />
+            <app-product-label-badge [name]="label.nameAr" [theme]="label.theme"></app-product-label-badge>
+            <span *ngIf="!label.active" class="ptt__hint">{{ 'marketing.labels.off' | translate }}</span>
+          </label>
+        </div>
+        <p class="ptt__hint">
+          {{ 'admin.products.form.labelsHint' | translate }}
+          <a routerLink="/admin/marketing/labels">{{ 'admin.nav.productLabels' | translate }}</a>
+        </p>
+      </fieldset>
     </div>
   </section>
 

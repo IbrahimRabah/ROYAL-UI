@@ -18,6 +18,7 @@ import {
   FilterFacetsResponse,
   PageResponse,
   ProductFilter,
+  ProductLabel,
   ProductSummaryResponse,
   PublicPromotion,
 } from '../../../../core/models';
@@ -108,6 +109,7 @@ export class ProductListPageComponent {
       featured: parseBoolean(params, 'featured'),
       newArrival: parseBoolean(params, 'newArrival'),
       onSale: parseBoolean(params, 'onSale'),
+      labelId: parseNumber(params, 'labelId'),
       sort,
       page: Math.max(0, uiPage - 1),
       uiPage,
@@ -122,6 +124,12 @@ export class ProductListPageComponent {
 
   /** The discounts running now; a category page shows the one that covers it. */
   readonly sales = signal<PublicPromotion[]>([]);
+  /** The label being browsed (`?labelId=`); null when none is, or it is switched off. */
+  readonly labels = signal<ProductLabel[]>([]);
+  readonly activeLabel = computed(() => {
+    const id = this.queryFilter().labelId;
+    return id == null ? null : (this.labels().find((l) => l.id === id) ?? null);
+  });
   readonly onSaleOnly = computed(() => this.queryFilter().onSale === true);
   readonly categorySale = computed<PublicPromotion | null>(() => {
     const resolved = this.resolved();
@@ -211,7 +219,9 @@ export class ProductListPageComponent {
         items.push({ label: crumb.name, link: '/products', queryParams: { categoryId: crumb.id } });
       }
     } else {
-      items.push({ labelKey: 'common.allProducts' });
+      const label = this.activeLabel();
+      if (label) items.push({ labelKey: 'common.allProducts', link: '/products' }, { label: label.name });
+      else items.push({ labelKey: 'common.allProducts' });
     }
     return items;
   });
@@ -254,6 +264,9 @@ export class ProductListPageComponent {
     const facets = this.facets();
     const chips: ActiveFilterChip[] = [];
 
+    const label = this.activeLabel();
+    if (label) chips.push({ key: 'label', label: label.name });
+
     for (const id of filter.brandIds ?? []) {
       const brand = facets?.brands.find((b) => b.id === id);
       if (brand) chips.push({ key: `brand:${id}`, label: brand.name });
@@ -284,6 +297,7 @@ export class ProductListPageComponent {
     let count = (filter.brandIds?.length ?? 0) + (filter.attributeValueIds?.length ?? 0);
     if (filter.minPrice != null || filter.maxPrice != null) count += 1;
     if (filter.inStockOnly) count += 1;
+    if (this.activeLabel()) count += 1;
     return count;
   });
 
@@ -305,6 +319,7 @@ export class ProductListPageComponent {
     this.marketingApi.promotions().subscribe({ next: (list) => this.sales.set(list), error: () => {} });
     effect(() => {
       this.languageStore.lang();
+      this.marketingApi.productLabels().subscribe({ next: (list) => this.labels.set(list), error: () => {} });
       this.catalogApi.getCategoryTree().subscribe({
         next: (tree) => this.categoryTree.set(tree),
         error: () => {},
@@ -413,6 +428,10 @@ export class ProductListPageComponent {
   onRemoveChip(key: string): void {
     if (key === 'price') {
       this.updateQueryParams({ minPrice: null, maxPrice: null });
+      return;
+    }
+    if (key === 'label') {
+      this.updateQueryParams({ labelId: null });
       return;
     }
     const [type, idStr] = key.split(':');

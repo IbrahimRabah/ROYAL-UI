@@ -4,6 +4,7 @@ import { FormGroup } from '@angular/forms';
 import { FlatCategoryOption } from '../../../../../shared/utils/flatten-category-tree.util';
 import { FulfillmentType } from '../../../../../core/enums/fulfillment-type';
 import { ShippingSizeClass } from '../../../../../core/enums/shipping-size-class';
+import { AdminProductLabel } from '../../../../../core/models';
 import { FlatBrandOption } from '../../../../../shared/utils/brand-display-name.util';
 
 @Component({
@@ -16,6 +17,7 @@ export class ProductTranslationsTabComponent {
   @Input({ required: true }) form!: FormGroup;
   @Input() categories: FlatCategoryOption[] = [];
   @Input() brands: FlatBrandOption[] = [];
+  @Input() labels: AdminProductLabel[] = [];
   @Input() categoriesError = false;
   @Input() brandsError = false;
 
@@ -45,6 +47,18 @@ export class ProductTranslationsTabComponent {
   selectType(type: FulfillmentType): void {
     this.fulfillmentType?.setValue(type);
     this.fulfillmentType?.markAsDirty();
+  }
+
+  hasLabel(id: number): boolean {
+    return (this.form.get('labelIds')?.value as number[]).includes(id);
+  }
+
+  /** Kept in id order, so ticking and unticking one leaves the form as it was. */
+  toggleLabel(id: number): void {
+    const control = this.form.get('labelIds')!;
+    const ids = control.value as number[];
+    control.setValue(ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id].sort((a, b) => a - b));
+    control.markAsDirty();
   }
 
   get arName() {

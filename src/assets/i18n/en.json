@@ -1099,7 +1099,8 @@
       "announcements": "Announcement bar",
       "heroSlides": "Home page slider",
       "galleryVideos": "Showroom photos and videos",
-      "departmentBanners": "Department banners"
+      "departmentBanners": "Department banners",
+      "productLabels": "Product labels"
     },
     "sidebar": {
       "logoAlt": "ROYAL IRON"
@@ -1690,7 +1691,9 @@
             "feeInvalid": "Enter 0 or more"
           }
         },
-        "restore": "Restore"
+        "restore": "Restore",
+        "labels": "Labels",
+        "labelsHint": "Pick the labels this product appears under. To add a new one:"
       },
       "import": {
         "title": "Import products from Excel",
@@ -3440,6 +3443,54 @@
         "saved": "Words saved.",
         "image": "Picture changed.",
         "restored": "Built-in picture restored."
+      }
+    },
+    "labels": {
+      "title": "Product labels",
+      "subtitle": "Create a label such as \"Summer picks\" and put products under it. It shows as a home page section and a badge on the product picture.",
+      "builtIn": "\"Best Sellers\" and \"New Arrivals\" are always there: the first is worked out from sales, the second from the \"New Arrival\" option on the product page.",
+      "new": "New label",
+      "edit": "Edit label",
+      "nameAr": "Arabic name",
+      "nameEn": "English name (optional)",
+      "nameEnHint": "Left empty, the English site shows the Arabic name.",
+      "namePlaceholder": "e.g. عروض الصيف",
+      "theme": "Colour",
+      "themes": {
+        "GOLD": "Gold",
+        "DARK": "Navy",
+        "RED": "Red",
+        "GREEN": "Green",
+        "BLUE": "Blue"
+      },
+      "showOnHome": "Section on the home page",
+      "showAsBadge": "Badge on the product picture (two at most per product)",
+      "active": "On",
+      "on": "On",
+      "off": "Off",
+      "onHome": "Home page",
+      "onCard": "On the product",
+      "count": "Products: {{count}}",
+      "empty": "No labels yet. Start with a new one.",
+      "products": "Products",
+      "closeProducts": "Close products",
+      "addProduct": "Add products",
+      "searchProduct": "Type a product name to search",
+      "already": "Added",
+      "noProducts": "No products under this label. Its section stays hidden until you add a published product.",
+      "notPublished": "Not published",
+      "takeOut": "Take {{name}} out of the label",
+      "more": "Show more ({{left}})",
+      "toast": {
+        "saved": "Label saved",
+        "on": "Label switched on",
+        "off": "Label switched off",
+        "deleted": "Label deleted"
+      },
+      "deleteConfirm": {
+        "title": "Delete \"{{name}}\"?",
+        "message": "The label disappears from the site. The products themselves are not deleted.",
+        "confirm": "Delete"
       }
     }
   },

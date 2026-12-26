@@ -1,0 +1,43 @@
+@use 'styles/breakpoints';
+
+:host {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
+// Same size as the card's own badges. Every colour keeps white text at 4.5:1 or better.
+.plb {
+  display: block;
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-sm);
+  // A long name takes a second line on a narrow phone card rather than being cut.
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  overflow-wrap: anywhere;
+
+  @include breakpoints.md {
+    font-size: var(--fs-sm);
+  }
+}
+
+.plb--gold {
+  background: #8a6212;
+}
+
+.plb--dark {
+  background: #1f2a4a;
+}
+
+.plb--red {
+  background: #b3261e;
+}
+
+.plb--green {
+  background: #1f7345;
+}
+
+.plb--blue {
+  background: #1f5fa8;
+}
