@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Directive, ElementRef, HostListener, Input, OnChanges, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
+import { Directive, ElementRef, Input, OnChanges, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
 
 import { ProductSummaryResponse, money } from '../../core/models';
 import { AnalyticsService, CommerceData, CommerceItem } from '../../core/services/analytics.service';
@@ -22,6 +22,12 @@ export class TrackListDirective implements OnChanges, OnDestroy {
   private observer: IntersectionObserver | null = null;
   private seen = '';
 
+  constructor() {
+    // Capture phase, which HostListener cannot do: the link opens a page that is already loaded at once, and this
+    // list is gone before the click would bubble up to it.
+    if (this.isBrowser) this.host.nativeElement.addEventListener('click', (event) => this.onClick(event.target), true);
+  }
+
   ngOnChanges(): void {
     if (!this.isBrowser || typeof IntersectionObserver === 'undefined') return;
     this.observer?.disconnect();
@@ -41,8 +47,7 @@ export class TrackListDirective implements OnChanges, OnDestroy {
     this.observer?.disconnect();
   }
 
-  @HostListener('click', ['$event.target'])
-  onClick(target: EventTarget | null): void {
+  private onClick(target: EventTarget | null): void {
     const href = (target as Element | null)?.closest?.('a[href]')?.getAttribute('href') ?? '';
     const slug = /\/products\/([^/?#]+)/.exec(href)?.[1];
     const index = slug ? this.products.findIndex((p) => p.slug === decodeURIComponent(slug)) : -1;
