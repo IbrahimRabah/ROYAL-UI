@@ -15,6 +15,7 @@ export type MetaEvent =
   | 'Search'
   | 'AddToCart'
   | 'InitiateCheckout'
+  | 'AddPaymentInfo'
   | 'Purchase'
   | 'Lead'
   | 'Contact';

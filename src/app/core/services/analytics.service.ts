@@ -123,6 +123,8 @@ export class AnalyticsService {
         return this.metaPixel.send('AddToCart', this.metaCommerce(commerce));
       case 'checkout_start':
         return this.metaPixel.send('InitiateCheckout', this.metaCommerce(commerce));
+      case 'checkout_payment':
+        return this.metaPixel.send('AddPaymentInfo', this.metaCommerce(commerce));
       case 'checkout_confirm':
         return this.metaPixel.send('Purchase', this.metaCommerce(commerce), commerce?.orderNumber);
     }
