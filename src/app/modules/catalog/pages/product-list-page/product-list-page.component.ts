@@ -130,6 +130,14 @@ export class ProductListPageComponent {
     const id = this.queryFilter().labelId;
     return id == null ? null : (this.labels().find((l) => l.id === id) ?? null);
   });
+  /** What analytics calls the list on screen. */
+  readonly trackedList = computed<{ id: string; name: string | null }>(() => {
+    const filter = this.queryFilter();
+    if (filter.q) return { id: 'search_results', name: null };
+    if (filter.labelId != null) return { id: 'label_' + filter.labelId, name: this.activeLabel()?.name ?? null };
+    if (filter.categoryId != null) return { id: 'category_' + filter.categoryId, name: this.categoryDetail()?.name ?? null };
+    return { id: 'all_products', name: null };
+  });
   readonly onSaleOnly = computed(() => this.queryFilter().onSale === true);
   readonly categorySale = computed<PublicPromotion | null>(() => {
     const resolved = this.resolved();

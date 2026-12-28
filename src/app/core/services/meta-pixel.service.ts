@@ -4,14 +4,9 @@ import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
 import { APP_CONFIG } from '../constants/app-config';
+import { isUntrackedPath, trackedPageKey } from '../utils/tracked-pages.util';
 
 const SCRIPT_URL = 'https://connect.facebook.net/en_US/fbevents.js';
-
-/**
- * Pages Meta is never told about: every event carries the page address, and these addresses belong to the staff,
- * to one customer's account or order, or can hold a password-reset token.
- */
-const UNTRACKED_PREFIXES = ['/admin', '/auth', '/me', '/checkout/success', '/403'];
 
 /** Meta's own names for the events this store sends. */
 export type MetaEvent =
@@ -75,7 +70,7 @@ export class MetaPixelService {
 
   /** `eventId` lets Meta drop a repeat of the same event (e.g. the same order reported twice). */
   send(event: MetaEvent, params: Record<string, unknown> = {}, eventId?: string): void {
-    if (!this.enabled() || this.isUntracked(this.document.location.pathname)) return;
+    if (!this.enabled() || isUntrackedPath(this.document.location.pathname)) return;
     const fbq = this.load();
     if (eventId) fbq('track', event, params, { eventID: eventId });
     else fbq('track', event, params);
@@ -83,8 +78,7 @@ export class MetaPixelService {
 
   /** One view per page: filters, sorting and paging only change the query string, a different category is a new page. */
   private pageView(url: string): void {
-    const tree = this.router.parseUrl(url);
-    const page = `${url.split(/[?#]/)[0]}|${tree.queryParams['categoryId'] ?? ''}`;
+    const page = trackedPageKey(url);
     if (page === this.lastPage) return;
     this.lastPage = page;
     this.send('PageView');
@@ -92,10 +86,6 @@ export class MetaPixelService {
 
   private enabled(): boolean {
     return this.isBrowser && APP_CONFIG.metaPixel.hosts.includes(this.document.location.hostname);
-  }
-
-  private isUntracked(path: string): boolean {
-    return UNTRACKED_PREFIXES.some((prefix) => path === prefix || path.startsWith(prefix + '/'));
   }
 
   /** Meta's standard loader: calls wait in `queue` until fbevents.js arrives. */

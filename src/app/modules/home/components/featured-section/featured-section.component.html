@@ -1,4 +1,4 @@
-<section class="featured-section section" *ngIf="showSection">
+<section class="featured-section section" *ngIf="showSection" [appTrackList]="products" [listId]="listId" [listName]="title">
   <div class="container-vl">
     <div class="featured-section__header">
       <h2 class="featured-section__title draw-line">{{ title || (titleKey | translate) }}</h2>

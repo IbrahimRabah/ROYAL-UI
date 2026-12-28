@@ -18,6 +18,8 @@ export class FeaturedSectionComponent {
   @Input() title: string | null = null;
   @Input() viewAllKey = 'home.featured.viewAll';
   @Input() viewAllParams: Params = { featured: true };
+  /** How analytics tells this strip from the others. */
+  @Input() listId = 'featured';
 
   readonly skeletonPlaceholders = Array.from({ length: 9 });
 

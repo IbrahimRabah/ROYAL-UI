@@ -62,6 +62,8 @@
         [hasActiveFilters]="hasActiveFilters()"
         [page]="productsPage().page"
         [totalPages]="productsPage().totalPages"
+        [listId]="trackedList().id"
+        [listName]="trackedList().name"
         (pageChange)="onPageChange($event)"
         (retry)="retryProducts()"
         (clearFilters)="onClearAllFilters()"

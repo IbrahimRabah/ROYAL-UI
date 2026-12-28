@@ -14,7 +14,7 @@ import {
   VariantResponse,
   money,
 } from '../../../../core/models';
-import { AnalyticsService, CommerceData } from '../../../../core/services/analytics.service';
+import { AnalyticsService, CommerceData, CommerceItem } from '../../../../core/services/analytics.service';
 import { CartActionsService } from '../../../../core/services/cart-actions.service';
 import { BreadcrumbItem } from '../../../../shared/components/vl-breadcrumb/vl-breadcrumb.component';
 import { CatalogApiService } from '../../../../core/services/api/catalog-api.service';
@@ -214,7 +214,16 @@ export class ProductDetailsPageComponent implements OnDestroy {
     const variant = this.selectedVariant();
     if (!product || !variant) return undefined;
     const price = money(variant.price);
-    return { items: [{ sku: variant.sku, name: product.name, price, quantity }], value: price * quantity };
+    const item: CommerceItem = {
+      sku: variant.sku,
+      name: product.name,
+      price,
+      quantity,
+      listPrice: money(variant.compareAtPrice),
+      variant: variant.summary,
+      categories: product.categoryPath.map((c) => c.name),
+    };
+    return { items: [item], value: price * quantity };
   }
 
   private loadProduct(slug: string): void {

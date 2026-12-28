@@ -1,4 +1,4 @@
-<section class="related-products section" *ngIf="products.length">
+<section class="related-products section" *ngIf="products.length" [appTrackList]="products" listId="related_products">
   <div class="container-vl">
     <h2 class="related-products__title draw-line draw-line--center">{{ 'product.alsoLike' | translate }}</h2>
 

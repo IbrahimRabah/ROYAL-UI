@@ -3887,7 +3887,8 @@
           "paragraphs": [
             "We keep your language, cart, wishlist and sign-in on your device so that the site works properly.",
             "We also use the Meta Pixel, a tool from Meta. It stores cookies on your device and tells Meta which pages and products you view, your searches, what you add to the cart, and your order and its value, along with technical data such as your IP address and browser type, so that we can measure our ads and show you relevant ones. We do not send Meta your name, phone number or address.",
-            "You can control this from the ad settings of your Facebook or Instagram account, or by blocking cookies in your browser."
+            "We also use Google Tag Manager and Google Analytics, tools from Google. They store cookies on your device and record the pages and products you view, the steps of your purchase, and your order, its number, its value and the governorate, along with technical data such as your device and browser type, so that we can understand and improve the site and measure our ads. We do not send Google your name, phone number or street address.",
+            "You can control this from the ad settings of your Facebook or Instagram account, with Google's Analytics opt-out add-on (tools.google.com/dlpage/gaoptout), or by blocking cookies in your browser."
           ]
         },
         {

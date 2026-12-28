@@ -71,7 +71,8 @@ export const APP_CONFIG = {
     showBrand: false,
   },
 
-  /** Meta (Facebook / Instagram) Pixel. The id is public; it runs on these hosts only, never on a local copy. */
+  /** Google Tag Manager, and the Meta (Facebook / Instagram) Pixel. The ids are public; they run on these hosts only, never on a local copy. */
+  tagManager: { id: 'GTM-NZSVFT9Z', hosts: ['royal-iron.com', 'www.royal-iron.com'] as readonly string[] },
   metaPixel: { id: '2426769411484449', hosts: ['royal-iron.com', 'www.royal-iron.com'] as readonly string[] },
   contact: {
     /** Calls (header, footer, contact page "Call us"). */

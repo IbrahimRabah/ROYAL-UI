@@ -15,6 +15,9 @@ export class ProductGridComponent {
   @Input() hasActiveFilters = false;
   @Input() page = 0;
   @Input() totalPages = 0;
+  /** How analytics tells this list from the others. */
+  @Input() listId = 'all_products';
+  @Input() listName: string | null = null;
 
   @Output() readonly pageChange = new EventEmitter<number>();
   @Output() readonly retry = new EventEmitter<void>();

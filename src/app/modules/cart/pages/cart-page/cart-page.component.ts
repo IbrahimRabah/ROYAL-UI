@@ -1,16 +1,17 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, PLATFORM_ID, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 
-import { CartWarningEntry } from '../../../../core/models';
+import { CartResponse, CartWarningEntry, money } from '../../../../core/models';
 import { CartApiService } from '../../../../core/services/api/cart-api.service';
+import { AnalyticsService } from '../../../../core/services/analytics.service';
 import { CartActionsService } from '../../../../core/services/cart-actions.service';
 import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
 import { ToastService } from '../../../../core/services/toast.service';
 import { CartStoreService } from '../../../../core/state/cart-store.service';
 import { UiStoreService } from '../../../../core/state/ui-store.service';
+import { cartCommerceItem } from '../../../../core/utils/commerce-item.util';
 
 @Component({
   selector: 'app-cart-page',
@@ -20,6 +21,8 @@ import { UiStoreService } from '../../../../core/state/ui-store.service';
 })
 export class CartPageComponent {
   private readonly cartApi = inject(CartApiService);
+  private readonly cartActions = inject(CartActionsService);
+  private readonly analytics = inject(AnalyticsService);
   private readonly confirmDialogService = inject(ConfirmDialogService);
   private readonly toast = inject(ToastService);
   private readonly translate = inject(TranslateService);
@@ -50,6 +53,7 @@ export class CartPageComponent {
       next: (cart) => {
         this.cartStore.set(cart);
         this.loading.set(false);
+        this.track('cart_view', cart);
       },
       error: () => this.loading.set(false),
     });
@@ -65,28 +69,16 @@ export class CartPageComponent {
 
   onQuantityChange(itemId: number, quantity: number): void {
     this.setPending(itemId, true);
-    this.cartApi.updateItem(itemId, { quantity }).subscribe({
-      next: (cart) => {
-        this.cartStore.set(cart);
-        this.setPending(itemId, false);
-      },
-      error: (err: unknown) => {
-        this.setPending(itemId, false);
-        if (err instanceof HttpErrorResponse && err.status === 409) {
-          this.cartApi.getCart().subscribe((cart) => this.cartStore.set(cart));
-        }
-      },
+    this.cartActions.updateQuantity(itemId, quantity).subscribe({
+      next: () => this.setPending(itemId, false),
+      error: () => this.setPending(itemId, false),
     });
   }
 
   onRemoveItem(itemId: number): void {
     this.setPending(itemId, true);
-    this.cartApi.removeItem(itemId).subscribe({
-      next: (cart) => {
-        this.cartStore.set(cart);
-        this.setPending(itemId, false);
-        this.toast.success(this.translate.instant('toast.cart.itemRemoved'));
-      },
+    this.cartActions.remove(itemId).subscribe({
+      next: () => this.setPending(itemId, false),
       error: () => this.setPending(itemId, false),
     });
   }
@@ -105,9 +97,11 @@ export class CartPageComponent {
           return;
         }
         this.clearing.set(true);
+        const before = this.cartStore.cart();
         this.cartApi.clear().subscribe({
           next: (cart) => {
             this.cartStore.set(cart);
+            this.track('cart_remove', before);
             this.clearing.set(false);
             this.toast.success(this.translate.instant('toast.cart.cleared'));
           },
@@ -121,6 +115,11 @@ export class CartPageComponent {
       return;
     }
     this.router.navigate(['/checkout']);
+  }
+
+  private track(event: 'cart_view' | 'cart_remove', cart: CartResponse | null): void {
+    if (!cart?.items.length) return;
+    this.analytics.track(event, {}, { items: cart.items.map((item) => cartCommerceItem(item)), value: money(cart.estimatedTotal) });
   }
 
   private setPending(itemId: number, pending: boolean): void {

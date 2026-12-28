@@ -30,6 +30,7 @@
   titleKey="home.bestSellers.title"
   viewAllKey="home.bestSellers.viewAll"
   [viewAllParams]="{}"
+  listId="best_sellers"
 ></app-featured-section>
 
 <app-new-arrivals-section [products]="newArrivals()" [loading]="newArrivalsLoading()"></app-new-arrivals-section>
@@ -40,6 +41,7 @@
   [title]="strip.label.name"
   viewAllKey="home.featured.viewAll"
   [viewAllParams]="{ labelId: strip.label.id }"
+  [listId]="'label_' + strip.label.id"
 ></app-featured-section>
 
 <app-recently-viewed-strip></app-recently-viewed-strip>

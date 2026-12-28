@@ -1,4 +1,4 @@
-<section class="recently-viewed section" *ngIf="visible()">
+<section class="recently-viewed section" *ngIf="visible()" [appTrackList]="products()" listId="recently_viewed">
   <div class="container-vl">
     <h2 class="recently-viewed__title draw-line">{{ 'recentlyViewed.title' | translate }}</h2>
 

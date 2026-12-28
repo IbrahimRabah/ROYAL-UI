@@ -39,6 +39,8 @@ export interface ProductSummaryResponse {
   cardSpec?: ProductSpecification | null;
   /** The labels to show as badges, in display order. */
   labels?: ProductBadge[] | null;
+  /** Code of the piece whose price the card shows; what analytics calls the product. */
+  sku?: string | null;
 }
 
 export interface ProductDetailResponse {

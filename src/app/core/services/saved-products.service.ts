@@ -184,5 +184,6 @@ function toSummary(detail: ProductDetailResponse): ProductSummaryResponse {
     requiresAssembly: detail.requiresAssembly,
     assemblyFee: detail.assemblyFee,
     labels: detail.labels,
+    sku: detail.variants[0]?.sku,
   };
 }

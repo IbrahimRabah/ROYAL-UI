@@ -75,6 +75,7 @@ import { DebounceInputDirective } from './directives/debounce-input.directive';
 import { OnlyDigitsDirective } from './directives/only-digits.directive';
 import { ScrollRevealDirective } from './directives/scroll-reveal.directive';
 import { AutoRevealDirective } from './directives/auto-reveal.directive';
+import { TrackListDirective } from './directives/track-list.directive';
 
 @NgModule({
   declarations: [
@@ -147,7 +148,8 @@ import { AutoRevealDirective } from './directives/auto-reveal.directive';
     DebounceInputDirective,
     OnlyDigitsDirective,
     ScrollRevealDirective,
-    AutoRevealDirective
+    AutoRevealDirective,
+    TrackListDirective
   ],
   imports: [
     CommonModule,
@@ -230,7 +232,8 @@ import { AutoRevealDirective } from './directives/auto-reveal.directive';
     DebounceInputDirective,
     OnlyDigitsDirective,
     ScrollRevealDirective,
-    AutoRevealDirective
+    AutoRevealDirective,
+    TrackListDirective
   ]
 })
 export class SharedModule { }
