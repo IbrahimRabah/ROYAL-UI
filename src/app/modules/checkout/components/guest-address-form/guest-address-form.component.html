@@ -49,6 +49,7 @@
       </ng-template>
     </p-select>
     <p class="auth-field__error" id="gaf-governorate-error" *ngIf="fieldError('governorateId') as key">{{ key | translate }}</p>
+    <p class="guest-address-form__helper">{{ 'product.delivery.noVillages' | translate }}</p>
   </div>
 
   <div class="auth-field" [class.auth-field--invalid]="fieldError('streetAddress')">

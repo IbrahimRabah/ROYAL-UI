@@ -60,6 +60,7 @@ import { FulfillmentStatusPipe } from './pipes/fulfillment-status.pipe';
 import { PaymentStatusPipe } from './pipes/payment-status.pipe';
 import { PhoneDisplayPipe } from './pipes/phone-display.pipe';
 import { ArabicDatePipe } from './pipes/arabic-date.pipe';
+import { DeliveryDatePipe } from './pipes/delivery-date.pipe';
 import { SafeHtmlPipe } from './pipes/safe-html.pipe';
 import { TruncatePipe } from './pipes/truncate.pipe';
 import { HasRoleDirective } from './directives/has-role.directive';
@@ -136,6 +137,7 @@ import { TrackListDirective } from './directives/track-list.directive';
     PaymentStatusPipe,
     PhoneDisplayPipe,
     ArabicDatePipe,
+    DeliveryDatePipe,
     SafeHtmlPipe,
     TruncatePipe,
     HasRoleDirective,
@@ -220,6 +222,7 @@ import { TrackListDirective } from './directives/track-list.directive';
     PaymentStatusPipe,
     PhoneDisplayPipe,
     ArabicDatePipe,
+    DeliveryDatePipe,
     SafeHtmlPipe,
     TruncatePipe,
     HasRoleDirective,

@@ -51,7 +51,7 @@
     </div>
 
     <p class="checkout-summary__delivery" *ngIf="governorateSelected && !shippingLoading && shippingQuote">
-      {{ 'checkout.summary.arrivesIn' | translate: { min: shippingQuote!.deliveryDaysMin, max: shippingQuote!.deliveryDaysMax } }}
+      {{ 'checkout.summary.arrivesIn' | translate: { from: (shippingQuote!.deliveryDaysMin | deliveryDate), to: (shippingQuote!.deliveryDaysMax | deliveryDate) } }}
     </p>
 
     <div class="checkout-summary__row" *ngIf="hasCodFee">

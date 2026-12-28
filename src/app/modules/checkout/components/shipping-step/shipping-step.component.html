@@ -10,4 +10,12 @@
     <i class="pi pi-shield" aria-hidden="true"></i>
     {{ 'checkout.delivery.reassurance' | translate }}
   </p>
+
+  <!-- Here rather than in the order summary, which is folded on phones. -->
+  <ul class="shipping-step__terms">
+    <li>{{ 'product.delivery.noVillages' | translate }}</li>
+    <li>{{ 'checkout.delivery.storage' | translate }}</li>
+  </ul>
+  <!-- A new tab: leaving the page would lose what the customer typed. -->
+  <a class="shipping-step__policy" routerLink="/policies/shipping" target="_blank">{{ 'checkout.delivery.policy' | translate }}</a>
 </section>

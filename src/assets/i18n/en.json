@@ -179,11 +179,12 @@
       "search": "Search governorate",
       "noMatch": "No results",
       "choose": "Choose governorate",
-      "days": "Arrives in {{min}}–{{max}} working days",
+      "days": "Delivery between {{from}} and {{to}}, excluding public holidays",
+      "noVillages": "We do not deliver to small villages and hamlets.",
       "free": "Free shipping",
       "cost": "Shipping EGP {{amount}}",
-      "card": "Delivery in {{min}}⁠–⁠{{max}} working days",
-      "cardTo": "To {{place}}: {{min}}⁠–⁠{{max}} working days"
+      "card": "Delivery {{from}} to {{to}}",
+      "cardTo": "To {{place}}: {{from}} to {{to}}"
     },
     "taxIncluded": "Price includes tax",
     "requestQuote": "Request a quote",
@@ -250,7 +251,9 @@
       "heading": "Delivery Method",
       "codTitle": "Cash on Delivery",
       "codSubtitle": "Pay when your order arrives.",
-      "reassurance": "You pay nothing now — payment is made when your order arrives."
+      "reassurance": "You pay nothing now — payment is made when your order arrives.",
+      "storage": "If you ask to postpone delivery past the agreed date, a storage fee applies: EGP 500 per product per week.",
+      "policy": "Details in the Shipping & Delivery Policy"
     },
     "summary": {
       "heading": "Order Summary",
@@ -258,7 +261,7 @@
       "subtotal": "Subtotal",
       "shipping": "Shipping",
       "selectGovernorate": "Select a governorate",
-      "arrivesIn": "Arrives in {{min}}–{{max}} working days",
+      "arrivesIn": "Delivery between {{from}} and {{to}}, excluding public holidays",
       "codFee": "COD Fee",
       "total": "Total",
       "placeOrder": "Place Order",
@@ -3680,7 +3683,8 @@
         {
           "heading": "1) Delivery areas",
           "paragraphs": [
-            "We deliver to most governorates in Egypt: the ones listed at checkout. Choose your governorate on the product page to see the expected delivery time before you order."
+            "We deliver to most governorates in Egypt: the ones listed at checkout. Choose your governorate on the product page to see the expected delivery time before you order.",
+            "We do not deliver to small villages and hamlets. If you are not sure about your area, contact us before ordering."
           ]
         },
         {
@@ -3688,6 +3692,7 @@
           "paragraphs": [
             "Delivery time depends on the type of product, as shown in the table.",
             "All times are in working days; Friday is a day off.",
+            "After the time shown for each product, allow a further 4 to 7 working days for the shipping company.",
             "For custom orders we tell you how long when we confirm the order."
           ],
           "table": {
@@ -3720,6 +3725,7 @@
           "paragraphs": [
             "Shipping cost depends on the governorate and the size of the piece. Shipping is free to some governorates, and a fee applies to others, such as Upper Egypt. The full cost is shown at checkout before you confirm.",
             "Delivery up to the fourth floor has no extra charge. Above the fourth floor a charge applies, based on the product size and the governorate; we tell you how much when we confirm the order.",
+            "The product price and the delivery fee do not cover exceptional services needed to bring the product into your place, such as cranes, extra labour, removing doors or windows, or dismantling and reassembly that is not part of the order. We set these costs and get your written approval before any such work, and you do not pay for anything caused by our error or negligence.",
             "The cash-on-delivery fee, if any, is shown separately at checkout."
           ]
         },
@@ -3732,7 +3738,15 @@
           ]
         },
         {
-          "heading": "5) Receiving and inspecting",
+          "heading": "5) Postponed delivery and storage fees",
+          "paragraphs": [
+            "If you ask to postpone delivery past the agreed date although the product is ready, a storage fee of EGP 500 per product per week applies, for up to two weeks (14 days). Part of a week is charged by the number of days.",
+            "If you have not received the product by the end of that period, we may cancel the order and refund what you paid less the storage fee and an administrative fee of 10% of the product price.",
+            "The fee does not apply when the delay is ours, or to the free second delivery when you were not there at delivery time."
+          ]
+        },
+        {
+          "heading": "6) Receiving and inspecting",
           "paragraphs": [
             "Inspect the product in front of the courier before accepting it. If you find visible damage or a discrepancy you can refuse delivery, as described in the Return & Refund Policy.",
             "Report any shipping damage within 24 hours of receipt."
@@ -3745,7 +3759,7 @@
           ]
         },
         {
-          "heading": "6) Assembly",
+          "heading": "7) Assembly",
           "paragraphs": [
             "Some products need assembly. It is free for some and paid for others; we tell you which, and the cost if any, when we confirm your order."
           ]

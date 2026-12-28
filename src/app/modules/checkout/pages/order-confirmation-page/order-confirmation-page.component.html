@@ -61,7 +61,7 @@
       <h3 class="confirmation-page__block-title">{{ 'checkout.address.heading' | translate }}</h3>
       <p class="confirmation-page__address">{{ summaryOrder.shippingAddress.formatted }}</p>
       <p class="confirmation-page__delivery">
-        {{ 'checkout.summary.arrivesIn' | translate: { min: summaryOrder.deliveryDaysMin, max: summaryOrder.deliveryDaysMax } }}
+        {{ 'checkout.summary.arrivesIn' | translate: { from: (summaryOrder.deliveryDaysMin | deliveryDate: summaryOrder.placedAt), to: (summaryOrder.deliveryDaysMax | deliveryDate: summaryOrder.placedAt) } }}
       </p>
     </div>
 
