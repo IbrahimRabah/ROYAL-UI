@@ -42,8 +42,6 @@ export class HomePageComponent {
   readonly architecturalTiles = computed<DepartmentTile[]>(() =>
     this.workCategories().map((c) => ({ label: c.name, imageUrl: c.imageUrl, link: '/portfolio', queryParams: { category: c.slug } })),
   );
-  readonly bestSellers = signal<ProductSummaryResponse[]>([]);
-  readonly bestSellersLoading = signal(true);
   readonly newArrivals = signal<ProductSummaryResponse[]>([]);
   readonly newArrivalsLoading = signal(true);
 
@@ -59,15 +57,6 @@ export class HomePageComponent {
       });
 
       this.portfolioApi.categories().subscribe({ next: (list) => this.workCategories.set(list), error: () => this.workCategories.set([]) });
-
-      this.bestSellersLoading.set(true);
-      this.catalogApi.getBestSellers().subscribe({
-        next: (page) => {
-          this.bestSellers.set(page.content);
-          this.bestSellersLoading.set(false);
-        },
-        error: () => this.bestSellersLoading.set(false),
-      });
 
       this.newArrivalsLoading.set(true);
       this.catalogApi.getNewArrivals().subscribe({

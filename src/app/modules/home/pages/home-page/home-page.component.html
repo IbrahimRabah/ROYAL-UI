@@ -24,15 +24,6 @@
 
 <app-promo-banner></app-promo-banner>
 
-<app-featured-section
-  [products]="bestSellers()"
-  [loading]="bestSellersLoading()"
-  titleKey="home.bestSellers.title"
-  viewAllKey="home.bestSellers.viewAll"
-  [viewAllParams]="{}"
-  listId="best_sellers"
-></app-featured-section>
-
 <app-new-arrivals-section [products]="newArrivals()" [loading]="newArrivalsLoading()"></app-new-arrivals-section>
 
 <app-featured-section
